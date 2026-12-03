@@ -1,0 +1,196 @@
+(function () {
+  'use strict';
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+
+  /* ---------- Theme ---------- */
+  $('#themeBtn').addEventListener('click', () => {
+    const root = document.documentElement;
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+    store.set('ese-theme', root.dataset.theme);
+  });
+
+  /* ---------- Tabs (hash routing) ---------- */
+  const panels = $$('[data-panel]');
+  function show() {
+    let id = (location.hash || '#overview').slice(1).split('/')[0];
+    if (!panels.some(p => p.id === id)) id = 'overview';
+    panels.forEach(p => { p.hidden = p.id !== id; });
+    $$('#tabs a').forEach(a => {
+      const on = a.dataset.tab === id;
+      a.classList.toggle('on', on);
+      if (on) { a.setAttribute('aria-current', 'page'); const nav = $('#tabs'); nav.scrollLeft = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2; }
+      else a.removeAttribute('aria-current');
+    });
+    const sub = (location.hash || '').split('/')[1];
+    if (id === 'roles') pickRole(sub || store.get('ese-role') || 'coe');
+    if (id === 'formats') openForm(sub || null);
+    window.scrollTo({ top: 0 });
+  }
+  window.addEventListener('hashchange', show);
+
+  /* ---------- Timetable ---------- */
+  const TT = window.TIMETABLE || [];
+  const SLOT = { 1: '9:30 – 11:30 am', 2: '12:00 – 2:00 pm', 3: '2:30 – 4:30 pm' };
+  const SLOTSHORT = { 1: '9:30', 2: '12:00', 3: '2:30' };
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const fmt = d => Number(d.slice(8)) + ' ' + MON.at(Number(d.slice(5, 7)) - 1) + ' ' + d.slice(0, 4);
+  const dates = [...new Set(TT.map(e => e.d))].sort();
+  const progs = [...new Set(TT.map(e => e.pr))];
+  const state = { q: '', pr: '', pt: '', s: '', d: '' };
+
+  if (dates.length) { $('#firstDate').textContent = fmt(dates[0]); $('#lastDate').textContent = fmt(dates.at(-1)); }
+  const sessions = new Set(TT.map(e => e.d + e.s));
+  const papers = TT.reduce((n, e) => n + e.p.length, 0);
+  $('#statGrid').innerHTML = [
+    [dates.length, 'Exam days'], [sessions.size, 'Sessions'], [progs.length, 'Programmes'], [papers, 'Course papers'],
+    ['3', 'Slots a day'], ['9', 'Duty roles']
+  ].map(([n, l]) => '<div class="stat"><b>' + n + '</b><span>' + l + '</span></div>').join('');
+
+  const sel = $('#ttProg');
+  progs.forEach(p => { const o = document.createElement('option'); o.value = p; o.textContent = p; sel.appendChild(o); });
+
+  function match(e, ignoreDateSlot) {
+    if (state.pr && e.pr !== state.pr) return false;
+    if (state.pt && String(e.pt) !== state.pt) return false;
+    if (!ignoreDateSlot) {
+      if (state.s && String(e.s) !== state.s) return false;
+      if (state.d && e.d !== state.d) return false;
+    }
+    if (state.q) {
+      const q = state.q.toLowerCase();
+      if (!e.p.some(p => p.toLowerCase().includes(q)) && !e.pr.toLowerCase().includes(q)) return false;
+    }
+    return true;
+  }
+
+  function renderCal() {
+    const base = TT.filter(e => match(e, true));
+    const max = Math.max(1, ...dates.map(d => [1, 2, 3].map(s => base.filter(e => e.d === d && e.s === s).length)).flat());
+    $('#ttCal').innerHTML = dates.map(d => {
+      const w = (TT.find(e => e.d === d) || {}).w || '';
+      const cells = [1, 2, 3].map(s => {
+        const n = base.filter(e => e.d === d && e.s === s).length;
+        const on = state.d === d && state.s === String(s);
+        const dim = state.s && state.s !== String(s);
+        const lvl = n ? Math.ceil(n / max * 4) : 0;
+        return '<button type="button" class="cell l' + lvl + (on ? ' on' : '') + (dim ? ' dim' : '') + '" data-d="' + d + '" data-s="' + s + '" ' + (n ? '' : 'disabled') +
+          ' aria-label="' + fmt(d) + ' slot ' + SLOTSHORT[s] + ': ' + n + ' groups"><i>' + SLOTSHORT[s] + '</i><b>' + (n || '–') + '</b></button>';
+      }).join('');
+      const act = state.d === d ? ' act' : '';
+      return '<div class="day' + act + '"><div class="dh"><b>' + fmt(d).replace(/ \d{4}$/, '') + '</b><span>' + w.slice(0, 3) + '</span></div><div class="cells">' + cells + '</div></div>';
+    }).join('');
+  }
+
+  function renderList() {
+    const rows = TT.filter(e => match(e));
+    const tb = $('#ttTable tbody');
+    if (!rows.length) { tb.innerHTML = '<tr><td colspan="5" class="empty">No paper matches these filters.</td></tr>'; }
+    else {
+      let last = '';
+      tb.innerHTML = rows.map(e => {
+        const key = e.d + e.s;
+        const first = key !== last; last = key;
+        const q = state.q.toLowerCase();
+        const ps = e.p.map(p => {
+          const i = p.indexOf(' : ');
+          let code = i > 0 ? p.slice(0, i) : '', sub = i > 0 ? p.slice(i + 3) : p;
+          let h = (code ? '<code>' + esc(code) + '</code> ' : '') + esc(sub);
+          if (q && p.toLowerCase().includes(q)) h = '<mark>' + h + '</mark>';
+          return '<div class="paper">' + h + '</div>';
+        }).join('');
+        return '<tr class="' + (first ? 'grp' : '') + '"><td class="nowrap">' + (first ? '<b>' + fmt(e.d) + '</b><br><small>' + e.w + '</small>' : '') + '</td>' +
+          '<td class="nowrap">' + (first ? '<span class="pill s' + e.s + '">' + SLOT[e.s] + '</span>' : '') + '</td>' +
+          '<td>' + esc(e.pr) + '<br><small class="muted">Part ' + (e.pt === 1 ? 'I' : 'II') + '</small></td><td>' + esc(e.g) + '</td><td>' + ps + '</td></tr>';
+      }).join('');
+    }
+    const n = rows.reduce((a, e) => a + e.p.length, 0);
+    $('#ttCount').textContent = rows.length + ' programme groups · ' + n + ' course papers shown.';
+    let t = 'All sessions';
+    if (state.d) t = fmt(state.d) + (state.s ? ' · ' + SLOT[state.s] : '');
+    else if (state.s) t = 'All dates · ' + SLOT[state.s];
+    $('#ttListTitle').textContent = t;
+  }
+  function renderTT() { renderCal(); renderList(); }
+
+  $('#ttSearch').addEventListener('input', e => { state.q = e.target.value.trim(); renderTT(); });
+  sel.addEventListener('change', e => { state.pr = e.target.value; renderTT(); });
+  $('#ttPart').addEventListener('change', e => { state.pt = e.target.value; renderTT(); });
+  $('#ttSlot').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    $$('#ttSlot button').forEach(x => x.classList.toggle('on', x === b));
+    state.s = b.dataset.v; renderTT();
+  });
+  $('#ttCal').addEventListener('click', e => {
+    const b = e.target.closest('.cell'); if (!b) return;
+    if (state.d === b.dataset.d && state.s === b.dataset.s) { state.d = ''; state.s = ''; }
+    else { state.d = b.dataset.d; state.s = b.dataset.s; }
+    $$('#ttSlot button').forEach(x => x.classList.toggle('on', x.dataset.v === state.s));
+    renderTT();
+    $('#ttListTitle').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  $('#ttReset').addEventListener('click', () => {
+    Object.assign(state, { q: '', pr: '', pt: '', s: '', d: '' });
+    $('#ttSearch').value = ''; sel.value = ''; $('#ttPart').value = '';
+    $$('#ttSlot button').forEach(x => x.classList.toggle('on', x.dataset.v === ''));
+    renderTT();
+  });
+  renderTT();
+
+  /* ---------- Roles ---------- */
+  const ROLES = window.ROLES || [];
+  $('#roleList').innerHTML = ROLES.map(r =>
+    '<a role="tab" href="#roles/' + r.id + '" data-role="' + r.id + '" class="' + r.tone + '"><b>' + esc(r.name) + '</b><small>' + esc(r.count) + '</small></a>').join('');
+  function pickRole(id) {
+    const r = ROLES.find(x => x.id === id) || ROLES[0];
+    store.set('ese-role', r.id);
+    $$('#roleList a').forEach(a => { const on = a.dataset.role === r.id; a.classList.toggle('on', on); a.setAttribute('aria-selected', on); });
+    $('#roleBody').className = 'role-body ' + r.tone;
+    $('#roleBody').innerHTML =
+      '<header><span class="eyebrow">' + esc(r.count) + '</span><h2>' + esc(r.name) + '</h2><p>' + esc(r.full) + '</p></header>' +
+      '<div class="report"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 10.4 3.2 3.2-1.4 1.4L11 13.2V6h2v6.4Z"/></svg><div><b>Reporting</b><span>' + esc(r.report) + '</span></div></div>' +
+      r.groups.map(([t, items]) => '<section><h3>' + esc(t) + '</h3><ul class="ticks">' + items.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul></section>').join('') +
+      '<section class="no"><h3>Strictly prohibited</h3><ul class="crosses">' + r.no.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul></section>';
+  }
+
+  /* ---------- Lapses ---------- */
+  const CASES = window.CASES || [];
+  const SEV = { minor: 'Minor', moderate: 'Moderate', serious: 'Serious', grave: 'Grave' };
+  function renderCases(f) {
+    $('#caseTable tbody').innerHTML = CASES.map((c, i) => [c, i]).filter(([c]) => !f || c[0] === f).map(([c, i]) =>
+      '<tr><td>' + (i + 1) + '</td><td><span class="sev ' + c[0] + '">' + SEV[c[0]] + '</span> ' + esc(c[1]) + '</td><td>' + esc(c[2]) + '</td><td>' + esc(c[3]) + '</td></tr>').join('');
+  }
+  $('#sevFilter').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    $$('#sevFilter button').forEach(x => x.classList.toggle('on', x === b));
+    renderCases(b.dataset.v);
+  });
+  renderCases('');
+  $('#staffTable tbody').innerHTML = (window.STAFF_LAPSES || []).map((s, i) => '<tr><td>' + (i + 1) + '</td><td>' + esc(s[0]) + '</td><td>' + esc(s[1]) + '</td></tr>').join('');
+
+  /* ---------- Emergencies ---------- */
+  $('#emgGrid').innerHTML = (window.EMERGENCIES || []).map(e => '<div class="emg ' + e[2] + '"><b>' + esc(e[0]) + '</b><p>' + esc(e[1]) + '</p></div>').join('');
+
+  /* ---------- Formats ---------- */
+  const FORMS = window.FORMS || [];
+  $('#formIndex').innerHTML = FORMS.map(f => '<a href="#formats/' + f[0] + '" class="fcard" data-f="' + f[0] + '"><span>' + f[0] + '</span><b>' + esc(f[1]) + '</b><small>' + esc(f[2]) + '</small></a>').join('');
+  function openForm(id) {
+    const f = FORMS.find(x => x[0] === id);
+    $$('#formIndex a').forEach(a => a.classList.toggle('on', a.dataset.f === id));
+    if (!f) { $('#formView').innerHTML = '<p class="empty">Choose a format above to view and print it.</p>'; return; }
+    $('#formView').innerHTML =
+      '<div class="form-actions"><button class="btn primary sm" type="button" id="printBtn">Print ' + f[0] + '</button><a class="btn ghost sm" href="#formats">Close</a></div>' +
+      '<article class="sheet"><div class="sheet-head"><div><b>DYP-ATU · Office of the Controller of Examinations</b><span>End Semester Examination · Dec 2026</span></div><div class="fno">' + f[0] + '</div></div>' +
+      '<h3>' + esc(f[1]) + '</h3><p class="small muted">To be filled by: ' + esc(f[2]) + '</p>' + f[3] + '</article>';
+    $('#printBtn').addEventListener('click', () => window.print());
+    setTimeout(() => $('#formView').scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
+  }
+
+  show();
+})();
