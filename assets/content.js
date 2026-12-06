@@ -77,7 +77,7 @@ window.ROLES = [
       ['Conduction of examination', [
         'In charge of the smooth, fair and secure conduct of every session.',
         'Checks staff attendance (F-8); posts reserve staff for absentees so no hall is short.',
-        'Briefs the Senior Supervisors (2 Internal + 1 External) and Junior Supervisors 30 minutes before conduction of exam.',
+        'Briefs the Senior Supervisors (2 Internal + 1 External) and Junior Supervisors 20 minutes before conduction of exam (9:10 am, 11:40 am, 2:10 pm).',
         'Takes a round of every block and hall at least once every 30 minutes.',
         'Handles QP errors, shortages, illness, power failure and other emergencies; informs the COE.'
       ]],
@@ -88,7 +88,7 @@ window.ROLES = [
         'Ensures used answer books and unused stock reach the Dy. COE (Post-Exam) within 30 minutes after the end (F-10).'
       ]],
       ['Question-paper distribution', [
-        'Receives sealed QP packets from the QP Printing In-charge 30 minutes before (9:00 am, 11:30 am, 2:00 pm), checks seals and signs F-6.',
+        'Receives sealed QP packets from the QP Printing In-charge 20 minutes before (9:10 am, 11:40 am, 2:10 pm), checks seals and signs F-6.',
         'Keeps packets in safe custody until issue.',
         'Issues QP packets hall-wise to Junior Supervisors 10 minutes before (9:20 am, 11:50 am, 2:20 pm) against signature.',
         'Ensures packets are opened in the hall 5 minutes before, in front of 2 candidates (F-7), and papers are given at start time.'
@@ -161,7 +161,7 @@ window.ROLES = [
       ['Packing and handover', [
         'Packs hall-wise; labels each packet with course code, slot, hall and number of copies.',
         'Seals and signs across the seal; records in F-5.',
-        'Hands sealed packets to the Dy. COE (On-Exam) 30 minutes before conduction of exam (F-6).',
+        'Hands sealed packets to the Dy. COE (On-Exam) 20 minutes before conduction of exam: 9:10 am, 11:40 am, 2:10 pm (F-6).',
         'Shreds spoiled or extra prints at once and records the count.'
       ]]
     ],
@@ -178,7 +178,7 @@ window.ROLES = [
         'Where a hall has only 1 Junior Supervisor, a Senior Supervisor or the Dy. COE (On-Exam) acts as second witness.'
       ]],
       ['Before the paper', [
-        'Deposits mobile and gadgets before entering the block.',
+        'Deposits mobile and gadgets and checks the hall by 20 minutes before (9:10 am, 11:40 am, 2:10 pm).',
         'Checks the hall: desks, walls, floor; removes any written material.',
         'Seats candidates as per seating plan; verifies hall ticket and ID card against face and seating plan.',
         'Issues answer books 15 minutes before (9:15 am, 11:45 am, 2:15 pm) and signs each answer book after verification.',

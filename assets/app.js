@@ -260,8 +260,8 @@
 
   /* ---------- Session timeline ---------- */
   const TL = [
-    [-30, 'clock', 'Staff report · frisking starts', 'Senior & Junior Supervisors · Frisking team · sign register, deposit mobile, check hall', 'b'],
-    [-30, 'package', 'Sealed QP packets handed over', 'QP Printing In-charge → Dy. COE (On)', 'b'],
+    [-30, 'clock', 'Staff report · sign register · frisking starts', 'Senior & Junior Supervisors · Frisking team', 'b'],
+    [-20, 'package', 'Deposit mobile · check hall · QP packets handed over', 'QP Printing In-charge → Dy. COE (On) · supervisors briefed', 'b'],
     [-15, 'book', 'Candidates seated · answer books issued', '', 'b'],
     [-10, 'package', 'QP packet to hall', '', 'b'],
     [-5, 'unlock', 'Packet opened before 2 candidates', 'F-7', 'b'],
