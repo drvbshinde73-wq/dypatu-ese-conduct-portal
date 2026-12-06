@@ -748,3 +748,9 @@ table.data .num-col { text-align: right; white-space: nowrap; }
 .ss.tot b { color: var(--ink); }
 .ss small { color: var(--ink-2); font-size: .76rem; }
 @media (max-width: 460px) { .ss { padding: 10px; } .ss b { font-size: 1.35rem; } }
+.avail { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0 4px; }
+.avail div { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--gold-2); border-radius: var(--radius); padding: 10px 14px; display: flex; flex-direction: column; }
+.avail div + div { border-left-color: var(--brand); }
+.avail b { font: 700 1.2rem "Source Serif 4", Georgia, serif; color: var(--ink); }
+.avail span { color: var(--ink-2); font-size: .85rem; }
+@media (max-width: 520px) { .avail { grid-template-columns: 1fr; } }
