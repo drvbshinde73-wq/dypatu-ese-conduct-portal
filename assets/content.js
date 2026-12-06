@@ -3,7 +3,7 @@
 window.ROLES = [
   {
     id: 'coe', name: 'COE', full: 'Controller of Examinations', tone: 'c1', count: '1 post',
-    report: 'From 8:00 am on every exam day; visits sessions as needed.',
+    report: 'Available on call for every session; visits as needed.',
     groups: [
       ['Authority', [
         'Final authority for the ESE: centres, timetable, duty orders and Flying Squads are approved by the COE.',
@@ -72,7 +72,7 @@ window.ROLES = [
   },
   {
     id: 'on', name: 'Dy. COE (On-Exam)', full: 'Deputy Controller of Examinations – On-Examination (Conduct)', tone: 'c3', count: '1 post',
-    report: 'On duty from 8:00 am. Receives all staff 30 minutes before each session: 9:00 am, 11:30 am, 2:00 pm.',
+    report: 'Receives all staff 30 minutes before each session: 9:00 am, 11:30 am, 2:00 pm.',
     groups: [
       ['Conduction of examination', [
         'In charge of the smooth, fair and secure conduct of every session.',
@@ -115,7 +115,7 @@ window.ROLES = [
   },
   {
     id: 'post', name: 'Dy. COE (Post-Exam)', full: 'Deputy Controller of Examinations – Post-Examination', tone: 'c4', count: '1 post',
-    report: 'On duty from 8:00 am; receives answer books at the end of each session (11:30 am, 2:00 pm, 4:30 pm).',
+    report: 'Receives answer books at the end of each session: 11:30 am, 2:00 pm, 4:30 pm.',
     groups: [
       ['Receipt and custody of answer books', [
         'Receives answer books hall-wise with attendance sheets; tallies with the present count and absentees (F-10, F-14).',
@@ -169,7 +169,7 @@ window.ROLES = [
   },
   {
     id: 'jr', name: 'Junior Supervisor', full: 'Junior Supervisor (hall / lab supervisor)', tone: 'c6', count: '1 or 2 per hall',
-    report: '30 minutes before conduction of exam: 9:00 am (staff bus), 11:30 am, 2:00 pm.',
+    report: '30 minutes before conduction of exam: 9:00 am, 11:30 am, 2:00 pm.',
     groups: [
       ['How many per hall', [
         'Lab of 20 candidates or classroom of 30 candidates: 1 Junior Supervisor.',
@@ -202,7 +202,7 @@ window.ROLES = [
   },
   {
     id: 'senior', name: 'Senior Supervisors', full: '2 Internal Senior Supervisors + 1 External Senior Supervisor (every session)', tone: 'c7', count: '2 Internal + 1 External', pending: true,
-    report: '30 minutes before conduction of exam: 9:00 am (staff bus), 11:30 am, 2:00 pm.', groups: [], no: []
+    report: '30 minutes before conduction of exam: 9:00 am, 11:30 am, 2:00 pm.', groups: [], no: []
   },
   {
     id: 'frisk', name: 'Frisking Supervisor & Staff', full: 'Frisking Supervisor (teaching) with non-teaching frisking staff', tone: 'c8', count: '1 supervisor + 2–4 staff per gate',
@@ -227,7 +227,7 @@ window.ROLES = [
   },
   {
     id: 'squad', name: 'Flying Squad', full: 'Flying Squad: 1 male senior staff + 1 female senior staff + 1 clerk', tone: 'c9', count: '2 members + 1 clerk',
-    report: 'Available from 9:00 am (staff bus); unannounced visits, at least one to every session. Reports directly to the COE.',
+    report: 'Unannounced; at least one visit to every session. Reports directly to the COE.',
     groups: [
       ['Visit', [
         'Duty order and visit schedule are confidential; carry the COE’s authority letter and show it on arrival.',
