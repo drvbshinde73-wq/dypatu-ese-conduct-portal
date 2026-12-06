@@ -734,3 +734,5 @@ body { background: radial-gradient(1200px 500px at 50% -200px, color-mix(in srgb
 .slotchips { flex-wrap: nowrap; }
 .sc { min-width: 0; font-size: .6rem; letter-spacing: .02em; }
 :root[data-theme="dark"] .stat .sprog b { color: var(--ink); }
+.node .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.node .tags em { font-style: normal; font-size: .72rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--nc) 45%, var(--line)); color: var(--ink); }

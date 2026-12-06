@@ -27,6 +27,17 @@ window.ROLES = [
     id: 'pre', name: 'Dy. COE (Pre-Exam)', full: 'Deputy Controller of Examinations – Pre-Examination', tone: 'c2', count: '1 post',
     report: 'Confidential room 7:45 am on every exam day (QP download); otherwise as required for pre-examination work.',
     groups: [
+      ['Time table', [
+        'Prepares the programme-wise ESE time table for regular and backlog candidates, avoiding clashes for any candidate.',
+        'Gets the time table approved by the COE and publishes it at least 15 days before the first paper.',
+        'Issues corrigenda, if any, with the COE\'s approval and informs all Deans and HoDs.'
+      ]],
+      ['Paper setting', [
+        'Obtains the panel of paper setters and moderators for each course and issues confidential appointment letters.',
+        'Sends the syllabus, pattern of question paper and model format to paper setters with the due date.',
+        'Receives question-paper sets in sealed covers and arranges their moderation.',
+        'Hands the moderated sets to the COE in sealed covers for selection; keeps a confidential register of setters and receipt.'
+      ]],
       ['Examination blocks and halls', [
         'Identifies examination blocks, halls and laboratories and fixes the seating capacity of each.',
         'Ensures each hall has adequate furniture, lighting, ventilation, drinking water, wall clock and working CCTV.',
