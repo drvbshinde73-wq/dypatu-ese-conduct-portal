@@ -1,6 +1,24 @@
-/* Number of students appearing, by course code. Empty until the data is uploaded.
-   Either a single number, or regular and backlog separately:
-     'BTCSE032301': 62,
-     'AE012302': { r: 58, b: 4 },
-   A paper listed with several codes (e.g. "BTCSE022301 / BECSE002301 : Data Structure") adds up all its codes. */
+/* Students appearing.
+   CLASS_STUDENTS: class strength by programme and year (from "ATU 2026-2027 UG & PG Student Count", Dec 2026).
+     Applies to the regular (Part I) papers of that class. "Final Year" = Fourth Year for B.Tech.
+   STUDENTS: optional exact counts by course code; where a code is listed here it is used instead.
+     'BTCSE032301': 62,   or   'AE012302': { r: 58, b: 4 },
+   Update these numbers as final counts arrive. */
+window.CLASS_STUDENTS = {
+  'B. Tech CSE|Second Year': 353, 'B. Tech CSE|Third Year': 175, 'B. Tech CSE|Final Year': 143,
+  'B. Tech AIML|Second Year': 332, 'B. Tech AIML|Third Year': 187, 'B. Tech AIML|Final Year': 53,
+  'B. Tech Data Science|Second Year': 71, 'B. Tech Data Science|Third Year': 54, 'B. Tech Data Science|Final Year': 28,
+  'B. Tech Agricultural Engineering|Second Year': 48, 'B. Tech Agricultural Engineering|Third Year': 51, 'B. Tech Agricultural Engineering|Final Year': 34,
+  'B. Tech Food Technology|Second Year': 74, 'B. Tech Food Technology|Third Year': 69,
+  'B.Sc. Data Science|Second Year': 27, 'B.Sc. Data Science|Third Year': 17,
+  'BCA|Second Year': 73, 'BCA|Third Year': 81,
+  'MCA (Plain)|Second Year': 61,
+  'M.Sc. Food Science and Technology|Second Year': 27,
+  'M.Sc. Organic Chemistry|Second Year': 9,
+  'M.Sc. Analytical Chemistry|Second Year': 6,
+  'BBA|Second Year': 49, 'BBA|Third Year': 35,
+  'MBA|Second Year': 89,
+  'MBA-ABM|Second Year': 34,
+  'MBA-PHM|Second Year': 27
+};
 window.STUDENTS = {};

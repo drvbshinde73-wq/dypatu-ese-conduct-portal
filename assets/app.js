@@ -39,11 +39,14 @@
   /* ---------- Timetable ---------- */
   const TT = window.TIMETABLE || [];
   const STU = window.STUDENTS || {};
-  const HAS_STU = Object.keys(STU).length > 0;
+  const CLS = window.CLASS_STUDENTS || {};
+  const HAS_STU = Object.keys(STU).length > 0 || Object.keys(CLS).length > 0;
+  const clsKey = e => e.pr + '|' + e.g.split(' Sem')[0];
+  const clsOf = e => e.pt === 1 ? CLS[clsKey(e)] : undefined;
   const codesOf = p => { const i = p.indexOf(' : '); return (i > 0 ? p.slice(0, i) : '').split('/').map(c => c.trim()).filter(Boolean); };
   const stuVal = v => v == null ? 0 : typeof v === 'object' ? (+v.r || 0) + (+v.b || 0) : (+v || 0);
   const stuPaper = p => codesOf(p).reduce((n, c) => n + stuVal(STU[c]), 0);
-  const stuEntry = e => e.p.reduce((n, p) => n + stuPaper(p), 0);
+  const stuEntry = e => { const byCode = e.p.reduce((n, p) => n + stuPaper(p), 0); return byCode || +clsOf(e) || 0; };
   const nfmt = n => n.toLocaleString('en-IN');
   const SLOT = { 1: '9:30 – 11:30 am', 2: '12:00 – 2:00 pm', 3: '2:30 – 4:30 pm' };
   const SLOTSHORT = { 1: '9:30', 2: '12:00', 3: '2:30' };
@@ -67,7 +70,8 @@
   const pct = (x, t) => (t ? Math.round(x / t * 1000) / 10 : 0);
   const bar = segs => '<div class="sbar">' + segs.map(([v, c]) => '<i class="' + c + '" style="width:' + v + '%"></i>').join('') + '</div>';
   const key = items => '<div class="skey">' + items.map(([c, t]) => '<span><i class="' + c + '"></i>' + t + '</span>').join('') + '</div>';
-  const stuTotal = TT.reduce((n, e) => n + stuEntry(e), 0);
+  const stuClasses = [...new Set(TT.filter(e => clsOf(e) != null).map(clsKey))];
+  const stuTotal = stuClasses.reduce((n, k) => n + (+CLS[k] || 0), 0);
   function renderStats() {
     const now = nowMs();
     const done = sessList.filter(x => x.en <= now), live = sessList.find(x => x.st <= now && now < x.en);
@@ -96,7 +100,7 @@
       [papers, 'Course papers', TT.filter(e => e.pt === 1).reduce((n, e) => n + e.p.length, 0) + ' Part I · ' + TT.filter(e => e.pt === 2).reduce((n, e) => n + e.p.length, 0) + ' Part II', prog(papersDone, papers, papersLive, 'conducted'), 'major'],
       [progs.length, 'Programmes', 'in ' + schools + ' schools', started ? '<div class="sprog small"><b>' + progsDone + '</b> of ' + progs.length + ' completed</div>' : '', 'minor'],
       [3, 'Slots a day', todays.length ? 'Today' : '', slotsViz, 'minor'],
-      HAS_STU ? [stuTotal, 'Students', 'candidate-papers in all sessions', '', 'minor'] : [(window.ROLES || []).length, 'Duty roles', 'COE to frisking team', '', 'minor']
+      HAS_STU ? [stuTotal, 'Students', 'regular · ' + stuClasses.length + ' classes', '', 'minor'] : [(window.ROLES || []).length, 'Duty roles', 'COE to frisking team', '', 'minor']
     ];
     const first = !$('#statGrid').children.length;
     $('#statGrid').innerHTML = S.map(([n, l, cap, viz, cls]) => '<div class="stat ' + cls + '"><div class="sn"><b data-n="' + n + '">' + n + '</b><span>' + l + '</span></div>' + (cap ? '<small>' + cap + '</small>' : '') + viz + '</div>').join('');
