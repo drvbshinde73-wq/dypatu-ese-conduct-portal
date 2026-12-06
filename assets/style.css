@@ -656,3 +656,28 @@ body { background: radial-gradient(1200px 500px at 50% -200px, color-mix(in srgb
 .stat-grid { position: relative; z-index: 1; margin: -40px 18px 0; }
 .stat { background: var(--surface); box-shadow: 0 12px 26px -14px rgba(20,32,74,.45); }
 @media (max-width: 820px) { .hero { padding-bottom: 56px; } .stat-grid { margin: -34px 10px 0; } }
+
+/* ===================== PLAIN (no icons, no logos) ===================== */
+.hero .kicker { gap: 0; }
+.node, .stat, .role-list a { display: block; }
+.n-coe { text-align: center; }
+.stat { padding: 14px 16px; }
+.section-title.ico { gap: 0; }
+.th { padding-top: 18px; }
+.tcount { display: flex; justify-content: center; gap: 22px; margin-top: 12px; }
+.tcount b { display: block; font: 700 2rem/1 "Source Serif 4", Georgia, serif; color: var(--brand); }
+.tcount div:last-child b { color: var(--brand-2); }
+:root[data-theme="dark"] .tcount b { color: var(--ink); }
+.tcount span { font-size: .82rem; font-weight: 700; color: var(--ink-2); }
+.th em { margin-top: 8px; }
+.icon-rules { counter-reset: r; }
+.icon-rules li { counter-increment: r; align-items: flex-start; text-align: left; padding: 14px 14px 14px 14px; flex-direction: row; gap: 10px; }
+.icon-rules li::before { content: counter(r); flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 700 .82rem "Source Serif 4", Georgia, serif; color: #fff; background: var(--brand); }
+.chain li { padding: 14px 10px; text-align: left; flex-direction: row; align-items: center; gap: 8px; }
+.chain li::before { position: static; flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--brand-2); color: #fff; font-size: .75rem; }
+.chain li:last-child::before { background: var(--bad); }
+.timeline .dotc { width: 16px; height: 16px; border-width: 3px; background: var(--lc); }
+.prio span { padding: 6px 14px; }
+.flow .num { font: 700 .9rem "Source Serif 4", Georgia, serif; }
+.flow li { counter-increment: f; } .flow .num::before { content: counter(f); }
+.brand { gap: 0; }
