@@ -25,7 +25,7 @@ window.ROLES = [
   },
   {
     id: 'pre', name: 'Dy. COE (Pre-Exam)', full: 'Deputy Controller of Examinations – Pre-Examination', tone: 'c2', count: '1 post',
-    report: 'Confidential room 7:45 am on every exam day (QP download); otherwise as required for pre-examination work.',
+    report: 'Confidential room 8:00 am on every exam day (QP download); otherwise as required for pre-examination work.',
     groups: [
       ['Time table', [
         'Prepares the programme-wise ESE time table for regular and backlog candidates, avoiding clashes for any candidate.',
@@ -63,7 +63,7 @@ window.ROLES = [
         'Arranges answer books, supplements, seals, envelopes and stationery in adequate stock.'
       ]],
       ['Question papers (every exam day)', [
-        'Downloads the finalised QPs of all three slots of the day between 7:45 and 8:15 am, before first-year lectures.',
+        'Downloads the finalised QPs of all three slots of the day between 8:00 and 8:15 am, before first-year lectures.',
         'Hands the files / printouts to the QP Printing In-charge against signature on F-4 and leaves the system logged off.',
         'If unable to download on any day, informs the COE the previous day so an alternate is named in writing.'
       ]]
