@@ -72,7 +72,7 @@ window.ROLES = [
   },
   {
     id: 'on', name: 'Dy. COE (On-Exam)', full: 'Deputy Controller of Examinations – On-Examination (Conduct)', tone: 'c3', count: '1 post',
-    report: '60 minutes before conduction of exam: 8:30 am, 11:00 am, 1:30 pm.',
+    report: '30 minutes before conduction of exam: 9:00 am, 11:30 am, 2:00 pm.',
     groups: [
       ['Conduction of examination', [
         'In charge of the smooth, fair and secure conduct of every session.',
@@ -206,7 +206,7 @@ window.ROLES = [
   },
   {
     id: 'frisk', name: 'Frisking Supervisor & Staff', full: 'Frisking Supervisor (teaching) with non-teaching frisking staff', tone: 'c8', count: '1 supervisor + 2–4 staff per gate',
-    report: 'Supervisor: 60 minutes before (8:30 am, 11:00 am, 1:30 pm). Staff: 45 minutes before (8:45 am, 11:15 am, 1:45 pm).',
+    report: 'Supervisor and staff: 30 minutes before conduction of exam (9:00 am, 11:30 am, 2:00 pm).',
     groups: [
       ['Team', [
         'Frisking Supervisor (teaching faculty) leads each entry gate.',
@@ -214,7 +214,7 @@ window.ROLES = [
         'If no woman is available, female candidates wait until one arrives; the Dy. COE (On-Exam) arranges one immediately.'
       ]],
       ['Frisking rules', [
-        'Frisking starts 45 minutes before and closes at last entry, 30 minutes after start (10:00 am, 12:30 pm, 3:00 pm).',
+        'Frisking starts 30 minutes before (9:00 am, 11:30 am, 2:00 pm) and closes at last entry, 30 minutes after start (10:00 am, 12:30 pm, 3:00 pm).',
         'Female candidates are frisked only by female staff, behind a screen or in a closed enclosure; male candidates only by male staff.',
         'Pat-down over clothes and visual check only; hand-held metal detector where provided.',
         'Religious items (turban, kara, hijab, burqa, mangalsutra) are respected and checked privately by same-gender staff.',
