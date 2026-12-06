@@ -24,63 +24,118 @@ window.ROLES = [
     no: ['Delegating QP set finalisation to anyone else.', 'Deciding a lapse case without a written hearing.']
   },
   {
-    id: 'pre', name: 'Dy. COE (Pre-Exam)', full: 'Deputy Controller of Examinations – Pre-Exam', tone: 'c2', count: '1 post',
-    report: 'Confidential room 7:45 am on every exam day (download); not required during sessions because of first-year lectures and practicals.',
+    id: 'pre', name: 'Dy. COE (Pre-Exam)', full: 'Deputy Controller of Examinations – Pre-Examination', tone: 'c2', count: '1 post',
+    report: 'Confidential room 7:45 am on every exam day (QP download); otherwise as required for pre-examination work.',
     groups: [
-      ['Before the examination', [
-        'Prepares hall allotment and seating plan; displays them 2 days in advance.',
-        'Prepares session-wise duty allotment of Junior and Senior Supervisors, Frisking staff and Flying Squad (F-2); keeps 10% reserve staff.',
-        'Collects F-1 declarations from all staff before the first session.',
-        'Arranges answer books, supplements, stationery, CCTV and the confidential room.',
+      ['Examination blocks and halls', [
+        'Identifies examination blocks, halls and laboratories and fixes the seating capacity of each.',
+        'Ensures each hall has adequate furniture, lighting, ventilation, drinking water, wall clock and working CCTV.',
+        'Assigns block numbers and hall numbers and displays block-wise directions at the entrance.',
+        'Earmarks a separate hall for PwD candidates, a sick room, the confidential room and the strong room.'
+      ]],
+      ['Seating arrangement', [
+        'Prepares the hall-wise and block-wise seating arrangement from the final list of eligible candidates.',
+        'Seats candidates of the same course apart from one another; mixes programmes in a hall where possible.',
+        'Displays the seating plan on notice boards and at block entrances 2 days before the first paper.',
+        'Prepares desk-wise seat-number stickers and pastes them before each session.',
         'Shares hall-wise candidate counts with the QP Printing In-charge for printing.'
       ]],
-      ['Every exam day', [
+      ['Attendance', [
+        'Generates course-wise and hall-wise candidate attendance sheets (seat number, name, photograph, signature column).',
+        'Hands attendance sheets to the Dy. COE (On-Exam) for each session.',
+        'Compiles session-wise present and absent statements after each session for records and result processing.'
+      ]],
+      ['Staff and material', [
+        'Prepares session-wise duty allotment of Senior and Junior Supervisors, Frisking staff and Flying Squad (F-2); keeps 10% reserve staff.',
+        'Applies the supervision norm: 1 Junior Supervisor for a lab of 20 or a classroom of 30; 2 Junior Supervisors for a hall of 50–60.',
+        'Collects F-1 declarations from all staff before the first session.',
+        'Arranges answer books, supplements, seals, envelopes and stationery in adequate stock.'
+      ]],
+      ['Question papers (every exam day)', [
         'Downloads the finalised QPs of all three slots of the day between 7:45 and 8:15 am, before first-year lectures.',
         'Hands the files / printouts to the QP Printing In-charge against signature on F-4 and leaves the system logged off.',
         'If unable to download on any day, informs the COE the previous day so an alternate is named in writing.'
       ]]
     ],
-    no: ['Downloading on a personal device or outside the confidential room.', 'Keeping any copy of a question paper.', 'Sharing passwords or OTPs with anyone other than the COE.']
+    no: ['Downloading on a personal device or outside the confidential room.', 'Keeping any copy of a question paper.', 'Changing the seating plan after display without the COE\'s written approval.', 'Sharing passwords or OTPs with anyone other than the COE.']
   },
   {
-    id: 'on', name: 'Dy. COE (On-Exam)', full: 'Deputy Controller of Examinations – On-Exam (Conduct)', tone: 'c3', count: '1 post',
+    id: 'on', name: 'Dy. COE (On-Exam)', full: 'Deputy Controller of Examinations – On-Examination (Conduct)', tone: 'c3', count: '1 post',
     report: '60 minutes before conduction of exam: 8:30 am, 11:00 am, 1:30 pm.',
     groups: [
-      ['Before the session', [
+      ['Conduction of examination', [
+        'In charge of the smooth, fair and secure conduct of every session.',
         'Checks staff attendance (F-8); posts reserve staff for absentees so no hall is short.',
-        'Receives sealed QP packets from the QP Printing In-charge 30 minutes before (9:00 am, 11:30 am, 2:00 pm), checks seals, signs F-6.',
-        'Briefs all supervisors 30 minutes before conduction of exam.',
-        'Issues QP packets hall-wise to Junior Supervisors 10 minutes before (9:20 am, 11:50 am, 2:20 pm) against signature.'
+        'Briefs Senior and Junior Supervisors 30 minutes before conduction of exam.',
+        'Takes a round of every block and hall at least once every 30 minutes.',
+        'Handles QP errors, shortages, illness, power failure and other emergencies; informs the COE.'
       ]],
-      ['During the session', [
-        'Takes a round of every hall at least once every 30 minutes.',
-        'Verifies every lapse case on the spot, signs F-11 and seizure memo F-12.',
-        'Handles QP errors, shortages, illness, power failure and other emergencies; informs the COE.',
-        'Receives the Flying Squad and gives full access to halls and records.'
+      ['Answer-book issue and collection', [
+        'Issues answer books and supplements hall-wise to Junior Supervisors against signature before each session.',
+        'Ensures answer books are issued to candidates 15 minutes before (9:15 am, 11:45 am, 2:15 pm).',
+        'Ensures answer books are collected, counted and tallied with the attendance sheet at the end of the session.',
+        'Ensures used answer books and unused stock reach the Dy. COE (Post-Exam) within 30 minutes after the end (F-10).'
       ]],
-      ['After the session', [
-        'Ensures answer books reach the Dy. COE (Post-Exam) within 30 minutes after the end.',
-        'Sends the daily session report (F-15) and all lapse reports to the COE by 5:30 pm.'
+      ['Question-paper distribution', [
+        'Receives sealed QP packets from the QP Printing In-charge 30 minutes before (9:00 am, 11:30 am, 2:00 pm), checks seals and signs F-6.',
+        'Keeps packets in safe custody until issue.',
+        'Issues QP packets hall-wise to Junior Supervisors 10 minutes before (9:20 am, 11:50 am, 2:20 pm) against signature.',
+        'Ensures packets are opened in the hall 5 minutes before, in front of 2 candidates (F-7), and papers are given at start time.'
+      ]],
+      ['Flying Squad', [
+        'Receives the Flying Squad, verifies the COE\'s authority letter and gives full access to halls and records.',
+        'Acts on every observation of the Flying Squad at once and acknowledges its visit report (F-13).'
+      ]],
+      ['Frisking Supervisor and team', [
+        'Posts a Frisking Supervisor and male and female frisking staff at every entry gate for each session.',
+        'Ensures frisking is done with dignity, by same-gender staff, and that no prohibited item enters the block.',
+        'Checks the frisking register (F-9) after entry closes.'
+      ]],
+      ['Lapses', [
+        'Verifies every candidate lapse case on the spot and signs F-11 and the seizure memo F-12.',
+        'Reports staff lapses on F-17.',
+        'Sends all lapse reports with sealed evidence to the COE within 24 hours, for the Lapses Committee.'
+      ]],
+      ['Reporting', [
+        'Sends the daily session report (F-15) to the COE by 5:30 pm.'
       ]]
     ],
     no: ['Sitting in the office for the whole session.', 'Opening any QP packet before its time.', 'Suppressing or settling any lapse case informally.']
   },
   {
-    id: 'post', name: 'Dy. COE (Post-Exam)', full: 'Deputy Controller of Examinations – Post-Exam', tone: 'c4', count: '1 post',
-    report: 'At the end of each session: 11:30 am, 2:00 pm, 4:30 pm.',
+    id: 'post', name: 'Dy. COE (Post-Exam)', full: 'Deputy Controller of Examinations – Post-Examination', tone: 'c4', count: '1 post',
+    report: 'At the end of each session: 11:30 am, 2:00 pm, 4:30 pm; thereafter as per the post-examination schedule.',
     groups: [
-      ['After every session', [
-        'Receives answer books hall-wise with attendance sheets; tallies with present count and absentees (F-10, F-14).',
+      ['Receipt and custody of answer books', [
+        'Receives answer books hall-wise with attendance sheets; tallies with the present count and absentees (F-10, F-14).',
         'Receives lapse-case answer books separately, marked "LAPSE CASE", and keeps them apart.',
-        'Seals bundles course-wise within 30 minutes after the end (12:00 noon, 2:30 pm, 5:00 pm).',
-        'Stores sealed bundles in the strong room or sends them to CAP the same day, recorded in the dispatch register.'
+        'Seals bundles course-wise within 30 minutes after the end (12:00 noon, 2:30 pm, 5:00 pm) and stores them in the strong room.'
       ]],
-      ['After the examination', [
-        'Arranges coding / dummy numbering, CAP (central assessment) and return of assessed answer books.',
-        'Keeps all session records, CCTV footage (at least 90 days) and lapse files ready for the Lapses Committee.'
+      ['Assessment (CAP)', [
+        'Arranges coding / dummy numbering of answer books before assessment.',
+        'Organises the Central Assessment Programme (CAP) with the CAP Director: examiners, schedule and assessment venue.',
+        'Ensures assessment as per the model answers and scheme of marking, within the notified time.',
+        'Ensures mark entry, verification of totals and decoding are done without error.'
+      ]],
+      ['Moderation', [
+        'Arranges moderation of a sample of assessed answer books by the moderator for each course.',
+        'Applies the moderation outcome as per the University rules before result processing.'
+      ]],
+      ['Result declaration', [
+        'Prepares the result-processing data, tabulation and grade sheets.',
+        'Places the results before the competent authority for approval and declares them on the notified date.'
+      ]],
+      ['Photocopy, re-evaluation and re-moderation', [
+        'Receives applications for photocopy of answer books within the notified period and supplies copies.',
+        'Arranges re-evaluation by a different examiner and re-moderation where required, as per the University rules.',
+        'Declares revised results and updates records and grade sheets.'
+      ]],
+      ['Records', [
+        'Keeps all session records, CCTV footage (at least 90 days) and lapse files ready for the Lapses Committee.',
+        'Maintains answer books and records for the retention period prescribed by the University.'
       ]]
     ],
-    no: ['Opening a sealed bundle outside CAP.', 'Accepting answer books without counting.']
+    no: ['Opening a sealed bundle outside CAP.', 'Accepting answer books without counting.', 'Disclosing an examiner\'s or moderator\'s identity or any mark before declaration.']
   },
   {
     id: 'qpc', name: 'QP Printing In-charge', full: 'Question Paper Printing In-charge (faculty)', tone: 'c5', count: '1 post',
