@@ -754,3 +754,28 @@ table.data .num-col { text-align: right; white-space: nowrap; }
 .avail b { font: 700 1.2rem "Source Serif 4", Georgia, serif; color: var(--ink); }
 .avail span { color: var(--ink-2); font-size: .85rem; }
 @media (max-width: 520px) { .avail { grid-template-columns: 1fr; } }
+/* Three-session timeline */
+.tl3 { margin-top: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.tl3-head, .tl3-row { display: grid; grid-template-columns: 1fr 96px 96px 96px; align-items: center; }
+.tl3-head { background: var(--brand); color: #fff; font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+:root[data-theme="dark"] .tl3-head { background: #0c1124; }
+.tl3-head span { padding: 10px 14px; }
+.tl3-head .t { text-align: center; padding: 10px 4px; }
+.tl3-ph { padding: 6px 14px; font-size: .74rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; background: var(--surface-2); border-top: 1px solid var(--line); color: var(--lc); }
+.tl3-ph.ph-b, .tl3-row.ph-b { --lc: #2f5d8a; } .tl3-ph.ph-d, .tl3-row.ph-d { --lc: var(--c3); } .tl3-ph.ph-a, .tl3-row.ph-a { --lc: var(--brand-2); }
+.tl3-row { border-top: 1px solid var(--line); border-left: 4px solid var(--lc); }
+.tl3-what { padding: 9px 12px; display: flex; flex-direction: column; }
+.tl3-what em { font-style: normal; font-size: .7rem; font-weight: 700; color: var(--lc); }
+.tl3-what b { font-size: .92rem; }
+.tl3-what small { color: var(--ink-2); font-size: .78rem; }
+.tl3-row time { text-align: center; font-weight: 700; font-size: .9rem; padding: 8px 2px; height: 100%; display: grid; place-items: center; border-left: 1px solid var(--line); }
+.tl3-row time.s1 { background: color-mix(in srgb, #4a90d9 7%, transparent); }
+.tl3-row time.s2 { background: color-mix(in srgb, #d4a52f 9%, transparent); }
+.tl3-row time.s3 { background: color-mix(in srgb, #d4606f 7%, transparent); }
+@media (max-width: 600px) {
+  .tl3-head, .tl3-row { grid-template-columns: 1fr 62px 62px 62px; }
+  .tl3-head span:first-child { padding: 8px 10px; }
+  .tl3-row time { font-size: .76rem; }
+  .tl3-what { padding: 8px 8px; } .tl3-what b { font-size: .84rem; }
+}
+@media (max-width: 600px) { .tl3-head .t { font-size: .62rem; letter-spacing: 0; } }

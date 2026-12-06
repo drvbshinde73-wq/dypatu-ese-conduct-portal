@@ -288,15 +288,18 @@
   const T0 = { 1: 570, 2: 720, 3: 870 };
   const hm = m => { const h = Math.floor(m / 60), mm = m % 60, h12 = ((h + 11) % 12) + 1; return h12 + ':' + String(mm).padStart(2, '0') + (h < 12 ? ' am' : ' pm'); };
   const rel = o => o === 0 ? 'Start' : o < 0 ? '−' + (-o) + ' min' : o >= 120 ? 'End' + (o > 120 ? ' +' + (o - 120) : '') : '+' + o + ' min';
-  function renderTL(sl) {
-    $('#timeline').innerHTML = TL.map(([o, t, w, ph]) => '<li class="ph-' + ph + '"><time>' + hm(T0[sl] + o) + '<small>' + rel(o) + '</small></time><span class="dotc"></span><div><b>' + esc(t) + '</b>' + (w ? '<small>' + esc(w) + '</small>' : '') + '</div></li>').join('');
+  function renderTL() {
+    const PHL = { b: 'Before the exam', d: 'During the exam', a: 'After the exam' };
+    $('#timeline').innerHTML = '<div class="tl3-head"><span>Step</span><span class="t s1">9:30 session</span><span class="t s2">12:00 session</span><span class="t s3">2:30 session</span></div>' +
+      TL.map(([o, t, w, ph], i) => (i === 0 || TL[i - 1][3] !== ph ? '<div class="tl3-ph ph-' + ph + '">' + PHL[ph] + '</div>' : '') +
+        '<div class="tl3-row ph-' + ph + '"><div class="tl3-what"><em>' + rel(o) + '</em><b>' + esc(t) + '</b>' + (w ? '<small>' + esc(w) + '</small>' : '') + '</div>' +
+        [1, 2, 3].map(s => '<time class="t s' + s + '">' + hm(T0[s] + o) + '</time>').join('') + '</div>').join('');
   }
   const PHN = { b: 'Before conduction of exam', d: 'During the exam', a: 'After the exam' };
   $('#tlTable').innerHTML = TL.map(([o, t, w, ph], i) => (i === 0 || TL[i - 1][3] !== ph ? '<tr class="ph"><td colspan="6">' + PHN[ph] + '</td></tr>' : '') +
     '<tr><td>' + esc(t) + '</td><td>' + esc(w) + '</td><td>' + rel(o) + '</td>' + [1, 2, 3].map(s => '<td>' + hm(T0[s] + o) + '</td>').join('') + '</tr>').join('');
 
-  $('#tlSlot').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$('#tlSlot button').forEach(x => x.classList.toggle('on', x === b)); renderTL(+b.dataset.v); });
-  renderTL(1);
+  renderTL();
 
   /* ---------- Roles ---------- */
   const ROLES = window.ROLES || [];
