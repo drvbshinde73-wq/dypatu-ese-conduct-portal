@@ -11,9 +11,9 @@
   /* ---------- Theme ---------- */
   $('#themeBtn').addEventListener('click', () => {
     const root = document.documentElement;
-    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    const dark = root.dataset.theme === 'dark';
     root.dataset.theme = dark ? 'light' : 'dark';
-    store.set('ese-theme', root.dataset.theme);
+    store.set('ese-theme2', root.dataset.theme);
   });
 
   /* ---------- Tabs (hash routing) ---------- */
@@ -42,7 +42,7 @@
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const fmt = d => Number(d.slice(8)) + ' ' + MON.at(Number(d.slice(5, 7)) - 1) + ' ' + d.slice(0, 4);
   const dates = [...new Set(TT.map(e => e.d))].sort();
-  const progs = [...new Set(TT.map(e => e.pr))];
+  const progs = [...new Set(TT.map(e => e.pr))].sort((a, b) => TT.findIndex(e => e.pr === a && e.pt === 1) - TT.findIndex(e => e.pr === b && e.pt === 1));
   const state = { q: '', pr: '', pt: '', s: '', d: '' };
 
   if (dates.length) { $('#firstDate').textContent = fmt(dates[0]); $('#lastDate').textContent = fmt(dates.at(-1)); }
@@ -52,15 +52,6 @@
     [dates.length, 'Exam days'], [sessions.size, 'Sessions'], [progs.length, 'Programmes'], [papers, 'Course papers'],
     [3, 'Slots a day'], [(window.ROLES || []).length, 'Duty roles']
   ].map(([n, l]) => '<div class="stat"><b data-n="' + n + '">' + n + '</b><span>' + l + '</span></div>').join('');
-
-  /* Animated counters */
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!still) $$('#statGrid b[data-n]').forEach((el, i) => {
-    const n = +el.dataset.n, t0 = performance.now() + i * 90, dur = 1100;
-    el.textContent = '0';
-    const tick = now => { const k = Math.min(1, Math.max(0, (now - t0) / dur)); el.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); };
-    requestAnimationFrame(tick);
-  });
 
   /* Live session widget (IST) */
   const START = { 1: '09:30', 2: '12:00', 3: '14:30' };
@@ -73,19 +64,19 @@
     const tgt = cur ? cur.en : nxt ? nxt.st : null;
     const it = cur || nxt;
     $('#live').classList.toggle('on-air', !!cur);
-    if (!it) { $('#liveTag').textContent = 'Examination complete'; $('#liveTitle').textContent = 'All ' + live.length + ' sessions are over'; $('#countdown').innerHTML = ''; $('#liveBig').textContent = '✓'; $('#liveSmall').textContent = 'Completed'; return; }
+    if (!it) { $('#liveTag').textContent = 'Examination complete'; $('#liveTitle').textContent = 'All ' + live.length + ' sessions are over'; $('#countdown').innerHTML = ''; return; }
     const groups = TT.filter(e => e.d === it.d && e.s === it.sl).length;
     $('#liveTag').textContent = cur ? 'Session in progress · ends in' : 'Next session starts in';
     $('#liveTitle').textContent = fmt(it.d) + ' · ' + SLOT[it.sl] + ' · ' + groups + ' groups';
     let ms = Math.max(0, tgt - now);
     const D = Math.floor(ms / 864e5), H = Math.floor(ms / 36e5) % 24, M = Math.floor(ms / 6e4) % 60, S = Math.floor(ms / 1e3) % 60;
     $('#countdown').innerHTML = [[D, 'Days'], [H, 'Hrs'], [M, 'Min'], [S, 'Sec']].map(([v, l]) => '<div><b>' + pad(v) + '</b><span>' + l + '</span></div>').join('');
-    const done = live.filter(x => x.en <= now).length;
-    $('#liveBig').textContent = done + '/' + live.length;
-    $('#liveSmall').textContent = 'sessions done';
   }
   tickLive(); setInterval(tickLive, 1000);
 
+  const dsel = $('#ttDate');
+  dates.forEach(d => { const o = document.createElement('option'); o.value = d; o.textContent = fmt(d) + ' · ' + (TT.find(e => e.d === d) || {}).w; dsel.appendChild(o); });
+  dsel.addEventListener('change', e => { state.d = e.target.value; renderTT(); });
   const sel = $('#ttProg');
   progs.forEach(p => { const o = document.createElement('option'); o.value = p; o.textContent = p; sel.appendChild(o); });
 
@@ -164,13 +155,14 @@
     const b = e.target.closest('.cell'); if (!b) return;
     if (state.d === b.dataset.d && state.s === b.dataset.s) { state.d = ''; state.s = ''; }
     else { state.d = b.dataset.d; state.s = b.dataset.s; }
+    dsel.value = state.d;
     $$('#ttSlot button').forEach(x => x.classList.toggle('on', x.dataset.v === state.s));
     renderTT();
     $('#ttListTitle').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   $('#ttReset').addEventListener('click', () => {
     Object.assign(state, { q: '', pr: '', pt: '', s: '', d: '' });
-    $('#ttSearch').value = ''; sel.value = ''; $('#ttPart').value = '';
+    $('#ttSearch').value = ''; sel.value = ''; $('#ttPart').value = ''; dsel.value = '';
     $$('#ttSlot button').forEach(x => x.classList.toggle('on', x.dataset.v === ''));
     renderTT();
   });
@@ -249,21 +241,6 @@
     $('#printBtn').addEventListener('click', () => window.print());
     setTimeout(() => $('#formView').scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
   }
-
-  /* Reveal on scroll */
-  if ('IntersectionObserver' in window && !still) {
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -40px 0px' });
-    const watch = () => $$('.rule-grid li, .node, .norm, .slot-card, .flow li, .emg, .fcard, .callout, .card').forEach(el => { if (!el.classList.contains('rv')) { el.classList.add('rv'); io.observe(el); } });
-    watch(); window.addEventListener('hashchange', () => setTimeout(watch, 50));
-    new MutationObserver(watch).observe($('#main'), { childList: true, subtree: true });
-  }
-
-  /* Pointer glow on cards */
-  document.addEventListener('pointermove', e => {
-    const c = e.target.closest && e.target.closest('.stat, .norm, .node, .rule-grid li, .fcard, .emg, .slot-card, .day');
-    if (!c) return; const r = c.getBoundingClientRect();
-    c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
-  });
 
   show();
   window.addEventListener('load', () => setTimeout(() => window.scrollTo(0, 0), 0));
