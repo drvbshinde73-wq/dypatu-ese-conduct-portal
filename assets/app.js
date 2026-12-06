@@ -46,7 +46,12 @@
   const codesOf = p => { const i = p.indexOf(' : '); return (i > 0 ? p.slice(0, i) : '').split('/').map(c => c.trim()).filter(Boolean); };
   const stuVal = v => v == null ? 0 : typeof v === 'object' ? (+v.r || 0) + (+v.b || 0) : (+v || 0);
   const stuPaper = p => codesOf(p).reduce((n, c) => n + stuVal(STU[c]), 0);
-  const stuEntry = e => { const byCode = e.p.reduce((n, p) => n + stuPaper(p), 0); return byCode || +clsOf(e) || 0; };
+  const BCLS = window.CLASS_BACKLOG || {};
+  const HAS_BACK = Object.keys(BCLS).length > 0 || Object.values(STU).some(v => typeof v === 'object' && +v.b);
+  const codeSplit = e => e.p.reduce((a, p) => { codesOf(p).forEach(c => { const v = STU[c]; if (v == null) return; if (typeof v === 'object') { a.r += +v.r || 0; a.b += +v.b || 0; } else if (e.pt === 2) a.b += +v || 0; else a.r += +v || 0; a.any = true; }); return a; }, { r: 0, b: 0, any: false });
+  const stuSplit = e => { const c = codeSplit(e); if (c.any) return { r: c.r, b: c.b };
+    return { r: e.pt === 1 ? (+clsOf(e) || 0) : 0, b: +BCLS[e.pr + '|' + e.g] || 0 }; };
+  const stuEntry = e => { const s = stuSplit(e); return s.r + s.b; };
   const nfmt = n => n.toLocaleString('en-IN');
   const SLOT = { 1: '9:30 – 11:30 am', 2: '12:00 – 2:00 pm', 3: '2:30 – 4:30 pm' };
   const SLOTSHORT = { 1: '9:30', 2: '12:00', 3: '2:30' };
@@ -178,6 +183,21 @@
     }).join('');
   }
 
+  function cellStu(e) {
+    const s = stuSplit(e), t = s.r + s.b;
+    if (!t) return '<small class="muted">–</small>';
+    return '<b>' + nfmt(t) + '</b>' + (s.r && s.b ? '<br><small class="muted">R ' + nfmt(s.r) + ' · B ' + nfmt(s.b) + '</small>' : s.b ? '<br><small class="muted">backlog</small>' : '');
+  }
+  function renderStuSummary(rows) {
+    const r = rows.reduce((a, e) => a + stuSplit(e).r, 0), b = rows.reduce((a, e) => a + stuSplit(e).b, 0);
+    const one = state.d && state.s;
+    const unit = one ? 'students' : 'student-papers';
+    const sessN = new Set(rows.map(e => e.d + e.s)).size;
+    $('#stuSum').innerHTML =
+      '<div class="ss reg"><span>Regular</span><b>' + nfmt(r) + '</b><small>' + unit + '</small></div>' +
+      '<div class="ss back"><span>Backlog</span><b>' + (HAS_BACK ? nfmt(b) : '—') + '</b><small>' + (HAS_BACK ? unit : 'awaiting data') + '</small></div>' +
+      '<div class="ss tot"><span>Total</span><b>' + nfmt(r + b) + '</b><small>' + (one ? 'in this session' : 'across ' + sessN + ' session' + (sessN === 1 ? '' : 's')) + '</small></div>';
+  }
   function renderList() {
     const rows = TT.filter(e => match(e));
     const tb = $('#ttTable tbody');
@@ -198,9 +218,10 @@
         }).join('');
         return '<tr class="' + (first ? 'grp' : '') + '"><td class="nowrap">' + (first ? '<b>' + fmt(e.d) + '</b><br><small>' + e.w + '</small>' : '') + '</td>' +
           '<td class="nowrap">' + (first ? '<span class="pill s' + e.s + '">' + SLOT[e.s] + '</span>' : '') + '</td>' +
-          '<td>' + esc(e.pr) + '<br><small class="muted">Part ' + (e.pt === 1 ? 'I' : 'II') + '</small></td><td>' + esc(e.g) + '</td><td>' + ps + '</td><td class="num-col">' + (HAS_STU ? (stuEntry(e) ? '<b>' + nfmt(stuEntry(e)) + '</b>' : '<small class="muted">–</small>') + (first ? '<br><small class="muted">session ' + nfmt(rows.filter(r => r.d + r.s === key).reduce((n, r) => n + stuEntry(r), 0)) + '</small>' : '') : '<small class="muted">–</small>') + '</td></tr>';
+          '<td>' + esc(e.pr) + '<br><small class="muted">Part ' + (e.pt === 1 ? 'I' : 'II') + '</small></td><td>' + esc(e.g) + '</td><td>' + ps + '</td><td class="num-col">' + cellStu(e) + (HAS_STU && first ? '<br><small class="muted">session ' + nfmt(rows.filter(r => r.d + r.s === key).reduce((n, r) => n + stuEntry(r), 0)) + '</small>' : '') + '</td></tr>';
       }).join('');
     }
+    renderStuSummary(rows);
     const n = rows.reduce((a, e) => a + e.p.length, 0);
     $('#ttCount').textContent = rows.length + ' programme groups · ' + n + ' course papers' + (HAS_STU ? ' · ' + nfmt(rows.reduce((a, e) => a + stuEntry(e), 0)) + ' students' : '') + ' shown.' + (HAS_STU ? '' : ' Student counts will appear here once they are received.');
     let t = 'All sessions';

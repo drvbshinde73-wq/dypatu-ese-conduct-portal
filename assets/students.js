@@ -21,4 +21,7 @@ window.CLASS_STUDENTS = {
   'MBA-ABM|Second Year': 34,
   'MBA-PHM|Second Year': 27
 };
+/* CLASS_BACKLOG: backlog candidates by programme and class label as shown in the timetable, e.g.
+     'B. Tech CSE|Second Year Sem-IV (Backlog)': 12,   'B. Tech CSE|Second Year Sem-III': 5  (backlog in an odd-semester paper) */
+window.CLASS_BACKLOG = {};
 window.STUDENTS = {};
