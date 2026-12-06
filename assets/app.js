@@ -49,10 +49,28 @@
   if (dates.length) { $('#firstDate').textContent = fmt(dates[0]); $('#lastDate').textContent = fmt(dates.at(-1)); }
   const sessions = new Set(TT.map(e => e.d + e.s));
   const papers = TT.reduce((n, e) => n + e.p.length, 0);
-  $('#statGrid').innerHTML = [
-    [dates.length, 'Exam days'], [sessions.size, 'Sessions'], [progs.length, 'Programmes'], [papers, 'Course papers'],
-    [3, 'Slots a day'], [(window.ROLES || []).length, 'Duty roles']
-  ].map(([n, l], i) => '<div class="stat">' + ic(['calcheck', 'clock', 'hall', 'doc', 'flag', 'users'][i], 'sic') + '<b data-n="' + n + '">' + n + '</b><span>' + l + '</span></div>').join('');
+  {
+    const today = new Date(Date.now() + (new Date().getTimezoneOffset() + 330) * 6e4).toISOString().slice(0, 10);
+    const daysDone = dates.filter(d => d < today).length;
+    const bySlot = [1, 2, 3].map(s => [...sessions].filter(k => k.endsWith(String(s))).length);
+    const p1 = TT.filter(e => e.pt === 1).reduce((n, e) => n + e.p.length, 0), p2 = papers - p1;
+    const schools = new Set(TT.map(e => e.sec)).size;
+    const pct = (x, t) => (t ? (x / t * 100).toFixed(1) : 0) + '%';
+    const bar = segs => '<div class="sbar">' + segs.map(([v, c]) => '<i class="' + c + '" style="width:' + v + '"></i>').join('') + '</div>';
+    const key = items => '<div class="skey">' + items.map(([c, t]) => '<span><i class="' + c + '"></i>' + t + '</span>').join('') + '</div>';
+    const S = [
+      [dates.length, 'Exam days', fmt(dates[0]).replace(/ \d{4}$/, '') + ' – ' + fmt(dates.at(-1)).replace(/ \d{4}$/, ''),
+        bar([[pct(daysDone, dates.length), 'k-done'], [pct(dates.length - daysDone, dates.length), 'k-left']]) + key([['k-done', daysDone + ' done'], ['k-left', (dates.length - daysDone) + ' to go']])],
+      [sessions.size, 'Sessions', 'across all exam days',
+        bar(bySlot.map((v, i) => [pct(v, sessions.size), 'k-s' + (i + 1)])) + key(bySlot.map((v, i) => ['k-s' + (i + 1), v + ' at ' + SLOTSHORT[i + 1]]))],
+      [papers, 'Course papers', 'regular and backlog',
+        bar([[pct(p1, papers), 'k-p1'], [pct(p2, papers), 'k-p2']]) + key([['k-p1', p1 + ' Part I'], ['k-p2', p2 + ' Part II']])],
+      [progs.length, 'Programmes', 'in ' + schools + ' schools', ''],
+      [3, 'Slots a day', '9:30 · 12:00 · 2:30', ''],
+      [(window.ROLES || []).length, 'Duty roles', 'COE to frisking team', '']
+    ];
+    $('#statGrid').innerHTML = S.map(([n, l, cap, viz], i) => '<div class="stat' + (i < 3 ? ' major' : ' minor') + '"><div class="sn"><b data-n="' + n + '">' + n + '</b><span>' + l + '</span></div><small>' + cap + '</small>' + viz + '</div>').join('');
+  }
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!still) $$('#statGrid b[data-n]').forEach((el, i) => { const n = +el.dataset.n, t0 = performance.now() + 150 + i * 80, dur = 1000; el.textContent = '0';
     const tick = now => { const k = Math.min(1, Math.max(0, (now - t0) / dur)); el.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
