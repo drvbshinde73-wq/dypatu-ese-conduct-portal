@@ -736,3 +736,6 @@ body { background: radial-gradient(1200px 500px at 50% -200px, color-mix(in srgb
 :root[data-theme="dark"] .stat .sprog b { color: var(--ink); }
 .node .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
 .node .tags em { font-style: normal; font-size: .72rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--nc) 45%, var(--line)); color: var(--ink); }
+.stu { display: inline-block; margin-left: 6px; padding: 0 7px; border-radius: 999px; font-size: .74rem; font-weight: 700; background: color-mix(in srgb, var(--brand) 10%, transparent); color: var(--brand); }
+:root[data-theme="dark"] .stu { color: var(--ink); }
+table.data .num-col { text-align: right; white-space: nowrap; }

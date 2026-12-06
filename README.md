@@ -27,6 +27,7 @@ Open `index.html` in any browser. To host it, enable **GitHub Pages** (Settings 
 | --- | --- |
 | Duties, cases, emergencies, formats | `assets/content.js` |
 | Approved duty allotment (name search) | `assets/duties.js` |
+| Students appearing, by course code | `assets/students.js` |
 | Timetable papers | `assets/timetable.js` (from the final timetable PDF) |
 | Session timings, QP flow, overview text | `index.html` |
 | Colours and layout | `assets/style.css` |
