@@ -716,3 +716,21 @@ body { background: radial-gradient(1200px 500px at 50% -200px, color-mix(in srgb
 .stat-grid .stat { align-items: stretch; text-align: left; }
 .stat .sn { justify-content: flex-start; }
 .sbar { width: 100%; flex: none; }
+.k-live { background: #3aa06a; }
+.sprog { font-size: .78rem; color: var(--ink-2); font-weight: 600; margin-top: 4px; }
+.sprog b { color: var(--brand); font-size: .9rem; }
+:root[data-theme="dark"] .sprog b { color: var(--ink); }
+.sprog.small { margin-top: 6px; }
+.slotchips { display: flex; gap: 4px; margin-top: 6px; flex-wrap: wrap; }
+.sc { display: flex; flex-direction: column; align-items: center; flex: 1; min-width: 52px; padding: 4px 2px; border-radius: 6px; font-size: .64rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; border: 1px solid var(--line); color: var(--ink-2); background: var(--surface); }
+.sc b { font-size: .82rem; text-transform: none; color: var(--ink); }
+.sc.done { background: color-mix(in srgb, var(--brand) 12%, var(--surface)); color: var(--brand); }
+.sc.live { background: #3aa06a; color: #fff; border-color: #3aa06a; } .sc.live b { color: #fff; }
+.sc.none { opacity: .5; }
+@media (max-width: 600px) { .stat.minor .slotchips { display: none; } }
+.stat .sprog b, .stat .sc b { display: inline; font: 700 .9rem/1.2 Inter, system-ui, sans-serif; background: none; color: var(--brand); -webkit-text-fill-color: currentColor; }
+.stat .sc b { display: block; font-size: .78rem; color: var(--ink); }
+.stat .sc.live b { color: #fff; }
+.slotchips { flex-wrap: nowrap; }
+.sc { min-width: 0; font-size: .6rem; letter-spacing: .02em; }
+:root[data-theme="dark"] .stat .sprog b { color: var(--ink); }

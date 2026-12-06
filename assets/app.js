@@ -49,30 +49,55 @@
   if (dates.length) { $('#firstDate').textContent = fmt(dates[0]); $('#lastDate').textContent = fmt(dates.at(-1)); }
   const sessions = new Set(TT.map(e => e.d + e.s));
   const papers = TT.reduce((n, e) => n + e.p.length, 0);
-  {
-    const today = new Date(Date.now() + (new Date().getTimezoneOffset() + 330) * 6e4).toISOString().slice(0, 10);
-    const daysDone = dates.filter(d => d < today).length;
-    const bySlot = [1, 2, 3].map(s => [...sessions].filter(k => k.endsWith(String(s))).length);
-    const p1 = TT.filter(e => e.pt === 1).reduce((n, e) => n + e.p.length, 0), p2 = papers - p1;
-    const schools = new Set(TT.map(e => e.sec)).size;
-    const pct = (x, t) => (t ? (x / t * 100).toFixed(1) : 0) + '%';
-    const bar = segs => '<div class="sbar">' + segs.map(([v, c]) => '<i class="' + c + '" style="width:' + v + '"></i>').join('') + '</div>';
-    const key = items => '<div class="skey">' + items.map(([c, t]) => '<span><i class="' + c + '"></i>' + t + '</span>').join('') + '</div>';
+  /* ---------- At a glance, with live completion ---------- */
+  const START_MIN = { 1: 570, 2: 720, 3: 870 };
+  const sessList = [...sessions].map(k => { const d = k.slice(0, 10), s = +k.slice(10); const st = new Date(d + 'T00:00:00+05:30').getTime() + START_MIN[s] * 6e4; return { d, s, st, en: st + 120 * 6e4 }; });
+  const asof = (() => { const m = location.search.match(/[?&]asof=([\dT:-]+)/); return m ? new Date(m[1] + (m[1].length <= 10 ? 'T23:59' : '') + ':00+05:30').getTime() : null; })();
+  const nowMs = () => asof || Date.now();
+  const schools = new Set(TT.map(e => e.sec)).size;
+  const pct = (x, t) => (t ? Math.round(x / t * 1000) / 10 : 0);
+  const bar = segs => '<div class="sbar">' + segs.map(([v, c]) => '<i class="' + c + '" style="width:' + v + '%"></i>').join('') + '</div>';
+  const key = items => '<div class="skey">' + items.map(([c, t]) => '<span><i class="' + c + '"></i>' + t + '</span>').join('') + '</div>';
+  function renderStats() {
+    const now = nowMs();
+    const done = sessList.filter(x => x.en <= now), live = sessList.find(x => x.st <= now && now < x.en);
+    const doneKeys = new Set(done.map(x => x.d + x.s));
+    const daysDone = dates.filter(d => sessList.filter(x => x.d === d).every(x => x.en <= now)).length;
+    const papersDone = TT.filter(e => doneKeys.has(e.d + e.s)).reduce((n, e) => n + e.p.length, 0);
+    const papersLive = live ? TT.filter(e => e.d === live.d && e.s === live.s).reduce((n, e) => n + e.p.length, 0) : 0;
+    const progsDone = progs.filter(pr => TT.filter(e => e.pr === pr).every(e => doneKeys.has(e.d + e.s))).length;
+    const started = done.length || live;
+    const finished = done.length === sessList.length;
+    const todayIso = new Date(now + 330 * 6e4).toISOString().slice(0, 10);
+    const todays = sessList.filter(x => x.d === todayIso).sort((a, b) => a.s - b.s);
+    const prog = (n, t, extraLive, label) => {
+      const p = pct(n, t), pl = pct(extraLive || 0, t);
+      return bar([[p, 'k-done'], [pl, 'k-live'], [100 - p - pl, 'k-left']]) +
+        '<div class="sprog"><b>' + (started ? p + '%' : '0%') + '</b> ' + (finished ? 'complete' : n + ' of ' + t + ' ' + label) + (extraLive ? ' · ' + extraLive + ' in progress' : '') + '</div>';
+    };
+    let slotsViz;
+    if (todays.length) {
+      slotsViz = '<div class="slotchips">' + [1, 2, 3].map(s => { const x = todays.find(t => t.s === s); const st = !x ? 'none' : x.en <= now ? 'done' : (x.st <= now ? 'live' : 'next');
+        return '<span class="sc ' + st + '"><b>' + SLOTSHORT[s] + '</b>' + { none: '—', done: 'Done', live: 'Live', next: 'Next' }[st] + '</span>'; }).join('') + '</div>';
+    } else slotsViz = '<small>9:30 · 12:00 · 2:30</small>';
     const S = [
-      [dates.length, 'Exam days', fmt(dates[0]).replace(/ \d{4}$/, '') + ' – ' + fmt(dates.at(-1)).replace(/ \d{4}$/, ''),
-        bar([[pct(daysDone, dates.length), 'k-done'], [pct(dates.length - daysDone, dates.length), 'k-left']]) + key([['k-done', daysDone + ' done'], ['k-left', (dates.length - daysDone) + ' to go']])],
-      [sessions.size, 'Sessions', 'across all exam days',
-        bar(bySlot.map((v, i) => [pct(v, sessions.size), 'k-s' + (i + 1)])) + key(bySlot.map((v, i) => ['k-s' + (i + 1), v + ' at ' + SLOTSHORT[i + 1]]))],
-      [papers, 'Course papers', 'regular and backlog',
-        bar([[pct(p1, papers), 'k-p1'], [pct(p2, papers), 'k-p2']]) + key([['k-p1', p1 + ' Part I'], ['k-p2', p2 + ' Part II']])],
-      [progs.length, 'Programmes', 'in ' + schools + ' schools', ''],
-      [3, 'Slots a day', '9:30 · 12:00 · 2:30', ''],
-      [(window.ROLES || []).length, 'Duty roles', 'COE to frisking team', '']
+      [dates.length, 'Exam days', fmt(dates[0]).replace(/ \d{4}$/, '') + ' – ' + fmt(dates.at(-1)).replace(/ \d{4}$/, ''), prog(daysDone, dates.length, 0, 'days done'), 'major'],
+      [sessions.size, 'Sessions', [1, 2, 3].map(s => sessList.filter(x => x.s === s).length + ' at ' + SLOTSHORT[s]).join(' · '), prog(done.length, sessList.length, live ? 1 : 0, 'done'), 'major'],
+      [papers, 'Course papers', TT.filter(e => e.pt === 1).reduce((n, e) => n + e.p.length, 0) + ' Part I · ' + TT.filter(e => e.pt === 2).reduce((n, e) => n + e.p.length, 0) + ' Part II', prog(papersDone, papers, papersLive, 'conducted'), 'major'],
+      [progs.length, 'Programmes', 'in ' + schools + ' schools', started ? '<div class="sprog small"><b>' + progsDone + '</b> of ' + progs.length + ' completed</div>' : '', 'minor'],
+      [3, 'Slots a day', todays.length ? 'Today' : '', slotsViz, 'minor'],
+      [(window.ROLES || []).length, 'Duty roles', 'COE to frisking team', '', 'minor']
     ];
-    $('#statGrid').innerHTML = S.map(([n, l, cap, viz], i) => '<div class="stat' + (i < 3 ? ' major' : ' minor') + '"><div class="sn"><b data-n="' + n + '">' + n + '</b><span>' + l + '</span></div><small>' + cap + '</small>' + viz + '</div>').join('');
+    const first = !$('#statGrid').children.length;
+    $('#statGrid').innerHTML = S.map(([n, l, cap, viz, cls]) => '<div class="stat ' + cls + '"><div class="sn"><b data-n="' + n + '">' + n + '</b><span>' + l + '</span></div>' + (cap ? '<small>' + cap + '</small>' : '') + viz + '</div>').join('');
+    $('#statGrid').classList.toggle('started', !!started);
+    return first;
   }
+  const firstStats = renderStats();
+  let lastMin = -1;
+  setInterval(() => { const m = Math.floor(nowMs() / 6e4); if (m !== lastMin) { lastMin = m; renderStats(); } }, 5000);
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!still) $$('#statGrid b[data-n]').forEach((el, i) => { const n = +el.dataset.n, t0 = performance.now() + 150 + i * 80, dur = 1000; el.textContent = '0';
+  if (!still && firstStats) $$('#statGrid b[data-n]').forEach((el, i) => { const n = +el.dataset.n, t0 = performance.now() + 150 + i * 80, dur = 1000; el.textContent = '0';
     const tick = now => { const k = Math.min(1, Math.max(0, (now - t0) / dur)); el.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
 
   /* Live session widget (IST) */
@@ -80,7 +105,7 @@
   const live = [...sessions].map(k => { const d = k.slice(0, 10), sl = +k.slice(10); const st = new Date(d + 'T' + START[sl] + ':00+05:30'); return { d, sl, st, en: new Date(st.getTime() + 2 * 3600e3) }; }).sort((x, y) => x.st - y.st);
   const pad = n => String(n).padStart(2, '0');
   function tickLive() {
-    const now = new Date();
+    const now = new Date(nowMs());
     const ist = new Date(now.getTime() + (now.getTimezoneOffset() + 330) * 6e4);
     const sec = ist.getSeconds(), min = ist.getMinutes() + sec / 60, hr = (ist.getHours() % 12) + min / 60;
     [['#hH', hr * 30], ['#hM', min * 6], ['#hS', sec * 6]].forEach(([s, d]) => { const el = $(s); if (el) el.setAttribute('transform', 'rotate(' + d + ' 100 100)'); });
