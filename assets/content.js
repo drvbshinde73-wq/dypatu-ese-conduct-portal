@@ -81,7 +81,7 @@ window.ROLES = [
         'Takes a round of every block and hall at least once every 30 minutes.',
         'Handles QP errors, shortages, illness, power failure and other emergencies; informs the COE.'
       ]],
-      ['Answer-book issue and collection', [
+      ['Answer books distribution & collection', [
         'Issues answer books and supplements hall-wise to Junior Supervisors against signature before each session.',
         'Ensures answer books are issued to candidates 15 minutes before (9:15 am, 11:45 am, 2:15 pm).',
         'Ensures answer books are collected, counted and tallied with the attendance sheet at the end of the session.',
@@ -181,7 +181,7 @@ window.ROLES = [
         'Deposits mobile and gadgets and checks the hall by 20 minutes before (9:10 am, 11:40 am, 2:10 pm).',
         'Checks the hall: desks, walls, floor; removes any written material.',
         'Seats candidates as per seating plan; verifies hall ticket and ID card against face and seating plan.',
-        'Issues answer books 15 minutes before (9:15 am, 11:45 am, 2:15 pm) and signs each answer book after verification.',
+        'Distributes answer books 15 minutes before (9:15 am, 11:45 am, 2:15 pm) and signs each answer book after verification.',
         'Collects the QP packet from the Dy. COE (On-Exam) 10 minutes before; opens it at 5 minutes before in front of 2 candidates (F-7).'
       ]],
       ['During the paper', [

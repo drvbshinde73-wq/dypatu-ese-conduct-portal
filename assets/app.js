@@ -263,7 +263,7 @@
     [-30, 'Staff report · sign register · frisking starts at gates', 'Senior & Junior Supervisors, Frisking team', 'b'],
     [-25, 'Duty allotment & hall lists collected · answer books & stationery issued hall-wise', 'Dy. COE (On) → Junior Supervisors', 'b'],
     [-20, 'Deposit mobile · check hall · sealed QP packets handed over · briefing', 'All supervisors · QP Printing In-charge → Dy. COE (On) (F-6)', 'b'],
-    [-15, 'Candidates seated as per seating plan · answer books issued', 'Junior Supervisors', 'b'],
+    [-15, 'Candidates seated as per seating plan · answer books distributed', 'Junior Supervisors', 'b'],
     [-10, 'QP packet issued to hall · candidates fill answer-book front page', 'Dy. COE (On) → Junior Supervisor', 'b'],
     [-5, 'QP packet shown and opened before 2 candidates', 'Junior Supervisors (F-7)', 'b'],
     [0, 'Question papers distributed · writing starts', 'Junior Supervisors', 'd'],
