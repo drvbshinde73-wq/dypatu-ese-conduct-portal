@@ -260,25 +260,41 @@
 
   /* ---------- Session timeline ---------- */
   const TL = [
-    [-30, 'clock', 'Staff report · sign register · frisking starts', 'Senior & Junior Supervisors · Frisking team', 'b'],
-    [-20, 'package', 'Deposit mobile · check hall · QP packets handed over', 'QP Printing In-charge → Dy. COE (On) · supervisors briefed', 'b'],
-    [-15, 'book', 'Candidates seated · answer books issued', '', 'b'],
-    [-10, 'package', 'QP packet to hall', '', 'b'],
-    [-5, 'unlock', 'Packet opened before 2 candidates', 'F-7', 'b'],
-    [0, 'flag', 'Writing starts', '', 'd'],
-    [30, 'door', 'Last entry · frisking closes', '', 'd'],
-    [60, 'door', 'Earliest exit', '', 'd'],
-    [90, 'bell', '30 minutes left', '', 'd'],
-    [110, 'bell', '10 minutes left', '', 'd'],
-    [120, 'book', 'Exam ends · collect & count', '', 'a'],
-    [150, 'check', 'Answer books to Dy. COE (Post)', 'F-10 · F-14', 'a']
+    [-30, 'Staff report · sign register · frisking starts at gates', 'Senior & Junior Supervisors, Frisking team', 'b'],
+    [-25, 'Duty allotment & hall lists collected · answer books & stationery issued hall-wise', 'Dy. COE (On) → Junior Supervisors', 'b'],
+    [-20, 'Deposit mobile · check hall · sealed QP packets handed over · briefing', 'All supervisors · QP Printing In-charge → Dy. COE (On) (F-6)', 'b'],
+    [-15, 'Candidates seated as per seating plan · answer books issued', 'Junior Supervisors', 'b'],
+    [-10, 'QP packet issued to hall · candidates fill answer-book front page', 'Dy. COE (On) → Junior Supervisor', 'b'],
+    [-5, 'QP packet shown and opened before 2 candidates', 'Junior Supervisors (F-7)', 'b'],
+    [0, 'Question papers distributed · writing starts', 'Junior Supervisors', 'd'],
+    [5, 'Hall ticket & ID verified · attendance sheet signed', 'Junior Supervisors', 'd'],
+    [10, 'Answer books signed after verification', 'Junior Supervisors', 'd'],
+    [15, 'First round of all halls', 'Senior Supervisors', 'd'],
+    [20, 'Absentees marked in red on attendance sheet', 'Junior Supervisors', 'd'],
+    [25, 'Hall-wise absentee count sent to Dy. COE (On)', 'Junior Supervisors → Dy. COE (On)', 'd'],
+    [30, 'Last entry for late candidates · frisking closes', 'Frisking Supervisor', 'd'],
+    [60, 'Earliest exit for candidates', 'Junior Supervisors', 'd'],
+    [90, '"30 minutes left" announcement', 'Junior Supervisors', 'd'],
+    [110, '"10 minutes left" announcement', 'Junior Supervisors', 'd'],
+    [115, '"5 minutes left" · tie supplements', 'Junior Supervisors', 'd'],
+    [120, 'Stop writing · answer books collected before anyone leaves', 'Junior Supervisors', 'a'],
+    [125, 'Answer books counted twice · tallied with attendance', 'Junior Supervisors', 'a'],
+    [130, 'Unused answer books & QPs counted · F-10 completed', 'Junior Supervisors', 'a'],
+    [135, 'Answer books handed over hall-wise', 'Junior Supervisors → Dy. COE (Post)', 'a'],
+    [140, 'Tallied with present count · lapse-case books kept apart', 'Dy. COE (Post) (F-14)', 'a'],
+    [145, 'Course-wise bundles packed', 'Dy. COE (Post)', 'a'],
+    [150, 'Bundles sealed · supervisors relieved', 'Dy. COE (Post) · Dy. COE (On)', 'a']
   ];
   const T0 = { 1: 570, 2: 720, 3: 870 };
   const hm = m => { const h = Math.floor(m / 60), mm = m % 60, h12 = ((h + 11) % 12) + 1; return h12 + ':' + String(mm).padStart(2, '0') + (h < 12 ? ' am' : ' pm'); };
   const rel = o => o === 0 ? 'Start' : o < 0 ? '−' + (-o) + ' min' : o >= 120 ? 'End' + (o > 120 ? ' +' + (o - 120) : '') : '+' + o + ' min';
   function renderTL(sl) {
-    $('#timeline').innerHTML = TL.map(([o, i, t, w, ph]) => '<li class="ph-' + ph + '"><time>' + hm(T0[sl] + o) + '<small>' + rel(o) + '</small></time><span class="dotc">' + ic(i) + '</span><div><b>' + esc(t) + '</b>' + (w ? '<small>' + esc(w) + '</small>' : '') + '</div></li>').join('');
+    $('#timeline').innerHTML = TL.map(([o, t, w, ph]) => '<li class="ph-' + ph + '"><time>' + hm(T0[sl] + o) + '<small>' + rel(o) + '</small></time><span class="dotc"></span><div><b>' + esc(t) + '</b>' + (w ? '<small>' + esc(w) + '</small>' : '') + '</div></li>').join('');
   }
+  const PHN = { b: 'Before conduction of exam', d: 'During the exam', a: 'After the exam' };
+  $('#tlTable').innerHTML = TL.map(([o, t, w, ph], i) => (i === 0 || TL[i - 1][3] !== ph ? '<tr class="ph"><td colspan="6">' + PHN[ph] + '</td></tr>' : '') +
+    '<tr><td>' + esc(t) + '</td><td>' + esc(w) + '</td><td>' + rel(o) + '</td>' + [1, 2, 3].map(s => '<td>' + hm(T0[s] + o) + '</td>').join('') + '</tr>').join('');
+
   $('#tlSlot').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$('#tlSlot button').forEach(x => x.classList.toggle('on', x === b)); renderTL(+b.dataset.v); });
   renderTL(1);
 
