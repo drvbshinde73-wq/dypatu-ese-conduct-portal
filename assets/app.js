@@ -3,6 +3,7 @@
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const ic = (n, c) => '<svg class="' + (c || 'ic') + '"><use href="#i-' + n + '"/></svg>';
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -168,10 +169,36 @@
   });
   renderTT();
 
+  /* ---------- Session timeline ---------- */
+  const TL = [
+    [-60, 'clock', 'Staff report', 'Dy. COE (On) · Senior Supervisors · Frisking', 'b'],
+    [-45, 'shield', 'Junior Supervisors report · frisking starts', '', 'b'],
+    [-30, 'package', 'Sealed QP packets handed over', 'QP Printing In-charge → Dy. COE (On)', 'b'],
+    [-15, 'book', 'Candidates seated · answer books issued', '', 'b'],
+    [-10, 'package', 'QP packet to hall', '', 'b'],
+    [-5, 'unlock', 'Packet opened before 2 candidates', 'F-7', 'b'],
+    [0, 'flag', 'Writing starts', '', 'd'],
+    [30, 'door', 'Last entry · frisking closes', '', 'd'],
+    [60, 'door', 'Earliest exit', '', 'd'],
+    [90, 'bell', '30 minutes left', '', 'd'],
+    [110, 'bell', '10 minutes left', '', 'd'],
+    [120, 'book', 'Exam ends · collect & count', '', 'a'],
+    [150, 'check', 'Answer books to Dy. COE (Post)', 'F-10 · F-14', 'a']
+  ];
+  const T0 = { 1: 570, 2: 720, 3: 870 };
+  const hm = m => { const h = Math.floor(m / 60), mm = m % 60, h12 = ((h + 11) % 12) + 1; return h12 + ':' + String(mm).padStart(2, '0') + (h < 12 ? ' am' : ' pm'); };
+  const rel = o => o === 0 ? 'Start' : o < 0 ? '−' + (-o) + ' min' : o >= 120 ? 'End' + (o > 120 ? ' +' + (o - 120) : '') : '+' + o + ' min';
+  function renderTL(sl) {
+    $('#timeline').innerHTML = TL.map(([o, i, t, w, ph]) => '<li class="ph-' + ph + '"><time>' + hm(T0[sl] + o) + '<small>' + rel(o) + '</small></time><span class="dotc">' + ic(i) + '</span><div><b>' + esc(t) + '</b>' + (w ? '<small>' + esc(w) + '</small>' : '') + '</div></li>').join('');
+  }
+  $('#tlSlot').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$('#tlSlot button').forEach(x => x.classList.toggle('on', x === b)); renderTL(+b.dataset.v); });
+  renderTL(1);
+
   /* ---------- Roles ---------- */
   const ROLES = window.ROLES || [];
+  const RICON = { coe: 'star', pre: 'calcheck', on: 'flag', post: 'chart', qpc: 'printer', jr: 'users', senior: 'person', frisk: 'shield', squad: 'eye', cap: 'doc' };
   $('#roleList').innerHTML = ROLES.map(r =>
-    '<a role="tab" href="#roles/' + r.id + '" data-role="' + r.id + '" class="' + r.tone + (r.pending ? ' pend' : '') + '"><b>' + esc(r.name) + '</b><small>' + esc(r.count) + '</small></a>').join('');
+    '<a role="tab" href="#roles/' + r.id + '" data-role="' + r.id + '" class="' + r.tone + (r.pending ? ' pend' : '') + '">' + ic(RICON[r.id] || 'person', 'ric') + '<b>' + esc(r.name) + '</b><small>' + esc(r.count) + '</small></a>').join('');
   function pickRole(id) {
     const r = ROLES.find(x => x.id === id) || ROLES[0];
     store.set('ese-role', r.id);
@@ -222,10 +249,14 @@
     renderCases(b.dataset.v);
   });
   renderCases('');
+  const LAD = [['minor', 'Warning'], ['moderate', 'That paper cancelled'], ['serious', 'Session cancelled + debar'], ['grave', 'All papers + police']];
+  $('#ladder').innerHTML = LAD.map(([k, t], i) => '<button type="button" class="rung ' + k + '" data-v="' + k + '" style="--h:' + (34 + i * 22) + 'px"><span class="bar"></span><b>' + SEV[k] + '</b><small>' + (n => n + (n === 1 ? ' case' : ' cases'))(CASES.filter(c => c[0] === k).length) + '</small><em>' + t + '</em></button>').join('');
+  $('#ladder').addEventListener('click', e => { const b = e.target.closest('.rung'); if (!b) return; const f = $('#sevFilter button[data-v="' + b.dataset.v + '"]'); if (f) f.click(); $('#caseTable').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   $('#staffTable tbody').innerHTML = (window.STAFF_LAPSES || []).map((s, i) => '<tr><td>' + (i + 1) + '</td><td>' + esc(s[0]) + '</td><td>' + esc(s[1]) + '</td></tr>').join('');
 
   /* ---------- Emergencies ---------- */
-  $('#emgGrid').innerHTML = (window.EMERGENCIES || []).map(e => '<div class="emg ' + e[2] + '"><b>' + esc(e[0]) + '</b><p>' + esc(e[1]) + '</p></div>').join('');
+  const EICON = { qp: 'package', danger: 'alert', care: 'medical', time: 'clock' };
+  $('#emgGrid').innerHTML = (window.EMERGENCIES || []).map(e => '<div class="emg ' + e[2] + '">' + ic(EICON[e[2]] || 'alert', 'eic') + '<b>' + esc(e[0]) + '</b><p>' + esc(e[1]) + '</p></div>').join('');
 
   /* ---------- Formats ---------- */
   const FORMS = window.FORMS || [];

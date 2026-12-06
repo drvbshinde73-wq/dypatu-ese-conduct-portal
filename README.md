@@ -11,7 +11,7 @@ It is a static site: plain HTML, CSS and JavaScript, with no build step and no s
 | Overview | Authority structure and ten rules for everyone on duty |
 | Timetable | Every paper from the final timetable, Ref. DYP-ATU/Exam/936A, with search, filters and a session calendar |
 | Session Timings | Clock times for all three slots (9:30–11:30, 12:00–2:00, 2:30–4:30) |
-| Roles & Duties | Find-my-duties name search; COE, Dy. COE (Pre / On / Post-Exam), QP Printing In-charge, Senior and Junior Supervisors, Frisking Supervisor and staff, Flying Squad, CAP Director |
+| Roles & Duties | Find-my-duties name search; COE, Dy. COE (Pre / On / Post-Exam), QP Printing In-charge, Senior Supervisors (2 Internal + 1 External), Junior Supervisors, Frisking Supervisor and staff, Flying Squad, CAP Director |
 | Question Paper Flow | COE → Dy. COE (Pre-Exam) → QP Printing In-charge → Dy. COE (On-Exam) → hall |
 | Lapses | Procedure, 21 candidate cases, 12 staff lapses |
 | Emergencies | 17 situations and what to do |

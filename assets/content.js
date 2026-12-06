@@ -46,7 +46,7 @@ window.ROLES = [
         'Compiles session-wise present and absent statements after each session for records and result processing.'
       ]],
       ['Staff and material', [
-        'Prepares session-wise duty allotment of Senior and Junior Supervisors, Frisking staff and Flying Squad (F-2); keeps 10% reserve staff.',
+        'Prepares session-wise duty allotment of Senior Supervisors (2 Internal + 1 External), Junior Supervisors, Frisking staff and Flying Squad (F-2); keeps 10% reserve staff.',
         'Applies the supervision norm: 1 Junior Supervisor for a lab of 20 or a classroom of 30; 2 Junior Supervisors for a hall of 50–60.',
         'Collects F-1 declarations from all staff before the first session.',
         'Arranges answer books, supplements, seals, envelopes and stationery in adequate stock.'
@@ -66,7 +66,7 @@ window.ROLES = [
       ['Conduction of examination', [
         'In charge of the smooth, fair and secure conduct of every session.',
         'Checks staff attendance (F-8); posts reserve staff for absentees so no hall is short.',
-        'Briefs Senior and Junior Supervisors 30 minutes before conduction of exam.',
+        'Briefs the Senior Supervisors (2 Internal + 1 External) and Junior Supervisors 30 minutes before conduction of exam.',
         'Takes a round of every block and hall at least once every 30 minutes.',
         'Handles QP errors, shortages, illness, power failure and other emergencies; informs the COE.'
       ]],
@@ -163,7 +163,8 @@ window.ROLES = [
       ['How many per hall', [
         'Lab of 20 candidates or classroom of 30 candidates: 1 Junior Supervisor.',
         'Hall of 50 or 60 candidates: 2 Junior Supervisors.',
-        'There is no External Supervisor. Where a hall has only 1 Junior Supervisor, the Senior Supervisor or the Dy. COE (On-Exam) acts as second witness.'
+        'Senior supervision in every session: 2 Internal Senior Supervisors + 1 External Senior Supervisor.',
+        'Where a hall has only 1 Junior Supervisor, a Senior Supervisor or the Dy. COE (On-Exam) acts as second witness.'
       ]],
       ['Before the paper', [
         'Deposits mobile and gadgets before entering the block.',
@@ -189,7 +190,7 @@ window.ROLES = [
     no: ['Mobile phone in the hall, even switched off.', 'Supervising a hall where a relative appears.', 'Chatting with other faculty beyond duty matters.', 'Reading, sleeping, sitting continuously, or leaving the hall unattended.', 'Explaining any question or helping any candidate.']
   },
   {
-    id: 'senior', name: 'Senior Supervisor', full: 'Senior Supervisor', tone: 'c7', count: 'Duties awaiting approval', pending: true,
+    id: 'senior', name: 'Senior Supervisors', full: '2 Internal Senior Supervisors + 1 External Senior Supervisor (every session)', tone: 'c7', count: '2 Internal + 1 External', pending: true,
     report: 'To be published after approval.', groups: [], no: []
   },
   {
@@ -313,7 +314,7 @@ window.FORMS = [
   ['F-1', 'Declaration by examination staff', 'Every person on duty, before first session',
     '<p>I, ' + L(40) + ' (Name), ' + L(30) + ' (Designation / Department), declare that:</p><ol><li>None of my relatives (spouse, son, daughter, brother, sister or other close relative) is appearing in the ESE Dec 2026. If any is appearing: Name ' + L(24) + ' Seat No. ' + L(12) + ' Relation ' + L(14) + '.</li><li>I will not accept duty in a hall where a relative appears.</li><li>I will keep all examination matters confidential and obey the ESE rules.</li></ol>' + sig(['Signature', 'Date'])],
   ['F-2', 'Session-wise duty allotment order', 'Dy. COE (Pre-Exam), approved by COE',
-    head(['Date', 'Slot', 'Hall', 'Candidates', 'Junior Supervisor(s)', 'Senior Supervisor', 'Frisking (M / F)', 'Reserve', 'Received (sign)']) + sig(['Dy. COE (Pre-Exam)', 'Approved: COE'])],
+    head(['Date', 'Slot', 'Hall', 'Candidates', 'Junior Supervisor(s)', 'Internal Senior Supervisors (2)', 'External Senior Supervisor', 'Frisking (M / F)', 'Reserve', 'Received (sign)']) + sig(['Dy. COE (Pre-Exam)', 'Approved: COE'])],
   ['F-3', 'QP set finalisation and release', 'COE',
     head(['Date of exam', 'Slot', 'Course code', 'Set selected', 'Released at (time)', 'Released to', 'COE sign']) + '<p class="small">Set selection is confidential; this register stays with the COE.</p>'],
   ['F-4', 'QP download and handover register', 'Dy. COE (Pre-Exam) → QP Printing In-charge',
@@ -339,7 +340,7 @@ window.FORMS = [
   ['F-14', 'Answer-book receipt and sealing', 'Dy. COE (Post-Exam)',
     head(['Date', 'Slot', 'Course code', 'Hall', 'Answer books received', 'Lapse-case books (separate)', 'Bundle no.', 'Sealed at', 'Stored / sent to CAP', 'Sign']) + sig(['Dy. COE (Post-Exam)'])],
   ['F-15', 'Daily session report to COE', 'Dy. COE (On-Exam), by 5:30 pm',
-    head(['Slot', 'Courses', 'Allotted', 'Present', 'Absent', 'Lapse cases', 'Staff absent / late', 'Incidents', 'Answer books to Post-Exam']) + '<p>Remarks: ' + L(60) + '</p>' + sig(['Dy. COE (On-Exam)', 'Received: COE office'])],
+    head(['Slot', 'Courses', 'Allotted', 'Present', 'Absent', 'Lapse cases', 'Senior Supervisors present (Int / Ext)', 'Staff absent / late', 'Incidents', 'Answer books to Post-Exam']) + '<p>Remarks: ' + L(60) + '</p>' + sig(['Dy. COE (On-Exam)', 'Received: COE office'])],
   ['F-16', 'Incident / emergency report', 'Dy. COE (On-Exam)',
     meta + kv(['Nature of incident', 'Persons involved', 'Action taken (with times)', 'Exam time lost', 'Extra time given and authority', 'Police / medical informed (Y/N, time)', 'COE informed at']) + sig(['Reported by', 'Dy. COE (On-Exam)'])],
   ['F-17', 'Staff lapse report', 'Dy. COE (On-Exam) or Flying Squad',
