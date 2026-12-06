@@ -43,31 +43,43 @@
 <!-- ============ OVERVIEW ============ -->
 <section class="panel" id="overview" data-panel>
   <div class="hero">
-    <svg class="hero-art" viewBox="0 0 600 300" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-      <g fill="none" stroke="currentColor" stroke-width="1">
-        <circle cx="520" cy="60" r="60"/><circle cx="520" cy="60" r="110"/><circle cx="520" cy="60" r="160" stroke-dasharray="3 6"/><circle cx="520" cy="60" r="220"/>
-        <path d="M0 260 C150 200 300 300 600 220" /><path d="M0 285 C160 230 320 320 600 250" stroke-dasharray="2 5"/>
-      </g>
-    </svg>
+    <svg class="hero-bg" aria-hidden="true" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice"><defs><pattern id="hp" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3"/></pattern></defs><rect width="800" height="400" fill="url(#hp)"/><circle class="orb o1" cx="680" cy="70" r="150"/><circle class="orb o2" cx="740" cy="330" r="90"/></svg>
     <div class="hero-text">
-      <span class="kicker">Academic Year 2026-27 · Regular &amp; Backlog</span>
-      <h1>End Semester Examination, December 2026</h1>
+      <span class="kicker"><svg class="ic"><use href="#i-star"/></svg> Academic Year 2026-27 · Regular &amp; Backlog</span>
+      <h1>End Semester Examination<br><span>December 2026</span></h1>
       <p class="dates"><svg class="ic"><use href="#i-calcheck"/></svg> <b id="firstDate">9 Dec 2026</b> → <b id="lastDate">5 Jan 2027</b> · 3 slots a day</p>
       <div class="hero-actions">
-        <a class="btn primary" href="#timetable">Open timetable</a>
-        <a class="btn ghost" href="#roles">See my duties</a>
+        <a class="btn gold" href="#timetable"><svg class="ic"><use href="#i-calcheck"/></svg> Open timetable</a>
+        <a class="btn glass" href="#roles"><svg class="ic"><use href="#i-person"/></svg> See my duties</a>
       </div>
-      <div class="credit-chip"><img src="assets/dr-vinayak-shinde.jpg" alt="Dr. Vinayak B. Shinde" width="44" height="44"><div><small>Conceived, designed &amp; developed by</small><b>Dr. Vinayak B. Shinde</b></div></div>
+      <div class="credit-card">
+        <img src="assets/credit-photo.jpg" alt="Dr. Vinayak B. Shinde" width="56" height="56">
+        <div><small>Conceived, designed &amp; developed by</small><b>Dr. Vinayak B. Shinde</b><span>Deputy Controller of Examinations</span></div>
+      </div>
     </div>
-    <div class="live" id="live" aria-live="polite">
-      <div class="live-head" id="liveTag">Next session starts in</div>
-      <div class="live-title" id="liveTitle">—</div>
-      <div class="countdown" id="countdown"></div>
+    <div class="hero-side">
+      <div class="clock" aria-label="Live clock with the three exam slots marked">
+        <svg viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="96" class="face"/>
+          <path d="M18.9 78.3 A84 84 0 0 1 78.3 18.9" class="sa s1"/><path d="M100.0 16.0 A84 84 0 0 1 172.7 58.0" class="sa s2"/><path d="M181.1 78.3 A84 84 0 0 1 159.4 159.4" class="sa s3"/>
+          <line x1="100" y1="14" x2="100" y2="24" transform="rotate(0 100 100)" class="tk maj"/><line x1="100" y1="18" x2="100" y2="24" transform="rotate(30 100 100)" class="tk"/><line x1="100" y1="18" x2="100" y2="24" transform="rotate(60 100 100)" class="tk"/><line x1="100" y1="14" x2="100" y2="24" transform="rotate(90 100 100)" class="tk maj"/><line x1="100" y1="18" x2="100" y2="24" transform="rotate(120 100 100)" class="tk"/><line x1="100" y1="18" x2="100" y2="24" transform="rotate(150 100 100)" class="tk"/><line x1="100" y1="14" x2="100" y2="24" transform="rotate(180 100 100)" class="tk maj"/><line x1="100" y1="18" x2="100" y2="24" transform="rotate(210 100 100)" class="tk"/><line x1="100" y1="18" x2="100" y2="24" transform="rotate(240 100 100)" class="tk"/><line x1="100" y1="14" x2="100" y2="24" transform="rotate(270 100 100)" class="tk maj"/><line x1="100" y1="18" x2="100" y2="24" transform="rotate(300 100 100)" class="tk"/><line x1="100" y1="18" x2="100" y2="24" transform="rotate(330 100 100)" class="tk"/><text x="100.0" y="45.0">12</text><text x="160.0" y="105.0">3</text><text x="100.0" y="165.0">6</text><text x="40.0" y="105.0">9</text>
+          <line id="hH" x1="100" y1="100" x2="100" y2="58" class="hand h"/>
+          <line id="hM" x1="100" y1="100" x2="100" y2="34" class="hand m"/>
+          <line id="hS" x1="100" y1="112" x2="100" y2="28" class="hand s"/>
+          <circle cx="100" cy="100" r="5" class="pin"/>
+        </svg>
+        <div class="clock-legend"><span><i class="k1"></i>9:30</span><span><i class="k2"></i>12:00</span><span><i class="k3"></i>2:30</span></div>
+      </div>
+      <div class="live" id="live" aria-live="polite">
+        <div class="live-head"><i class="pulse"></i><span id="liveTag">Next session starts in</span></div>
+        <div class="live-title" id="liveTitle">—</div>
+        <div class="countdown" id="countdown"></div>
+      </div>
     </div>
   </div>
   <div class="stat-grid" id="statGrid" aria-label="Examination at a glance"></div>
 
-  <h2 class="section-title">Authority structure</h2>
+  <h2 class="section-title ico"><svg class="ic"><use href="#i-star"/></svg>Authority structure</h2>
 
   <div class="org" role="img" aria-label="Authority structure: COE at top; Dy. COE Pre-Exam, On-Exam and Post-Exam below; Senior Supervisors (2 Internal and 1 External), Junior Supervisors and Frisking team under On-Exam; CAP Director under Post-Exam; Flying Squad and Lapses Committee report to COE">
     <div class="org-top">
@@ -96,7 +108,7 @@
     </div>
   </div>
 
-  <h2 class="section-title">Supervision team</h2>
+  <h2 class="section-title ico"><svg class="ic"><use href="#i-users"/></svg>Supervision team</h2>
   <div class="team">
     <div class="team-block">
       <div class="tb-head"><svg class="ic"><use href="#i-hall"/></svg><b>Every session</b><span>Senior Supervisors</span></div>
@@ -110,7 +122,7 @@
     </div>
   </div>
 
-  <h2 class="section-title">Ten rules on duty</h2>
+  <h2 class="section-title ico"><svg class="ic"><use href="#i-shield"/></svg>Ten rules on duty</h2>
   <ol class="icon-rules"><li><svg class="ic"><use href="#i-clock"/></svg><b>Report on time</b></li><li><svg class="ic"><use href="#i-phoneoff"/></svg><b>No mobile</b></li><li><svg class="ic"><use href="#i-badge"/></svg><b>Wear duty ID</b></li><li><svg class="ic"><use href="#i-users"/></svg><b>Declare relatives</b></li><li><svg class="ic"><use href="#i-chatoff"/></svg><b>No chatting</b></li><li><svg class="ic"><use href="#i-door"/></svg><b>Never leave hall</b></li><li><svg class="ic"><use href="#i-help"/></svg><b>Never explain a question</b></li><li><svg class="ic"><use href="#i-lock"/></svg><b>Keep secrecy</b></li><li><svg class="ic"><use href="#i-pen"/></svg><b>Record in writing</b></li><li><svg class="ic"><use href="#i-calcheck"/></svg><b>Duty is compulsory</b></li></ol>
   <p class="note">Per UGC guidance; the University ordinance prevails.</p>
 </section>

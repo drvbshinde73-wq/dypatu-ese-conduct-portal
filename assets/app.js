@@ -52,7 +52,10 @@
   $('#statGrid').innerHTML = [
     [dates.length, 'Exam days'], [sessions.size, 'Sessions'], [progs.length, 'Programmes'], [papers, 'Course papers'],
     [3, 'Slots a day'], [(window.ROLES || []).length, 'Duty roles']
-  ].map(([n, l]) => '<div class="stat"><b data-n="' + n + '">' + n + '</b><span>' + l + '</span></div>').join('');
+  ].map(([n, l], i) => '<div class="stat">' + ic(['calcheck', 'clock', 'hall', 'doc', 'flag', 'users'][i], 'sic') + '<b data-n="' + n + '">' + n + '</b><span>' + l + '</span></div>').join('');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!still) $$('#statGrid b[data-n]').forEach((el, i) => { const n = +el.dataset.n, t0 = performance.now() + 150 + i * 80, dur = 1000; el.textContent = '0';
+    const tick = now => { const k = Math.min(1, Math.max(0, (now - t0) / dur)); el.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
 
   /* Live session widget (IST) */
   const START = { 1: '09:30', 2: '12:00', 3: '14:30' };
@@ -60,6 +63,9 @@
   const pad = n => String(n).padStart(2, '0');
   function tickLive() {
     const now = new Date();
+    const ist = new Date(now.getTime() + (now.getTimezoneOffset() + 330) * 6e4);
+    const sec = ist.getSeconds(), min = ist.getMinutes() + sec / 60, hr = (ist.getHours() % 12) + min / 60;
+    [['#hH', hr * 30], ['#hM', min * 6], ['#hS', sec * 6]].forEach(([s, d]) => { const el = $(s); if (el) el.setAttribute('transform', 'rotate(' + d + ' 100 100)'); });
     const cur = live.find(x => now >= x.st && now < x.en);
     const nxt = live.find(x => x.st > now);
     const tgt = cur ? cur.en : nxt ? nxt.st : null;
@@ -271,6 +277,13 @@
       '<h3>' + esc(f[1]) + '</h3><p class="small muted">To be filled by: ' + esc(f[2]) + '</p>' + f[3] + '</article>';
     $('#printBtn').addEventListener('click', () => window.print());
     setTimeout(() => $('#formView').scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
+  }
+
+  /* Reveal on scroll */
+  if ('IntersectionObserver' in window && !still) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -30px 0px' });
+    const watch = () => $$('.icon-rules li, .node, .th, .team-block, .slot-card, .flow li, .chain li, .rung, .emg, .fcard, .timeline li').forEach(el => { if (!el.classList.contains('rv')) { el.classList.add('rv'); io.observe(el); } });
+    watch(); window.addEventListener('hashchange', () => setTimeout(watch, 60));
   }
 
   show();
