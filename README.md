@@ -1,6 +1,6 @@
 # DYP-ATU ESE Conduct Portal
 
-A website for conducting the **End Semester Examination (ESE), Dec 2026**. It holds the rules, duties, session timings, timetable, question-paper flow, lapses and UFM procedure, and 17 printable formats.
+A website for conducting the **End Semester Examination (ESE), Dec 2026**. It holds the rules, duties, session timings, timetable, question-paper flow, lapses procedure, and 17 printable formats.
 
 It is a static site: plain HTML, CSS and JavaScript, with no build step and no server.
 
@@ -9,11 +9,11 @@ It is a static site: plain HTML, CSS and JavaScript, with no build step and no s
 | Tab | What it holds |
 | --- | --- |
 | Overview | Authority structure and ten rules for everyone on duty |
-| Timetable | Every paper from Ref. DYP-ATU/Exam/936A, with search, filters and a session calendar |
+| Timetable | Every paper from the final timetable, Ref. DYP-ATU/Exam/936A, with search, filters and a session calendar |
 | Session Timings | Clock times for all three slots (9:30–11:30, 12:00–2:00, 2:30–4:30) |
-| Roles & Duties | COE, Dy. COE (Pre / On / Post-Exam), QP Custodian, Internal and External Supervisors, Frisking Supervisor and staff, Flying Squad |
-| Question Paper Flow | COE → Dy. COE (Pre-Exam) → QP Custodian → Dy. COE (On-Exam) → hall |
-| Lapses & UFM | Procedure, 21 candidate cases, 12 staff lapses |
+| Roles & Duties | Find-my-duties name search; COE, Dy. COE (Pre / On / Post-Exam), QP Printing In-charge, Senior and Junior Supervisors, Frisking Supervisor and staff, Flying Squad, CAP Director |
+| Question Paper Flow | COE → Dy. COE (Pre-Exam) → QP Printing In-charge → Dy. COE (On-Exam) → hall |
+| Lapses | Procedure, 21 candidate cases, 12 staff lapses |
 | Emergencies | 17 situations and what to do |
 | Formats | F-1 to F-17, each printable on its own |
 
@@ -26,7 +26,8 @@ Open `index.html` in any browser. To host it, enable **GitHub Pages** (Settings 
 | To change | Edit |
 | --- | --- |
 | Duties, cases, emergencies, formats | `assets/content.js` |
-| Timetable papers | `assets/timetable.js` (generated from the timetable .docx) |
+| Approved duty allotment (name search) | `assets/duties.js` |
+| Timetable papers | `assets/timetable.js` (from the final timetable PDF) |
 | Session timings, QP flow, overview text | `index.html` |
 | Colours and layout | `assets/style.css` |
 

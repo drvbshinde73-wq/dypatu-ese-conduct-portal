@@ -50,7 +50,7 @@
   const papers = TT.reduce((n, e) => n + e.p.length, 0);
   $('#statGrid').innerHTML = [
     [dates.length, 'Exam days'], [sessions.size, 'Sessions'], [progs.length, 'Programmes'], [papers, 'Course papers'],
-    ['3', 'Slots a day'], ['9', 'Duty roles']
+    ['3', 'Slots a day'], [(window.ROLES || []).length, 'Duty roles']
   ].map(([n, l]) => '<div class="stat"><b>' + n + '</b><span>' + l + '</span></div>').join('');
 
   const sel = $('#ttProg');
@@ -146,18 +146,43 @@
   /* ---------- Roles ---------- */
   const ROLES = window.ROLES || [];
   $('#roleList').innerHTML = ROLES.map(r =>
-    '<a role="tab" href="#roles/' + r.id + '" data-role="' + r.id + '" class="' + r.tone + '"><b>' + esc(r.name) + '</b><small>' + esc(r.count) + '</small></a>').join('');
+    '<a role="tab" href="#roles/' + r.id + '" data-role="' + r.id + '" class="' + r.tone + (r.pending ? ' pend' : '') + '"><b>' + esc(r.name) + '</b><small>' + esc(r.count) + '</small></a>').join('');
   function pickRole(id) {
     const r = ROLES.find(x => x.id === id) || ROLES[0];
     store.set('ese-role', r.id);
     $$('#roleList a').forEach(a => { const on = a.dataset.role === r.id; a.classList.toggle('on', on); a.setAttribute('aria-selected', on); });
     $('#roleBody').className = 'role-body ' + r.tone;
+    if (r.pending) {
+      $('#roleBody').innerHTML = '<header><span class="eyebrow">Awaiting approval</span><h2>' + esc(r.name) + '</h2><p>' + esc(r.full) + '</p></header>' +
+        '<p class="pending">Duties for this role will be published here after approval.</p>';
+      return;
+    }
     $('#roleBody').innerHTML =
       '<header><span class="eyebrow">' + esc(r.count) + '</span><h2>' + esc(r.name) + '</h2><p>' + esc(r.full) + '</p></header>' +
       '<div class="report"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 10.4 3.2 3.2-1.4 1.4L11 13.2V6h2v6.4Z"/></svg><div><b>Reporting</b><span>' + esc(r.report) + '</span></div></div>' +
       r.groups.map(([t, items]) => '<section><h3>' + esc(t) + '</h3><ul class="ticks">' + items.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul></section>').join('') +
       '<section class="no"><h3>Strictly prohibited</h3><ul class="crosses">' + r.no.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul></section>';
   }
+
+  /* ---------- Find my duties ---------- */
+  const DUTIES = window.DUTIES || [];
+  const norm = t => String(t).toLowerCase().replace(/^(dr|prof|mr|mrs|ms|shri|smt)\.?\s+/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+  function findDuties() {
+    const q = norm($('#dutyName').value);
+    const out = $('#dutyOut');
+    if (!q) { out.innerHTML = DUTIES.length ? '' : '<p class="msg">The duty allotment is awaiting approval. Once it is approved and uploaded, type your name here to see your dates, slots and halls.</p>'; return; }
+    if (!DUTIES.length) { out.innerHTML = '<p class="msg">The duty allotment is not published yet. It will appear here after approval.</p>'; return; }
+    const words = q.split(' ');
+    const hits = DUTIES.filter(x => { const n = norm(x.name); return words.every(w => n.includes(w)); })
+      .sort((a, b) => (a.d || '').localeCompare(b.d || '') || (a.s || 0) - (b.s || 0));
+    if (!hits.length) { out.innerHTML = '<p class="msg">No duty found for "' + esc($('#dutyName').value.trim()) + '". Try your surname only, or contact the Dy. COE (Pre-Exam).</p>'; return; }
+    const names = [...new Set(hits.map(x => x.name))];
+    out.innerHTML = '<p class="msg">' + hits.length + ' dut' + (hits.length === 1 ? 'y' : 'ies') + ' for ' + names.map(esc).join(', ') + '</p><div class="duty-list">' +
+      hits.map(x => '<div class="duty"><b>' + (x.d ? fmt(x.d) : 'All days') + '</b><span>' + (x.s ? SLOT[x.s] : 'All slots') + '</span><b>' + esc(x.role || '') + '</b><span>' + esc(x.place || '') + '</span>' +
+        (names.length > 1 ? '<span>' + esc(x.name) + '</span>' : '') + (x.note ? '<span>' + esc(x.note) + '</span>' : '') + '</div>').join('') + '</div>';
+  }
+  $('#dutyName').addEventListener('input', findDuties);
+  findDuties();
 
   /* ---------- Lapses ---------- */
   const CASES = window.CASES || [];

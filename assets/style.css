@@ -280,3 +280,22 @@ table.timing td:nth-child(n+4) { white-space: nowrap; font-weight: 600; }
   .sheet { box-shadow: none; border: 0; padding: 0; max-width: none; }
   .ftab tr { break-inside: avoid; }
 }
+
+/* Supervisor norms */
+.norms { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.norm { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 2px; }
+.norm b { font: 800 1.8rem/1.1 "Plus Jakarta Sans", sans-serif; color: var(--brand); }
+.norm span { color: var(--ink-2); font-size: .88rem; }
+.norm em { font-style: normal; font-weight: 700; color: var(--ink); margin-top: 6px; }
+
+/* Duty finder */
+.finder { display: flex; flex-direction: column; gap: 12px; margin-bottom: 14px; }
+.finder .msg { color: var(--ink-2); font-size: .92rem; margin: 0; }
+.finder .duty-list { display: grid; gap: 8px; }
+.finder .duty { border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; background: var(--surface-2); display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
+.finder .duty b { color: var(--ink); }
+.finder .duty span { color: var(--ink-2); font-size: .9rem; }
+.pending-note { margin-bottom: 18px; }
+.role-body .pending { border: 1px dashed var(--line); border-radius: 12px; padding: 18px; color: var(--ink-2); background: var(--surface-2); }
+.role-list a.pend small { font-style: italic; }
+.finder .field.grow { flex: none; }
