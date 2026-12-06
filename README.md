@@ -1,6 +1,6 @@
 # DYP-ATU ESE Conduct Portal
 
-A website for conducting the **End Semester Examination (ESE), Dec 2026**. It holds the rules, duties, session timings, timetable, question-paper flow, lapses procedure, and 17 printable formats.
+A website for conducting the **End Semester Examination (ESE), Dec 2026**. It holds the rules, duties, session timings, timetable, question-paper flow, lapses procedure, 13 printable formats and the list of 4 register books.
 
 It is a static site: plain HTML, CSS and JavaScript, with no build step and no server.
 
@@ -15,7 +15,7 @@ It is a static site: plain HTML, CSS and JavaScript, with no build step and no s
 | Question Paper Flow | COE → Dy. COE (Pre-Exam) → QP Printing In-charge → Dy. COE (On-Exam) → hall |
 | Lapses | Procedure, 21 candidate cases, 12 staff lapses |
 | Emergencies | 17 situations and what to do |
-| Formats | F-1 to F-17, each printable on its own |
+| Formats | F-1 to F-13, each printable on its own |
 
 ## Run it
 

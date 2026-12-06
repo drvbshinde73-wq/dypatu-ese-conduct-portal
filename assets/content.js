@@ -12,12 +12,12 @@ window.ROLES = [
         'Takes, or recommends, disciplinary action against staff found guilty of a lapse.'
       ]],
       ['Question papers', [
-        'Receives moderated sets, finalises one set per course and releases it on the secure system (F-3).',
+        'Receives moderated sets, finalises one set per course and releases it on the secure system (F-2).',
         'Names an alternate Dy. COE in writing on any day the Dy. COE (Pre-Exam) cannot download.',
         'Decides on any QP error, shortage or suspected leak reported during a session.'
       ]],
       ['Monitoring', [
-        'Receives the daily session report (F-15), Flying Squad reports (F-13) and lapse reports (F-11).',
+        'Receives the daily session report (F-11), Flying Squad reports (F-10) and lapse reports (F-8).',
         'Makes surprise visits to halls, the confidential room and the strong room.'
       ]]
     ],
@@ -57,14 +57,14 @@ window.ROLES = [
         'Compiles session-wise present and absent statements after each session for records and result processing.'
       ]],
       ['Staff and material', [
-        'Prepares session-wise duty allotment of Senior Supervisors (2 Internal + 1 External), Junior Supervisors, Frisking staff and Flying Squad (F-2); keeps 10% reserve staff.',
+        'Prepares session-wise duty allotment of Senior Supervisors (2 Internal + 1 External), Junior Supervisors, Frisking staff and Flying Squad (Duty Allotment Register); keeps 10% reserve staff.',
         'Applies the supervision norm: 1 Junior Supervisor for a lab of 20 or a classroom of 30; 2 Junior Supervisors for a hall of 50–60.',
         'Collects F-1 declarations from all staff before the first session.',
         'Arranges answer books, supplements, seals, envelopes and stationery in adequate stock.'
       ]],
       ['Question papers (every exam day)', [
         'Downloads the finalised QPs of all three slots of the day between 8:00 and 8:15 am, before first-year lectures.',
-        'Hands the files / printouts to the QP Printing In-charge against signature on F-4 and leaves the system logged off.',
+        'Hands the files / printouts to the QP Printing In-charge against signature on F-3 and leaves the system logged off.',
         'If unable to download on any day, informs the COE the previous day so an alternate is named in writing.'
       ]]
     ],
@@ -76,7 +76,7 @@ window.ROLES = [
     groups: [
       ['Conduction of examination', [
         'In charge of the smooth, fair and secure conduct of every session.',
-        'Checks staff attendance (F-8); posts reserve staff for absentees so no hall is short.',
+        'Checks staff attendance (Staff Attendance Register); posts reserve staff for absentees so no hall is short.',
         'Briefs the Senior Supervisors (2 Internal + 1 External) and Junior Supervisors 20 minutes before conduction of exam (9:10 am, 11:40 am, 2:10 pm).',
         'Takes a round of every block and hall at least once every 30 minutes.',
         'Handles QP errors, shortages, illness, power failure and other emergencies; informs the COE.'
@@ -85,30 +85,30 @@ window.ROLES = [
         'Issues answer books and supplements hall-wise to Junior Supervisors against signature before each session.',
         'Ensures answer books are issued to candidates 15 minutes before (9:15 am, 11:45 am, 2:15 pm).',
         'Ensures answer books are collected, counted and tallied with the attendance sheet at the end of the session.',
-        'Ensures used answer books and unused stock reach the Dy. COE (Post-Exam) within 30 minutes after the end (F-10).'
+        'Ensures used answer books and unused stock reach the Dy. COE (Post-Exam) within 30 minutes after the end (Hall Attendance & Answer-Book Register).'
       ]],
       ['Question-paper distribution', [
-        'Receives sealed QP packets from the QP Printing In-charge 20 minutes before (9:10 am, 11:40 am, 2:10 pm), checks seals and signs F-6.',
+        'Receives sealed QP packets from the QP Printing In-charge 20 minutes before (9:10 am, 11:40 am, 2:10 pm), checks seals and signs F-5.',
         'Keeps packets in safe custody until issue.',
         'Issues QP packets hall-wise to Junior Supervisors 10 minutes before (9:20 am, 11:50 am, 2:20 pm) against signature.',
-        'Ensures packets are opened in the hall 5 minutes before, in front of 2 candidates (F-7), and papers are given at start time.'
+        'Ensures packets are opened in the hall 5 minutes before, in front of 2 candidates (F-6), and papers are given at start time.'
       ]],
       ['Flying Squad', [
         'Receives the Flying Squad, verifies the COE\'s authority letter and gives full access to halls and records.',
-        'Acts on every observation of the Flying Squad at once and acknowledges its visit report (F-13).'
+        'Acts on every observation of the Flying Squad at once and acknowledges its visit report (F-10).'
       ]],
       ['Frisking Supervisor and team', [
         'Posts a Frisking Supervisor and male and female frisking staff at every entry gate for each session.',
         'Ensures frisking is done with dignity, by same-gender staff, and that no prohibited item enters the block.',
-        'Checks the frisking register (F-9) after entry closes.'
+        'Checks the frisking register (F-7) after entry closes.'
       ]],
       ['Lapses', [
-        'Verifies every candidate lapse case on the spot and signs F-11 and the seizure memo F-12.',
-        'Reports staff lapses on F-17.',
+        'Verifies every candidate lapse case on the spot and signs F-8 and the seizure memo F-9.',
+        'Reports staff lapses on F-13.',
         'Sends all lapse reports with sealed evidence to the COE within 24 hours, for the Lapses Committee.'
       ]],
       ['Reporting', [
-        'Sends the daily session report (F-15) to the COE by 5:30 pm.'
+        'Sends the daily session report (F-11) to the COE by 5:30 pm.'
       ]]
     ],
     no: ['Sitting in the office for the whole session.', 'Opening any QP packet before its time.', 'Suppressing or settling any lapse case informally.']
@@ -118,7 +118,7 @@ window.ROLES = [
     report: 'Receives answer books at the end of each session: 11:30 am, 2:00 pm, 4:30 pm.',
     groups: [
       ['Receipt and custody of answer books', [
-        'Receives answer books hall-wise with attendance sheets; tallies with the present count and absentees (F-10, F-14).',
+        'Receives answer books hall-wise with attendance sheets; tallies with the present count and absentees (Hall Attendance & Answer-Book Register, Answer-Book Receipt & Sealing Register).',
         'Receives lapse-case answer books separately, marked "LAPSE CASE", and keeps them apart.',
         'Seals bundles course-wise within 30 minutes after the end (12:00 noon, 2:30 pm, 5:00 pm) and stores them in the strong room.'
       ]],
@@ -153,15 +153,15 @@ window.ROLES = [
     report: 'Confidential room 8:00 am on every exam day; stays for all three printing windows.',
     groups: [
       ['Printing', [
-        'Receives downloaded QPs from the Dy. COE (Pre-Exam) on F-4.',
+        'Receives downloaded QPs from the Dy. COE (Pre-Exam) on F-3.',
         'Prints slot-wise: 8:15–8:50 am (Slot 1), 10:15–11:00 am (Slot 2), 12:45–1:30 pm (Slot 3).',
-        'Prints copies as per hall-wise candidate count + 5% spare; notes printer counter before and after (F-5).',
+        'Prints copies as per hall-wise candidate count + 5% spare; notes printer counter before and after (F-4).',
         'Checks every printed set for pages, clarity and correct course code before packing.'
       ]],
       ['Packing and handover', [
         'Packs hall-wise; labels each packet with course code, slot, hall and number of copies.',
-        'Seals and signs across the seal; records in F-5.',
-        'Hands sealed packets to the Dy. COE (On-Exam) 20 minutes before conduction of exam: 9:10 am, 11:40 am, 2:10 pm (F-6).',
+        'Seals and signs across the seal; records in F-4.',
+        'Hands sealed packets to the Dy. COE (On-Exam) 20 minutes before conduction of exam: 9:10 am, 11:40 am, 2:10 pm (F-5).',
         'Shreds spoiled or extra prints at once and records the count.'
       ]]
     ],
@@ -182,7 +182,7 @@ window.ROLES = [
         'Checks the hall: desks, walls, floor; removes any written material.',
         'Seats candidates as per seating plan; verifies hall ticket and ID card against face and seating plan.',
         'Distributes answer books 15 minutes before (9:15 am, 11:45 am, 2:15 pm) and signs each answer book after verification.',
-        'Collects the QP packet from the Dy. COE (On-Exam) 10 minutes before; opens it at 5 minutes before in front of 2 candidates (F-7).'
+        'Collects the QP packet from the Dy. COE (On-Exam) 10 minutes before; opens it at 5 minutes before in front of 2 candidates (F-6).'
       ]],
       ['During the paper', [
         'Distributes papers exactly at start time (9:30 am, 12:00 noon, 2:30 pm).',
@@ -195,7 +195,7 @@ window.ROLES = [
       ]],
       ['After the paper', [
         'Collects answer books before anyone leaves the seat; counts them twice.',
-        'Hands answer books, attendance sheet and unused stock to the Dy. COE (Post-Exam) on F-10.'
+        'Hands answer books, attendance sheet and unused stock to the Dy. COE (Post-Exam) and records them in the Hall Attendance & Answer-Book Register.'
       ]]
     ],
     no: ['Mobile phone in the hall, even switched off.', 'Supervising a hall where a relative appears.', 'Chatting with other faculty beyond duty matters.', 'Reading, sleeping, sitting continuously, or leaving the hall unattended.', 'Explaining any question or helping any candidate.']
@@ -219,7 +219,7 @@ window.ROLES = [
         'Pat-down over clothes and visual check only; hand-held metal detector where provided.',
         'Religious items (turban, kara, hijab, burqa, mangalsutra) are respected and checked privately by same-gender staff.',
         'Not allowed inside: mobile, smartwatch, earphones, Bluetooth device, chits, books, bags, programmable calculator.',
-        'Item found at the gate is not a candidate lapse: deposit, warn and record in F-9. Refusal to be frisked = entry denied, reported to Dy. COE (On-Exam).',
+        'Item found at the gate is not a candidate lapse: deposit, warn and record in F-7. Refusal to be frisked = entry denied, reported to Dy. COE (On-Exam).',
         'Staff entering the block, including supervisors, are checked for mobiles too.'
       ]]
     ],
@@ -242,9 +242,9 @@ window.ROLES = [
         'The clerk writes the report, seizure memos and statements on the spot.'
       ]],
       ['Report', [
-        'Prepare F-11 and F-12 jointly with the hall supervisors for every lapse case found.',
+        'Prepare F-8 and F-9 jointly with the hall supervisors for every lapse case found.',
         'Mass copying or staff involvement: inform the COE at once by phone, then in writing.',
-        'Submit the visit report (F-13) to the COE the same day.'
+        'Submit the visit report (F-10) to the COE the same day.'
       ]]
     ],
     no: ['Accepting hospitality, gifts or transport from anyone on duty.', 'Removing a candidate without recording the case.']
@@ -283,7 +283,7 @@ window.STAFF_LAPSES = [
   ['Absent from duty without permission', 'Written explanation; show-cause notice; entry in service record'],
   ['Late reporting (repeated)', 'Warning; show-cause on repeat'],
   ['Carrying or using a mobile in the hall', 'Seize; written report; show-cause; removal from exam duty'],
-  ['Chatting, reading, sleeping, leaving hall unattended', 'Immediate replacement; written report (F-17); show-cause'],
+  ['Chatting, reading, sleeping, leaving hall unattended', 'Immediate replacement; written report (F-13); show-cause'],
   ['Ignoring or hiding a lapse case', 'Removal from duty; disciplinary inquiry'],
   ['Helping candidates (dictating, showing answers, allowing exchange)', 'Immediate removal; FIR where applicable; debar from exam work 3–5 years'],
   ['Leaking a question paper or answers', 'Police complaint; suspension; inquiry; debar from all exam work'],
@@ -298,7 +298,7 @@ window.EMERGENCIES = [
   ['Wrong paper / wrong packet', 'Do not distribute. Inform Dy. COE (On-Exam), who contacts the COE; record the delay.', 'qp'],
   ['Printing error / missing question', 'Supervisor informs Dy. COE (On-Exam) only; no explanation to candidates. COE decides; correction announced the same way in all halls.', 'qp'],
   ['Shortage of question papers', 'QP Printing In-charge prints extra in the confidential room only on written order of Dy. COE (On-Exam); counted and recorded.', 'qp'],
-  ['Seal found broken', 'Do not use the packet. Use a spare sealed packet; inform COE; record on F-6.', 'qp'],
+  ['Seal found broken', 'Do not use the packet. Use a spare sealed packet; inform COE; record on F-5.', 'qp'],
   ['Suspected paper leak', 'Stop issue; seal remaining packets; inform COE and police immediately.', 'danger'],
   ['Candidate falls ill', 'First aid / doctor. Time lost is not compensated unless the COE allows. Record time out and in; escort if leaving.', 'care'],
   ['Candidate arrives late', 'Admit only up to 30 minutes after start (10:00 am, 12:30 pm, 3:00 pm); no extra time; record.', 'time'],
@@ -324,36 +324,28 @@ const meta = '<div class="fmeta"><div>Date: ' + L(18) + '</div><div>Slot: 9:30 /
 window.FORMS = [
   ['F-1', 'Declaration by examination staff', 'Every person on duty, before first session',
     '<p>I, ' + L(40) + ' (Name), ' + L(30) + ' (Designation / Department), declare that:</p><ol><li>None of my relatives (spouse, son, daughter, brother, sister or other close relative) is appearing in the ESE Dec 2026. If any is appearing: Name ' + L(24) + ' Seat No. ' + L(12) + ' Relation ' + L(14) + '.</li><li>I will not accept duty in a hall where a relative appears.</li><li>I will keep all examination matters confidential and obey the ESE rules.</li></ol>' + sig(['Signature', 'Date'])],
-  ['F-2', 'Session-wise duty allotment order', 'Dy. COE (Pre-Exam), approved by COE',
-    head(['Date', 'Slot', 'Hall', 'Candidates', 'Junior Supervisor(s)', 'Internal Senior Supervisors (2)', 'External Senior Supervisor', 'Frisking (M / F)', 'Reserve', 'Received (sign)']) + sig(['Dy. COE (Pre-Exam)', 'Approved: COE'])],
-  ['F-3', 'QP set finalisation and release', 'COE',
+  ['F-2', 'QP set finalisation and release', 'COE',
     head(['Date of exam', 'Slot', 'Course code', 'Set selected', 'Released at (time)', 'Released to', 'COE sign']) + '<p class="small">Set selection is confidential; this register stays with the COE.</p>'],
-  ['F-4', 'QP download and handover register', 'Dy. COE (Pre-Exam) → QP Printing In-charge',
+  ['F-3', 'QP download and handover register', 'Dy. COE (Pre-Exam) → QP Printing In-charge',
     head(['Date', 'Slot', 'Course codes downloaded', 'Download time', 'No. of files', 'Handed to QP Printing In-charge at', 'Dy. COE (Pre) sign', 'QP Printing In-charge sign']) + '<p class="small">Alternate downloader (if any), with COE’s written order no.: ' + L(30) + '</p>'],
-  ['F-5', 'QP printing and packet register', 'QP Printing In-charge',
+  ['F-4', 'QP printing and packet register', 'QP Printing In-charge',
     head(['Course code', 'Slot', 'Hall', 'Candidates', 'Copies printed', 'Spare (5%)', 'Spoiled & shredded', 'Printer counter start / end', 'Packet no.', 'Sealed at']) + sig(['QP Printing In-charge', 'Dy. COE (Pre-Exam)'])],
-  ['F-6', 'Sealed QP packet handover and hall issue', 'QP Printing In-charge → Dy. COE (On-Exam) → Junior Supervisor',
+  ['F-5', 'Sealed QP packet handover and hall issue', 'QP Printing In-charge → Dy. COE (On-Exam) → Junior Supervisor',
     head(['Packet no.', 'Course code', 'Hall', 'Seal intact (Y/N)', 'Received by Dy. COE (On) at', 'Issued to hall at', 'Junior Supervisor sign']) + sig(['QP Printing In-charge', 'Dy. COE (On-Exam)'])],
-  ['F-7', 'QP packet opening certificate (in hall)', 'Junior Supervisor(s) with 2 candidates',
+  ['F-6', 'QP packet opening certificate (in hall)', 'Junior Supervisor(s) with 2 candidates',
     meta + '<p>Certified that the sealed packet of course code ' + L(20) + ' containing ' + L(6) + ' copies was shown to the candidates with its seal intact and opened at ' + L(10) + ' in our presence.</p>' + kv(['Candidate 1: Seat No. and sign', 'Candidate 2: Seat No. and sign', 'Copies used', 'Copies returned unused']) + sig(['Junior Supervisor', 'Junior Supervisor 2 / Senior Supervisor'])],
-  ['F-8', 'Staff attendance register', 'Dy. COE (On-Exam)',
-    head(['Name', 'Duty', 'Hall / Gate', 'Reporting time', 'Sign', 'Mobile deposited (Y/N)', 'Relieved at', 'Relieved by', 'Sign'])],
-  ['F-9', 'Frisking register', 'Frisking Supervisor',
+  ['F-7', 'Frisking register', 'Frisking Supervisor',
     meta + head(['Gate', 'Time', 'Seat No.', 'Candidate name', 'M / F', 'Item found', 'Action (deposited / entry denied)', 'Frisked by (name, sign)', 'Candidate sign']) + sig(['Frisking Supervisor'])],
-  ['F-10', 'Hall attendance and answer-book account', 'Junior Supervisor(s)',
-    meta + '<p>Course code / subject: ' + L(40) + '</p>' + kv(['Candidates allotted', 'Present', 'Absent (seat nos.)', 'Lapse cases (seat nos.)', 'Answer books received', 'Answer books used', 'Supplements used', 'Unused answer books returned']) + sig(['Junior Supervisor(s)', 'Received: Dy. COE (Post-Exam)'])],
-  ['F-11', 'Candidate lapse report', 'Supervisors, Dy. COE (On-Exam), Flying Squad',
+  ['F-8', 'Candidate lapse report', 'Supervisors, Dy. COE (On-Exam), Flying Squad',
     '<h4>Part A — Report</h4>' + kv(['Candidate name', 'Seat No. / PRN', 'Programme, course code', 'Date, slot, hall', 'Time of detection', 'Detected by', 'Case no. (Lapses table)', 'Material found and how used', 'Old answer book no. / fresh answer book no.', 'Behaviour of candidate']) + '<h4>Part B — Candidate’s statement (own handwriting)</h4><div class="box"></div><p class="small">If refused: write "Refused to give statement" and get two witnesses to sign.</p><h4>Part C — Signatures</h4>' + sig(['Junior Supervisor', 'Junior Supervisor 2 / Senior Supervisor', 'Flying Squad (if any)', 'Dy. COE (On-Exam)', 'Candidate'])],
-  ['F-12', 'Seizure memo', 'Supervisor or Flying Squad',
+  ['F-9', 'Seizure memo', 'Supervisor or Flying Squad',
     meta + head(['Sr.', 'Item seized (description, pages, make of device)', 'Quantity', 'Sealed in envelope no.']) + '<p>Seized from: Name ' + L(28) + ' Seat No. ' + L(14) + ' Time ' + L(10) + '</p>' + sig(['Seized by', 'Witness 1', 'Witness 2', 'Candidate'])],
-  ['F-13', 'Flying Squad visit report', 'Flying Squad (clerk writes)',
+  ['F-10', 'Flying Squad visit report', 'Flying Squad (clerk writes)',
     kv(['Date / slot / time in – time out', 'Male member', 'Female member', 'Clerk', 'Halls visited', 'CCTV working (Y/N)', 'Staff lapses found (name, duty, nature)', 'Lapse cases found (seat nos.)', 'General remarks']) + sig(['Male member', 'Female member', 'Clerk', 'Dy. COE (On-Exam) acknowledgment'])],
-  ['F-14', 'Answer-book receipt and sealing', 'Dy. COE (Post-Exam)',
-    head(['Date', 'Slot', 'Course code', 'Hall', 'Answer books received', 'Lapse-case books (separate)', 'Bundle no.', 'Sealed at', 'Stored / sent to CAP', 'Sign']) + sig(['Dy. COE (Post-Exam)'])],
-  ['F-15', 'Daily session report to COE', 'Dy. COE (On-Exam), by 5:30 pm',
+  ['F-11', 'Daily session report to COE', 'Dy. COE (On-Exam), by 5:30 pm',
     head(['Slot', 'Courses', 'Allotted', 'Present', 'Absent', 'Lapse cases', 'Senior Supervisors present (Int / Ext)', 'Staff absent / late', 'Incidents', 'Answer books to Post-Exam']) + '<p>Remarks: ' + L(60) + '</p>' + sig(['Dy. COE (On-Exam)', 'Received: COE office'])],
-  ['F-16', 'Incident / emergency report', 'Dy. COE (On-Exam)',
+  ['F-12', 'Incident / emergency report', 'Dy. COE (On-Exam)',
     meta + kv(['Nature of incident', 'Persons involved', 'Action taken (with times)', 'Exam time lost', 'Extra time given and authority', 'Police / medical informed (Y/N, time)', 'COE informed at']) + sig(['Reported by', 'Dy. COE (On-Exam)'])],
-  ['F-17', 'Staff lapse report', 'Dy. COE (On-Exam) or Flying Squad',
+  ['F-13', 'Staff lapse report', 'Dy. COE (On-Exam) or Flying Squad',
     kv(['Staff name and designation', 'Duty (hall / gate / room)', 'Date, slot, time', 'Lapse and description', 'Witnesses', 'Evidence (seized mobile, CCTV time)', 'Immediate action (replaced / relieved)']) + sig(['Reported by', 'Dy. COE (On-Exam)', 'Forwarded to COE on'])]
 ];

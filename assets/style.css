@@ -779,3 +779,11 @@ table.data .num-col { text-align: right; white-space: nowrap; }
   .tl3-what { padding: 8px 8px; } .tl3-what b { font-size: .84rem; }
 }
 @media (max-width: 600px) { .tl3-head .t { font-size: .62rem; letter-spacing: 0; } }
+.registers { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--gold-2); border-radius: var(--radius); padding: 12px 16px; margin-bottom: 16px; }
+.registers b { display: block; margin-bottom: 6px; }
+.registers ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.registers li { padding: 4px 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); font-size: .85rem; font-weight: 600; }
+/* Larger credit photo */
+.foot-credit { padding: 20px 24px; gap: 20px; }
+.foot-photo { width: 120px !important; height: 120px !important; border-width: 4px; }
+@media (max-width: 520px) { .foot-credit { flex-direction: column; text-align: center; } .foot-photo { width: 104px !important; height: 104px !important; } }
