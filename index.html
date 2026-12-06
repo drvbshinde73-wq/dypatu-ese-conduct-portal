@@ -7,9 +7,11 @@
 <meta name="description" content="Rules, duties, session timings, timetable and documentation formats for the End Semester Examination (ESE), Dec 2026.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
-<script>try{var t=localStorage.getItem('ese-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script>var t='dark';try{t=localStorage.getItem('ese-theme')||'dark';}catch(e){}document.documentElement.dataset.theme=t;</script>
+<meta name="theme-color" content="#070b1a">
+<meta name="author" content="Dr. Vinayak B. Shinde">
 </head>
 <body>
 
@@ -41,16 +43,41 @@
 <section class="panel" id="overview" data-panel>
   <div class="hero">
     <div class="hero-text">
-      <span class="eyebrow">Academic Year 2026-27 · Regular &amp; Backlog</span>
-      <h1>One standard for every ESE session</h1>
-      <p>Rules, duties, timings and formats for every person on examination duty, from the COE to the frisking staff. Exams run from <b id="firstDate">9 Dec 2026</b> to <b id="lastDate">8 Jan 2027</b> in three daily slots.</p>
+      <span class="chip"><i class="dot"></i> Academic Year 2026-27 · Regular &amp; Backlog</span>
+      <h1>One standard for <span class="grad">every ESE session</span></h1>
+      <p>Rules, duties, timings and formats for every person on examination duty, from the COE to the frisking staff. Exams run from <b id="firstDate">9 Dec 2026</b> to <b id="lastDate">5 Jan 2027</b> in three daily slots.</p>
       <div class="hero-actions">
         <a class="btn primary" href="#timetable">Open timetable</a>
         <a class="btn ghost" href="#roles">See my duties</a>
       </div>
+      <div class="credit-chip"><span class="cc-mark">VS</span><div><small>Conceived, designed &amp; developed by</small><b>Dr. Vinayak B. Shinde</b></div></div>
     </div>
-    <div class="stat-grid" id="statGrid" aria-label="Examination at a glance"></div>
+    <div class="hero-viz">
+      <div class="radar" aria-hidden="true">
+        <svg viewBox="0 0 200 200">
+          <defs>
+            <linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--brand)"/><stop offset="1" stop-color="var(--brand-2)"/></linearGradient>
+            <radialGradient id="gCore"><stop offset="0" stop-color="var(--brand-2)" stop-opacity=".55"/><stop offset="1" stop-color="var(--brand)" stop-opacity="0"/></radialGradient>
+          </defs>
+          <circle cx="100" cy="100" r="92" fill="none" stroke="var(--line)" stroke-width="1"/>
+          <circle cx="100" cy="100" r="70" fill="none" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 5"/>
+          <circle cx="100" cy="100" r="48" fill="none" stroke="var(--line)" stroke-width="1"/>
+          <circle cx="100" cy="100" r="40" fill="url(#gCore)"/>
+          <g class="spin s1"><circle cx="100" cy="100" r="92" fill="none" stroke="url(#gA)" stroke-width="3" stroke-linecap="round" stroke-dasharray="120 460"/><circle cx="192" cy="100" r="5" fill="var(--c2)"/></g>
+          <g class="spin s2"><circle cx="100" cy="100" r="70" fill="none" stroke="var(--c4)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="70 370" opacity=".9"/><circle cx="30" cy="100" r="4.5" fill="var(--c4)"/></g>
+          <g class="spin s3"><circle cx="100" cy="100" r="48" fill="none" stroke="var(--c5)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="50 252" opacity=".9"/><circle cx="100" cy="52" r="4" fill="var(--c5)"/></g>
+          <g class="sweep"><path d="M100 100 L100 8 A92 92 0 0 1 165 35 Z" fill="url(#gA)" opacity=".12"/></g>
+        </svg>
+        <div class="radar-core"><b id="liveBig">ESE</b><small id="liveSmall">Dec 2026</small></div>
+      </div>
+      <div class="live" id="live" aria-live="polite">
+        <div class="live-head"><i class="dot"></i><span id="liveTag">Next session</span></div>
+        <div class="live-title" id="liveTitle">—</div>
+        <div class="countdown" id="countdown"></div>
+      </div>
+    </div>
   </div>
+  <div class="stat-grid" id="statGrid" aria-label="Examination at a glance"></div>
 
   <h2 class="section-title">Authority structure</h2>
   <p class="lead">The COE holds final authority. Three Deputy COEs run the examination before, during and after each session. The Flying Squad reports to the COE directly.</p>
@@ -325,8 +352,18 @@
 </main>
 
 <footer class="foot">
-  <div>ESE Conduct Portal · Office of the Controller of Examinations · Dec 2026</div>
-  <div class="muted">For official use by examination staff. Timetable reference DYP-ATU/Exam/936A dated 01/12/2026.</div>
+  <div class="foot-credit">
+    <span class="cc-mark lg">VS</span>
+    <div>
+      <small>Conceived, designed &amp; developed by</small>
+      <b>Dr. Vinayak B. Shinde</b>
+      <span>Deputy Controller of Examinations · D. Y. Patil Agriculture &amp; Technical University, Talsande, Kolhapur</span>
+    </div>
+  </div>
+  <div class="foot-meta">
+    <div>ESE Conduct Portal · Office of the Controller of Examinations · Dec 2026</div>
+    <div class="muted">For official use by examination staff. Timetable reference DYP-ATU/Exam/936A dated 01/12/2026.</div>
+  </div>
 </footer>
 
 <script src="assets/timetable.js"></script>

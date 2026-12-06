@@ -50,8 +50,41 @@
   const papers = TT.reduce((n, e) => n + e.p.length, 0);
   $('#statGrid').innerHTML = [
     [dates.length, 'Exam days'], [sessions.size, 'Sessions'], [progs.length, 'Programmes'], [papers, 'Course papers'],
-    ['3', 'Slots a day'], [(window.ROLES || []).length, 'Duty roles']
-  ].map(([n, l]) => '<div class="stat"><b>' + n + '</b><span>' + l + '</span></div>').join('');
+    [3, 'Slots a day'], [(window.ROLES || []).length, 'Duty roles']
+  ].map(([n, l]) => '<div class="stat"><b data-n="' + n + '">' + n + '</b><span>' + l + '</span></div>').join('');
+
+  /* Animated counters */
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!still) $$('#statGrid b[data-n]').forEach((el, i) => {
+    const n = +el.dataset.n, t0 = performance.now() + i * 90, dur = 1100;
+    el.textContent = '0';
+    const tick = now => { const k = Math.min(1, Math.max(0, (now - t0) / dur)); el.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  });
+
+  /* Live session widget (IST) */
+  const START = { 1: '09:30', 2: '12:00', 3: '14:30' };
+  const live = [...sessions].map(k => { const d = k.slice(0, 10), sl = +k.slice(10); const st = new Date(d + 'T' + START[sl] + ':00+05:30'); return { d, sl, st, en: new Date(st.getTime() + 2 * 3600e3) }; }).sort((x, y) => x.st - y.st);
+  const pad = n => String(n).padStart(2, '0');
+  function tickLive() {
+    const now = new Date();
+    const cur = live.find(x => now >= x.st && now < x.en);
+    const nxt = live.find(x => x.st > now);
+    const tgt = cur ? cur.en : nxt ? nxt.st : null;
+    const it = cur || nxt;
+    $('#live').classList.toggle('on-air', !!cur);
+    if (!it) { $('#liveTag').textContent = 'Examination complete'; $('#liveTitle').textContent = 'All ' + live.length + ' sessions are over'; $('#countdown').innerHTML = ''; $('#liveBig').textContent = '✓'; $('#liveSmall').textContent = 'Completed'; return; }
+    const groups = TT.filter(e => e.d === it.d && e.s === it.sl).length;
+    $('#liveTag').textContent = cur ? 'Session in progress · ends in' : 'Next session starts in';
+    $('#liveTitle').textContent = fmt(it.d) + ' · ' + SLOT[it.sl] + ' · ' + groups + ' groups';
+    let ms = Math.max(0, tgt - now);
+    const D = Math.floor(ms / 864e5), H = Math.floor(ms / 36e5) % 24, M = Math.floor(ms / 6e4) % 60, S = Math.floor(ms / 1e3) % 60;
+    $('#countdown').innerHTML = [[D, 'Days'], [H, 'Hrs'], [M, 'Min'], [S, 'Sec']].map(([v, l]) => '<div><b>' + pad(v) + '</b><span>' + l + '</span></div>').join('');
+    const done = live.filter(x => x.en <= now).length;
+    $('#liveBig').textContent = done + '/' + live.length;
+    $('#liveSmall').textContent = 'sessions done';
+  }
+  tickLive(); setInterval(tickLive, 1000);
 
   const sel = $('#ttProg');
   progs.forEach(p => { const o = document.createElement('option'); o.value = p; o.textContent = p; sel.appendChild(o); });
@@ -217,5 +250,21 @@
     setTimeout(() => $('#formView').scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
   }
 
+  /* Reveal on scroll */
+  if ('IntersectionObserver' in window && !still) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -40px 0px' });
+    const watch = () => $$('.rule-grid li, .node, .norm, .slot-card, .flow li, .emg, .fcard, .callout, .card').forEach(el => { if (!el.classList.contains('rv')) { el.classList.add('rv'); io.observe(el); } });
+    watch(); window.addEventListener('hashchange', () => setTimeout(watch, 50));
+    new MutationObserver(watch).observe($('#main'), { childList: true, subtree: true });
+  }
+
+  /* Pointer glow on cards */
+  document.addEventListener('pointermove', e => {
+    const c = e.target.closest && e.target.closest('.stat, .norm, .node, .rule-grid li, .fcard, .emg, .slot-card, .day');
+    if (!c) return; const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+
   show();
+  window.addEventListener('load', () => setTimeout(() => window.scrollTo(0, 0), 0));
 })();
