@@ -492,3 +492,74 @@ table.data .ph td { color: var(--brand-2); background: var(--surface-2); }
 .role-list a { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: center; }
 .role-list a .ric { grid-row: span 2; width: 24px; height: 24px; color: var(--rc); }
 .role-list a b, .role-list a small { grid-column: 2; }
+
+/* ===================== PREMIUM POLISH (academic) ===================== */
+:root { --navy-1: #16224a; --navy-2: #24387a; --ease: cubic-bezier(.2,.7,.2,1); }
+body { background:
+  radial-gradient(900px 400px at 100% -10%, color-mix(in srgb, var(--brand) 7%, transparent), transparent 70%),
+  radial-gradient(700px 400px at -10% 30%, color-mix(in srgb, var(--gold) 6%, transparent), transparent 70%), var(--bg); background-attachment: fixed; }
+.topbar { background: linear-gradient(90deg, var(--navy-1), var(--navy-2)); box-shadow: 0 6px 20px -12px rgba(16,24,60,.6); }
+.tabs a { position: relative; transition: background .2s, color .2s; }
+.tabs a.on { background: transparent; color: #fff; box-shadow: none; }
+.tabs a.on::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--gold); }
+:root[data-theme="dark"] .tabs a.on { background: transparent; }
+
+/* Hero banner */
+.hero { position: relative; overflow: hidden; color: #fff; border: 0; border-radius: 16px; padding: 36px;
+  background: linear-gradient(135deg, var(--navy-1) 0%, var(--navy-2) 60%, #2d4796 100%); box-shadow: 0 20px 40px -24px rgba(16,24,60,.7); }
+.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, var(--gold), #e2c27a, var(--brand-2)); }
+.hero-art { position: absolute; inset: 0; width: 100%; height: 100%; color: rgba(255,255,255,.09); pointer-events: none; }
+.hero > * { position: relative; }
+.hero h1, :root[data-theme="dark"] .hero h1 { color: #fff; }
+.hero .kicker { color: #e8c877; }
+.hero .dates { color: #fff; } .hero .dates .ic { color: #e8c877; }
+.hero .btn.primary { background: var(--gold); color: #1b2340; }
+.hero .btn.ghost { background: rgba(255,255,255,.08); color: #fff; border-color: rgba(255,255,255,.35); }
+.hero .btn { transition: transform .2s var(--ease), box-shadow .2s, background .2s; }
+.hero .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px -8px rgba(0,0,0,.5); }
+.hero .live { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); border-left: 4px solid var(--gold); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.hero .live-head { color: #e8c877; } .hero .live-title { color: #fff; }
+.hero .live.on-air { border-left-color: #4ade80; } .hero .live.on-air .live-head { color: #86efac; }
+.hero .countdown div { background: rgba(255,255,255,.95); border: 0; box-shadow: 0 6px 14px -8px rgba(0,0,0,.5); }
+.hero .countdown b { color: var(--navy-1); }
+.hero .countdown span { color: #5b6380; }
+
+/* Credit chip with photo */
+.credit-chip { display: inline-flex; align-items: center; gap: 12px; margin-top: 22px; padding: 6px 18px 6px 6px; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); }
+.credit-chip img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); }
+.credit-chip small { display: block; font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.75); font-weight: 700; }
+.credit-chip b { color: #fff; font-family: "Source Serif 4", Georgia, serif; font-size: 1rem; }
+
+/* Footer credit with photo */
+.foot-credit { gap: 18px; padding: 18px 22px; border-left: 0; border-top: 4px solid var(--gold); box-shadow: 0 14px 30px -20px rgba(16,24,60,.5); }
+.foot-photo { flex: none; width: 84px; height: 84px; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold); box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold) 18%, transparent); }
+
+/* Stats overlap banner */
+.stat-grid { position: relative; z-index: 1; margin: -26px 18px 0; }
+.stat { border: 1px solid var(--line); border-top: 3px solid var(--gold); box-shadow: 0 10px 24px -16px rgba(16,24,60,.45); transition: transform .25s var(--ease), box-shadow .25s; }
+.stat:hover { transform: translateY(-3px); }
+
+/* Section titles with gold rule */
+.section-title { display: flex; align-items: center; gap: 12px; }
+.section-title::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
+.section-title::before { content: ""; width: 6px; height: 20px; border-radius: 3px; background: var(--gold); flex: none; }
+.tl-head .section-title::after, .list-head .section-title::after { display: none; }
+.panel-head h1 { color: var(--brand); } :root[data-theme="dark"] .panel-head h1 { color: var(--ink); }
+
+/* Card hover & entrance */
+.icon-rules li, .th, .team-block, .chain li, .rung, .emg, .fcard, .node, .norm, .role-list a, .flow li { transition: transform .25s var(--ease), box-shadow .25s, border-color .25s; }
+.icon-rules li:hover, .th:hover, .team-block:hover, .chain li:hover, .emg:hover, .fcard:hover, .flow li:hover { transform: translateY(-3px); box-shadow: 0 14px 28px -18px rgba(16,24,60,.5); border-color: color-mix(in srgb, var(--brand) 30%, var(--line)); }
+.icon-rules li:hover .ic { transform: scale(1.08); } .icon-rules .ic { transition: transform .25s var(--ease); }
+.panel:not([hidden]) > * { animation: up .5s var(--ease) both; }
+.panel:not([hidden]) > *:nth-child(2) { animation-delay: .05s; } .panel:not([hidden]) > *:nth-child(3) { animation-delay: .1s; }
+.panel:not([hidden]) > *:nth-child(4) { animation-delay: .15s; } .panel:not([hidden]) > *:nth-child(n+5) { animation-delay: .2s; }
+@keyframes up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.timeline .dotc { transition: transform .25s var(--ease); } .timeline li:hover .dotc { transform: scale(1.12); }
+.pp { transition: transform .3s var(--ease); } .team-block:hover .pp, .th:hover .pp { transform: translateY(-3px); }
+@media (prefers-reduced-motion: reduce) { .panel:not([hidden]) > * { animation: none; } * { transition: none !important; } }
+@media (max-width: 820px) { .hero { padding: 24px 20px 40px; } .stat-grid { margin: -22px 8px 0; } }
+@media print { .hero-art { display: none; } }
+.hero > .hero-art { position: absolute; inset: 0; }
+.hero { padding-bottom: 60px; }
+.hero .dates { display: block; } .hero .dates .ic { vertical-align: -6px; margin-right: 6px; }
+@media (max-width: 820px) { .hero { padding-bottom: 48px; } }
