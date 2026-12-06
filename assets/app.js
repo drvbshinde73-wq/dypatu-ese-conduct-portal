@@ -44,7 +44,9 @@
   const fmt = d => Number(d.slice(8)) + ' ' + MON.at(Number(d.slice(5, 7)) - 1) + ' ' + d.slice(0, 4);
   const dates = [...new Set(TT.map(e => e.d))].sort();
   const progs = [...new Set(TT.map(e => e.pr))].sort((a, b) => TT.findIndex(e => e.pr === a && e.pt === 1) - TT.findIndex(e => e.pr === b && e.pt === 1));
-  const state = { q: '', pr: '', pt: '', s: '', d: '' };
+  const state = { q: '', pr: '', pt: '', s: '', d: '', y: '', sem: '' };
+  const yearOf = e => e.g.split(' Sem')[0];
+  const semOf = e => (e.g.match(/Sem-([IVX]+)/) || [])[1] || '';
 
   if (dates.length) { $('#firstDate').textContent = fmt(dates[0]); $('#lastDate').textContent = fmt(dates.at(-1)); }
   const sessions = new Set(TT.map(e => e.d + e.s));
@@ -133,6 +135,8 @@
   function match(e, ignoreDateSlot) {
     if (state.pr && e.pr !== state.pr) return false;
     if (state.pt && String(e.pt) !== state.pt) return false;
+    if (state.y && yearOf(e) !== state.y) return false;
+    if (state.sem && semOf(e) !== state.sem) return false;
     if (!ignoreDateSlot) {
       if (state.s && String(e.s) !== state.s) return false;
       if (state.d && e.d !== state.d) return false;
@@ -196,6 +200,8 @@
   $('#ttSearch').addEventListener('input', e => { state.q = e.target.value.trim(); renderTT(); });
   sel.addEventListener('change', e => { state.pr = e.target.value; renderTT(); });
   $('#ttPart').addEventListener('change', e => { state.pt = e.target.value; renderTT(); });
+  $('#ttYear').addEventListener('change', e => { state.y = e.target.value; renderTT(); });
+  $('#ttSem').addEventListener('change', e => { state.sem = e.target.value; renderTT(); });
   $('#ttSlot').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     $$('#ttSlot button').forEach(x => x.classList.toggle('on', x === b));
@@ -211,8 +217,8 @@
     $('#ttListTitle').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   $('#ttReset').addEventListener('click', () => {
-    Object.assign(state, { q: '', pr: '', pt: '', s: '', d: '' });
-    $('#ttSearch').value = ''; sel.value = ''; $('#ttPart').value = ''; dsel.value = '';
+    Object.assign(state, { q: '', pr: '', pt: '', s: '', d: '', y: '', sem: '' });
+    $('#ttSearch').value = ''; sel.value = ''; $('#ttPart').value = ''; dsel.value = ''; $('#ttYear').value = ''; $('#ttSem').value = '';
     $$('#ttSlot button').forEach(x => x.classList.toggle('on', x.dataset.v === ''));
     renderTT();
   });
