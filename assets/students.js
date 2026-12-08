@@ -41,5 +41,6 @@ window.CODE_BACKLOG = {
   'BTDS032301': 6,    // B.Tech Data Science Sem-III: Applied Statistics (2024 batch), 09/12 S1
   'BTCSE043501': 1,   // B.Tech CSE Sem-V: AWS Cloud Computing-II (2023 batch), 09/12 S2
   'AE002302': 5,      // B.Tech Agricultural Engg Sem-III: Principles of Agronomy (2024 batch), 10/12 S1
-  'AE003501': 1       // B.Tech Agricultural Engg Sem-V: Tractor Systems and Controls (2023 batch), 10/12 S2
+  'AE003501': 1,      // B.Tech Agricultural Engg Sem-V: Tractor Systems and Controls (2023 batch), 10/12 S2
+  'BTFT012301': 5     // B.Tech Food Technology Sem-III: Food Biochemistry (2023 batch 1 + 2024 batch 4), 10/12 S1
 };
