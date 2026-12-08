@@ -26,6 +26,7 @@
   </div>
   <nav class="tabs" id="tabs" aria-label="Sections">
     <a href="#overview" data-tab="overview">Overview</a>
+    <a href="#order" data-tab="order">Duty Order</a>
     <a href="#timetable" data-tab="timetable">Timetable</a>
     <a href="#timings" data-tab="timings">Session Timings</a>
     <a href="#roles" data-tab="roles">Roles &amp; Duties</a>
@@ -48,6 +49,7 @@
       <div class="hero-actions">
         <a class="btn gold" href="#timetable"> Open timetable</a>
         <a class="btn glass" href="#roles"> See my duties</a>
+        <a class="btn glass" href="docs/ESE_Dec2026_Examination_Duty_Order.pdf" download> Duty order (PDF)</a>
       </div>
     </div>
     <div class="hero-side">
@@ -116,6 +118,69 @@
   <h2 class="section-title ico">Ten rules on duty</h2>
   <ol class="icon-rules"><li><b>Report on time</b></li><li><b>No mobile</b></li><li><b>Wear duty ID</b></li><li><b>Declare relatives</b></li><li><b>No chatting</b></li><li><b>Never leave hall</b></li><li><b>Never explain a question</b></li><li><b>Keep secrecy</b></li><li><b>Record in writing</b></li><li><b>Duty is compulsory</b></li></ol>
   <p class="note">Per UGC guidance; the University ordinance prevails.</p>
+</section>
+
+<!-- ============ DUTY ORDER ============ -->
+<section class="panel" id="order" data-panel hidden>
+  <div class="panel-head">
+    <div>
+      <span class="eyebrow" id="ordRef"></span>
+      <h1>Examination Duty Order · ESE Dec 2026</h1>
+      <p class="lead" id="ordSubject"></p>
+    </div>
+  </div>
+  <div class="dl-bar">
+    <a class="btn primary" id="ordPdf" href="docs/ESE_Dec2026_Examination_Duty_Order.pdf" download>Download duty order (PDF)</a>
+    <a class="btn ghost" href="docs/ESE_Dec2026_Examination_Duty_Order.pdf" target="_blank" rel="noopener">Open PDF in new tab</a>
+    <a class="btn ghost" href="#formats/F-14">Duty Adjustment Form (F-14)</a>
+    <a class="btn ghost" href="#roles">Find my duties</a>
+  </div>
+  <div class="ord-refs card" id="ordRefs"></div>
+
+  <nav class="ord-toc" aria-label="Sections of the order">
+    <a href="#ordSched">Schedule</a><a href="#ordA">A. Officials &amp; squads</a><a href="#ordB">B. Clerks &amp; peons</a><a href="#ordC">C. Flying-squad clerks</a><a href="#ordD">D. Frisking team</a><a href="#ordE">E. Junior supervision</a><a href="#ordI">Instructions</a>
+  </nav>
+
+  <h2 class="section-title small" id="ordSched">Examination schedule and reporting time</h2>
+  <div class="grid2">
+    <div class="table-wrap"><table class="data" id="ordSpells"><thead><tr><th>Spell</th><th>Examination days</th><th>Period</th></tr></thead><tbody></tbody></table></div>
+    <div class="table-wrap"><table class="data" id="ordSessions"><thead><tr><th>Session</th><th>Examination time</th><th>Reporting time</th></tr></thead><tbody></tbody></table></div>
+  </div>
+
+  <h2 class="section-title small" id="ordA">A. Examination officials and squads <span class="muted">— for the whole of each spell</span></h2>
+  <div class="table-wrap"><table class="data" id="ordOfficials"><thead></thead><tbody></tbody></table></div>
+
+  <h2 class="section-title small" id="ordB">B. Examination conduct duties</h2>
+  <p class="note">Under the Controller of Examinations and the Senior Supervisor, 09/12/2026 – 05/01/2027.</p>
+  <h3 class="sub-title">B.1 Examination clerks</h3>
+  <div class="table-wrap"><table class="data" id="ordClerks"><thead><tr><th>Sr.</th><th>Name</th><th>Designation / Department</th><th>Duty</th></tr></thead><tbody></tbody></table></div>
+  <h3 class="sub-title">B.2 Peons <span class="muted">— report 30 minutes before the session</span></h3>
+  <div class="table-wrap"><table class="data" id="ordPeons"><thead><tr><th>Spell</th><th>Session</th><th>Examination dates</th><th>Peons on duty (5)</th></tr></thead><tbody></tbody></table></div>
+
+  <h2 class="section-title small" id="ordC">C. Clerks with Flying Squad</h2>
+  <p class="note">One clerk accompanies the Flying Squad in every session, keeps the record of visits and helps prepare the squad's report.</p>
+  <div class="table-wrap"><table class="data" id="ordSquadClerks"><thead><tr><th>Sr.</th><th>Clerk</th><th>Designation</th><th>Session I</th><th>Session II</th><th>Session III</th></tr></thead><tbody></tbody></table></div>
+
+  <h2 class="section-title small" id="ordD">D. Frisking team members</h2>
+  <p class="note">At the entry gate during the 30 minutes before each session, under the Frisking Supervisors (Section A). Male candidates are frisked only by male staff and female candidates only by female staff.</p>
+  <div class="table-wrap"><table class="data" id="ordFrisk"><thead><tr><th>Sr.</th><th>Name</th><th>Designation</th><th>Gate</th><th>Session I (09:00)</th><th>Session II (11:30)</th><th>Session III (02:00)</th><th>Other examination duty</th></tr></thead><tbody></tbody></table></div>
+
+  <h2 class="section-title small" id="ordE">E. Junior supervision duties</h2>
+  <div class="toolbar">
+    <label class="field grow"><span>Filter by name or department</span><input id="jsSearch" type="search" placeholder="e.g. Patil or Food Technology"></label>
+  </div>
+  <div class="table-wrap"><table class="data" id="ordJunior"><thead><tr><th>Sr.</th><th>Name</th><th>Department</th><th>Session I<br>09:30 – 11:30 AM</th><th>Session II<br>12:00 – 02:00 PM</th><th>Session III<br>02:30 – 04:30 PM</th></tr></thead><tbody></tbody></table></div>
+  <p class="note" id="jsCount"></p>
+  <div class="callout warn"><b>Note.</b> <span id="ordJrNote"></span></div>
+
+  <h2 class="section-title small" id="ordI">General instructions</h2>
+  <ol class="ord-instr" id="ordInstr"></ol>
+  <p class="ord-closing" id="ordClosing"></p>
+  <div class="callouts">
+    <div class="callout info"><b>Need to change a duty?</b> Fill the <a href="#formats/F-14">Examination Duty Adjustment Form (F-14)</a> (<a href="docs/forms/F-14.pdf" download>PDF</a>) and get it approved by the Controller of Examinations. No duty is adjusted without this form.</div>
+  </div>
+  <h3 class="sub-title">Copy to</h3>
+  <ul class="ord-copy" id="ordCopy"></ul>
 </section>
 
 <!-- ============ TIMETABLE ============ -->
@@ -214,10 +279,10 @@
     <h1>Roles &amp; Duties</h1>
   </div></div>
   <div class="finder card">
-    <label class="field grow"><span>Your name</span><input id="dutyName" type="search" autocomplete="name" placeholder="e.g. Shinde or V. B. Shinde"></label>
+    <label class="field grow"><span>Your name</span><input id="dutyName" type="search" autocomplete="name" placeholder="e.g. Kamble or Namita Patil"></label>
     <div id="dutyOut" aria-live="polite"></div>
   </div>
-  <div class="callout warn pending-note"><b>Awaiting approval.</b> Approved duty allotment and forms will be uploaded here. Duties below are the working draft.</div>
+  <div class="callout info pending-note"><b>Approved.</b> Duties as per Office Order Ref. No. DYP-ATU/EXAM-948A dated 07/12/2026. <a href="#order">View the order</a> · <a href="docs/ESE_Dec2026_Examination_Duty_Order.pdf" download>Download PDF</a> · To change a duty, use the <a href="#formats/F-14">Duty Adjustment Form (F-14)</a>.</div>
   <div class="roles">
     <div class="role-list" id="roleList" role="tablist" aria-label="Roles"></div>
     <article class="role-body" id="roleBody" role="tabpanel" aria-live="polite"></article>
@@ -318,6 +383,7 @@
   <div class="panel-head"><div>
     <span class="eyebrow">Print on University letterhead</span>
     <h1>Documentation Formats</h1>
+    <div class="dl-bar"><a class="btn primary sm" href="docs/forms/ESE_Dec2026_All_Formats.pdf" download>Download all formats (PDF)</a><a class="btn ghost sm" href="docs/ESE_Dec2026_Examination_Duty_Order.pdf" download>Duty order (PDF)</a></div>
   </div></div>
   <div class="registers">
     <b>Maintained in separate register books</b>
@@ -340,11 +406,12 @@
   </div>
   <div class="foot-meta">
     <div>ESE Conduct Portal · Office of the Controller of Examinations · Dec 2026</div>
-    <div class="muted">For official use by examination staff. Timetable reference DYP-ATU/Exam/936A dated 01/12/2026.</div>
+    <div class="muted">For official use by examination staff. Timetable reference DYP-ATU/Exam/936A dated 01/12/2026 · Duty order DYP-ATU/EXAM-948A dated 07/12/2026.</div>
   </div>
 </footer>
 
 <script src="assets/timetable.js"></script>
+<script src="assets/order.js"></script>
 <script src="assets/duties.js"></script>
 <script src="assets/students.js"></script>
 <script src="assets/content.js"></script>

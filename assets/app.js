@@ -323,9 +323,71 @@
       '<section class="no"><h3>Strictly prohibited</h3><ul class="crosses">' + r.no.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul></section>';
   }
 
-  /* ---------- Find my duties ---------- */
-  const DUTIES = window.DUTIES || [];
   const norm = t => String(t).toLowerCase().replace(/^(dr|prof|mr|mrs|ms|shri|smt)\.?\s+/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+  /* ---------- Duty order ---------- */
+  const ORD = window.ORDER || null;
+  const SESS = { 1: 'Session I', 2: 'Session II', 3: 'Session III' };
+  const MI = { Dec: ['2026', '12'], Jan: ['2027', '01'] };
+  const parseDates = t => String(t || '').split(';').flatMap(part => {
+    const m = part.trim().match(/^([\d,\s]+)\s+(Dec|Jan)$/); if (!m) return [];
+    const [y, mo] = MI[m[2]];
+    return m[1].split(',').map(x => x.trim()).filter(Boolean).map(dd => y + '-' + mo + '-' + dd.padStart(2, '0'));
+  });
+  const dash = t => (!t || t === '—') ? '<span class="muted">—</span>' : esc(t);
+  const orderDuties = [];
+  if (ORD) {
+    const add = (name, role, d, s, place, note, period, from) => orderDuties.push({ name, role, d, s, place: place || '', note: note || '', period, from });
+    const spellFrom = i => parseDates(ORD.spells[i].dates)[0];
+    ORD.officials.forEach(([duty, s, ...sp]) => sp.forEach((names, i) => names.forEach(n =>
+      add(n, duty, null, s || null, '', '', ORD.spells[i].name + ' · ' + ORD.spells[i].period, spellFrom(i)))));
+    ORD.clerks.forEach(([n, des, duty]) => add(n, duty, null, null, des, '', '09/12/2026 – 05/01/2027', '2026-12-09'));
+    ORD.peons.forEach(([sp, s, dts, names]) => names.forEach(n => parseDates(dts).forEach(d => add(n, 'Peon', d, s, '', 'Report 30 min before the session'))));
+    ORD.squadClerks.forEach(([n, des, ...ss]) => ss.forEach((t, i) => parseDates(t).forEach(d => add(n, 'Clerk with Flying Squad', d, i + 1, des))));
+    ORD.frisking.forEach(([n, des, gate, ...rest]) => {
+      rest.slice(0, 3).forEach((t, i) => parseDates(t).forEach(d => add(n, 'Frisking (' + gate + ' gate)', d, i + 1, des, 'Report 30 min before the session')));
+      const other = rest[3] || '';
+      const role = other.split(':')[0].trim();
+      /* Jr. Supervisor and flying-squad clerk duties also appear in Sections E and C; add only what is not listed there. */
+      const inE = ORD.junior.some(j => j[0] === n), inC = ORD.squadClerks.some(c => c[0] === n);
+      if (role && other !== '—' && !(role.startsWith('Jr.') && inE) && !(role.startsWith('Flying') && inC)) {
+        let m; const re = /S(\d):\s*([^S]+)/g;
+        while ((m = re.exec(other))) parseDates(m[2].replace(/;\s*$/, '')).forEach(d => add(n, role.replace('Jr.', 'Junior'), d, +m[1], '', 'As per Section D of the order'));
+      }
+    });
+    ORD.junior.forEach(([n, dep, ...ss]) => ss.forEach((t, i) => parseDates(t).forEach(d => add(n, 'Junior Supervisor', d, i + 1, dep))));
+    ORD.onCall.forEach(([n, dep]) => add(n, 'Junior Supervisor (on call)', null, null, dep, ORD.onCallNote, 'All sessions of all spells', '2026-12-09'));
+
+    $('#ordRef').textContent = 'Office Order · Ref. No. ' + ORD.ref + ' · dated ' + ORD.date;
+    $('#ordSubject').textContent = ORD.subject;
+    $('#ordRefs').innerHTML = '<b>References</b><ol>' + ORD.refs.map(r => '<li>' + esc(r) + '</li>').join('') + '</ol><p>' + esc(ORD.intro) + '</p>';
+    $('#ordSpells tbody').innerHTML = ORD.spells.map(x => '<tr><td><b>' + esc(x.name) + '</b></td><td>' + esc(x.days) + '</td><td>' + esc(x.period) + '</td></tr>').join('');
+    $('#ordSessions tbody').innerHTML = ORD.sessions.map(x => '<tr><td><b>' + esc(x[0]) + '</b></td><td>' + esc(x[1]) + '</td><td>' + esc(x[2]) + '</td></tr>').join('');
+    $('#ordOfficials thead').innerHTML = '<tr><th>Sr.</th><th>Duty</th><th>Session</th>' + ORD.spells.map(x => '<th>' + esc(x.name) + '<br><span class="muted">' + esc(x.period) + '</span></th>').join('') + '</tr>';
+    $('#ordOfficials tbody').innerHTML = ORD.officials.map(([duty, s, ...sp], i) => '<tr><td>' + (i + 1) + '</td><td><b>' + esc(duty) + '</b></td><td>' + (s ? SESS[s] + '<br><span class="muted">' + esc(ORD.sessions[s - 1][1]) + '</span>' : 'Whole spell') + '</td>' +
+      sp.map(names => '<td>' + names.map(esc).join('<br>') + '</td>').join('') + '</tr>').join('');
+    $('#ordClerks tbody').innerHTML = ORD.clerks.map((c, i) => '<tr><td>' + (i + 1) + '</td><td><b>' + esc(c[0]) + '</b></td><td>' + esc(c[1]) + '</td><td>' + esc(c[2]) + '</td></tr>').join('');
+    $('#ordPeons tbody').innerHTML = ORD.peons.map(([sp, s, d, names], i) => '<tr' + (i && ORD.peons[i - 1][0] !== sp ? ' class="grp"' : '') + '><td>' + esc(ORD.spells[sp].name) + '</td><td>' + SESS[s] + '<br><span class="muted">' + esc(ORD.sessions[s - 1][1]) + '</span></td><td>' + esc(d) + '</td><td>' + names.map(esc).join('<br>') + '</td></tr>').join('');
+    $('#ordSquadClerks tbody').innerHTML = ORD.squadClerks.map((c, i) => '<tr><td>' + (i + 1) + '</td><td><b>' + esc(c[0]) + '</b></td><td>' + esc(c[1]) + '</td>' + c.slice(2).map(t => '<td>' + dash(t) + '</td>').join('') + '</tr>').join('');
+    $('#ordFrisk tbody').innerHTML = ORD.frisking.map((c, i) => '<tr><td>' + (i + 1) + '</td><td><b>' + esc(c[0]) + '</b></td><td>' + esc(c[1]) + '</td><td>' + esc(c[2]) + '</td>' + c.slice(3).map(t => '<td>' + dash(t) + '</td>').join('') + '</tr>').join('');
+    const nJ = ORD.junior.length;
+    const jRows = ORD.junior.map((c, i) => ['<tr><td>' + (i + 1) + '</td><td><b>' + esc(c[0]) + '</b></td><td>' + esc(c[1]) + '</td>' + c.slice(2).map(t => '<td>' + dash(t) + '</td>').join('') + '</tr>', norm(c[0] + ' ' + c[1])])
+      .concat(ORD.onCall.map((c, i) => ['<tr class="oncall"><td>' + (nJ + i + 1) + '</td><td><b>' + esc(c[0]) + '</b></td><td>' + esc(c[1]) + '</td><td colspan="3"><span class="tag">On call</span> ' + esc(ORD.onCallNote) + '</td></tr>', norm(c[0] + ' ' + c[1])]));
+    const renderJ = () => {
+      const q = norm($('#jsSearch').value), w = q ? q.split(' ') : [];
+      const rows = jRows.filter(r => w.every(x => r[1].includes(x)));
+      $('#ordJunior tbody').innerHTML = rows.map(r => r[0]).join('') || '<tr><td colspan="6" class="muted">No match.</td></tr>';
+      $('#jsCount').textContent = rows.length + ' of ' + jRows.length + ' supervisors shown (' + nJ + ' with allotted sessions, ' + ORD.onCall.length + ' on call).';
+    };
+    $('#jsSearch').addEventListener('input', renderJ); renderJ();
+    $('#ordJrNote').textContent = ORD.juniorNote;
+    $('#ordInstr').innerHTML = ORD.instructions.map(t => '<li>' + t + '</li>').join('');
+    $('#ordClosing').textContent = ORD.closing;
+    $('#ordCopy').innerHTML = ORD.copyTo.map(t => '<li>' + esc(t) + '</li>').join('');
+    $$('.ord-toc a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const t = $(a.getAttribute('href')); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+  }
+
+  /* ---------- Find my duties ---------- */
+  const DUTIES = (window.DUTIES || []).concat(orderDuties);
   function findDuties() {
     const q = norm($('#dutyName').value);
     const out = $('#dutyOut');
@@ -333,11 +395,11 @@
     if (!DUTIES.length) { out.innerHTML = '<p class="msg">The duty allotment is not published yet. It will appear here after approval.</p>'; return; }
     const words = q.split(' ');
     const hits = DUTIES.filter(x => { const n = norm(x.name); return words.every(w => n.includes(w)); })
-      .sort((a, b) => (a.d || '').localeCompare(b.d || '') || (a.s || 0) - (b.s || 0));
+      .sort((a, b) => (a.d || a.from || '').localeCompare(b.d || b.from || '') || (a.d ? 1 : 0) - (b.d ? 1 : 0) || (a.s || 0) - (b.s || 0));
     if (!hits.length) { out.innerHTML = '<p class="msg">No duty found for "' + esc($('#dutyName').value.trim()) + '". Try your surname only, or contact the Dy. COE (Pre-Exam).</p>'; return; }
     const names = [...new Set(hits.map(x => x.name))];
     out.innerHTML = '<p class="msg">' + hits.length + ' dut' + (hits.length === 1 ? 'y' : 'ies') + ' for ' + names.map(esc).join(', ') + '</p><div class="duty-list">' +
-      hits.map(x => '<div class="duty"><b>' + (x.d ? fmt(x.d) : 'All days') + '</b><span>' + (x.s ? SLOT[x.s] : 'All slots') + '</span><b>' + esc(x.role || '') + '</b><span>' + esc(x.place || '') + '</span>' +
+      hits.map(x => '<div class="duty"><b>' + (x.d ? fmt(x.d) : esc(x.period || 'All days')) + '</b><span>' + (x.s ? SESS[x.s] + ' · ' + SLOT[x.s] : 'All sessions') + '</span><b>' + esc(x.role || '') + '</b><span>' + esc(x.place || '') + '</span>' +
         (names.length > 1 ? '<span>' + esc(x.name) + '</span>' : '') + (x.note ? '<span>' + esc(x.note) + '</span>' : '') + '</div>').join('') + '</div>';
   }
   $('#dutyName').addEventListener('input', findDuties);
@@ -367,13 +429,13 @@
 
   /* ---------- Formats ---------- */
   const FORMS = window.FORMS || [];
-  $('#formIndex').innerHTML = FORMS.map(f => '<a href="#formats/' + f[0] + '" class="fcard" data-f="' + f[0] + '"><span>' + f[0] + '</span><b>' + esc(f[1]) + '</b><small>' + esc(f[2]) + '</small></a>').join('');
+  $('#formIndex').innerHTML = FORMS.map(f => '<div class="fcard-wrap"><a href="#formats/' + f[0] + '" class="fcard" data-f="' + f[0] + '"><span>' + f[0] + '</span><b>' + esc(f[1]) + '</b><small>' + esc(f[2]) + '</small></a><a class="fpdf" href="docs/forms/' + f[0] + '.pdf" download title="Download ' + f[0] + ' as PDF">PDF</a></div>').join('');
   function openForm(id) {
     const f = FORMS.find(x => x[0] === id);
     $$('#formIndex a').forEach(a => a.classList.toggle('on', a.dataset.f === id));
     if (!f) { $('#formView').innerHTML = '<p class="empty">Choose a format above to view and print it.</p>'; return; }
     $('#formView').innerHTML =
-      '<div class="form-actions"><button class="btn primary sm" type="button" id="printBtn">Print ' + f[0] + '</button><a class="btn ghost sm" href="#formats">Close</a></div>' +
+      '<div class="form-actions"><a class="btn primary sm" href="docs/forms/' + f[0] + '.pdf" download>Download ' + f[0] + ' (PDF)</a><button class="btn ghost sm" type="button" id="printBtn">Print ' + f[0] + '</button><a class="btn ghost sm" href="#formats">Close</a></div>' +
       '<article class="sheet"><div class="sheet-head"><div><b>DYP-ATU · Office of the Controller of Examinations</b><span>End Semester Examination · Dec 2026</span></div><div class="fno">' + f[0] + '</div></div>' +
       '<h3>' + esc(f[1]) + '</h3><p class="small muted">To be filled by: ' + esc(f[2]) + '</p>' + f[3] + '</article>';
     $('#printBtn').addEventListener('click', () => window.print());

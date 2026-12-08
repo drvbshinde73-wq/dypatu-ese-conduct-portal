@@ -347,5 +347,13 @@ window.FORMS = [
   ['F-12', 'Incident / emergency report', 'Dy. COE (On-Exam)',
     meta + kv(['Nature of incident', 'Persons involved', 'Action taken (with times)', 'Exam time lost', 'Extra time given and authority', 'Police / medical informed (Y/N, time)', 'COE informed at']) + sig(['Reported by', 'Dy. COE (On-Exam)'])],
   ['F-13', 'Staff lapse report', 'Dy. COE (On-Exam) or Flying Squad',
-    kv(['Staff name and designation', 'Duty (hall / gate / room)', 'Date, slot, time', 'Lapse and description', 'Witnesses', 'Evidence (seized mobile, CCTV time)', 'Immediate action (replaced / relieved)']) + sig(['Reported by', 'Dy. COE (On-Exam)', 'Forwarded to COE on'])]
+    kv(['Staff name and designation', 'Duty (hall / gate / room)', 'Date, slot, time', 'Lapse and description', 'Witnesses', 'Evidence (seized mobile, CCTV time)', 'Immediate action (replaced / relieved)']) + sig(['Reported by', 'Dy. COE (On-Exam)', 'Forwarded to COE on'])],
+  ['F-14', 'Examination Duty Adjustment Form', 'Appointee seeking the change, before the duty date; approved by the COE',
+    '<p class="small">Ref.: Office Order No. DYP-ATU/EXAM-948A dated 07/12/2026. No change, exchange or adjustment of duty is permitted without this form, duly approved by the Controller of Examinations. Submit it to the Examination Section at least one working day before the duty, except in an emergency.</p>' +
+    '<h4>Part A — Appointee who cannot attend</h4>' + kv(['Name', 'Designation / Department', 'Mobile no.', 'Duty allotted (Junior Supervisor / Frisking / Clerk / Peon / other)', 'Date(s) of duty', 'Session(s): I (09:30) / II (12:00) / III (02:30)', 'Reason for adjustment (attach proof, if any)']) +
+    '<h4>Part B — Substitute (willing to take the duty)</h4>' + kv(['Name', 'Designation / Department', 'Mobile no.', 'Own duties already allotted on that date (if any)', 'In exchange, the appointee will take the substitute’s duty on (date / session), if applicable']) +
+    '<p>I agree to perform the above duty in place of the appointee and will abide by the instructions in the duty order.</p>' + sig(['Appointee', 'Substitute', 'Head of Department']) +
+    '<h4>Part C — Office use</h4>' + kv(['Recommended by Senior Supervisor (Y/N, remarks)', 'Dy. COE (Pre-Exam): duty register updated on']) +
+    '<p><b>Approved / Not approved</b></p>' + sig(['Senior Supervisor', 'Dy. COE (Pre-Exam)', 'Controller of Examinations']) +
+    '<p class="small">Adjustment of duty without this approved form will be reported to the Lapses Committee chaired by the Hon’ble Vice-Chancellor.</p>']
 ];

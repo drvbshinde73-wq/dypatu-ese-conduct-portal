@@ -787,3 +787,27 @@ table.data .num-col { text-align: right; white-space: nowrap; }
 .foot-credit { padding: 20px 24px; gap: 20px; }
 .foot-photo { width: 120px !important; height: 120px !important; border-width: 4px; }
 @media (max-width: 520px) { .foot-credit { flex-direction: column; text-align: center; } .foot-photo { width: 104px !important; height: 104px !important; } }
+
+/* ---------- Duty order & downloads ---------- */
+.dl-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+.ord-refs { padding: 16px 20px; margin-bottom: 18px; }
+.ord-refs ol { margin: 6px 0 10px 20px; }
+.ord-refs p { margin: 0; color: var(--ink-2); line-height: 1.6; }
+.ord-toc { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+.ord-toc a { font-size: .85rem; text-decoration: none; color: var(--brand); border: 1px solid var(--line); background: var(--surface); padding: 6px 12px; border-radius: 999px; }
+.ord-toc a:hover { border-color: var(--brand); }
+#order .section-title, #order .sub-title { scroll-margin-top: 140px; }
+.sub-title { font-size: 1rem; margin: 18px 0 8px; }
+#order table.data td { white-space: normal; }
+#order tr.oncall td { background: color-mix(in srgb, var(--brand) 5%, var(--surface)); }
+.tag { display: inline-block; font-size: .72rem; font-weight: 700; color: #fff; background: var(--brand); padding: 2px 8px; border-radius: 999px; margin-right: 6px; }
+.ord-instr { margin: 6px 0 12px 22px; line-height: 1.6; }
+.ord-instr li { margin-bottom: 8px; }
+.ord-closing { font-weight: 600; }
+.ord-copy { margin: 0 0 12px 22px; color: var(--ink-2); }
+.fcard-wrap { position: relative; }
+.fcard-wrap .fcard { height: 100%; }
+.fpdf { position: absolute; top: 12px; right: 12px; font-size: .72rem; font-weight: 700; text-decoration: none; color: var(--brand); border: 1px solid var(--brand); border-radius: 6px; padding: 2px 7px; background: var(--surface); }
+.fpdf:hover { background: var(--brand); color: #fff; }
+@media print { .dl-bar, .fpdf { display: none !important; } }
+@media print { .registers { display: none !important; } }
