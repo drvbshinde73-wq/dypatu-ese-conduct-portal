@@ -18,6 +18,12 @@ It is a static site: plain HTML, CSS and JavaScript, with no build step and no s
 | Emergencies | 17 situations and what to do |
 | Formats | F-1 to F-14 (F-14 = Examination Duty Adjustment Form), each printable and downloadable as PDF |
 
+## Block Finder (for students)
+
+`block-finder.html` (title **ESE Dec 2026 - Block Finder**) lets a student type their PRN and see the block, classroom, floor, bench and paper for each exam session. Share the link `…/block-finder.html` with students.
+
+Seat data is in `assets/seating.js`: one entry per session, mapping PRN to block, classroom, bench and paper. It holds no student names or answer-book numbers, because the site is public. To publish the next day's seating, add another entry with the same shape.
+
 ## Run it
 
 Open `index.html` in any browser. To host it, enable **GitHub Pages** (Settings → Pages → Deploy from branch → `main` / root).
@@ -33,6 +39,7 @@ Open `index.html` in any browser. To host it, enable **GitHub Pages** (Settings 
 | Students appearing, by course code | `assets/students.js` |
 | Timetable papers | `assets/timetable.js` (from the final timetable PDF) |
 | Session timings, QP flow, overview text | `index.html` |
+| Seating for the Block Finder | `assets/seating.js` |
 | Colours and layout | `assets/style.css` |
 
 Penalties and timings follow common university practice and UGC guidance. Where the University examination ordinance differs, the ordinance prevails.
