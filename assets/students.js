@@ -24,4 +24,11 @@ window.CLASS_STUDENTS = {
 /* CLASS_BACKLOG: backlog candidates by programme and class label as shown in the timetable, e.g.
      'B. Tech CSE|Second Year Sem-IV (Backlog)': 12,   'B. Tech CSE|Second Year Sem-III': 5  (backlog in an odd-semester paper) */
 window.CLASS_BACKLOG = {};
-window.STUDENTS = {};
+/* Exact counts by course code (from the super-backlog attendance lists, Nov-Dec 2026, generated 08/12/2026). */
+window.STUDENTS = {
+  'AE002401': { r: 0, b: 4 },    // B.Tech Agricultural Engg Sem-IV: Tractor and Automotive Engines, 09/12 S1
+  'BTFT012402': { r: 0, b: 3 },  // B.Tech Food Technology Sem-IV: Human Nutrition, 09/12 S1
+  'BBA012401': { r: 0, b: 1 },   // BBA Sem-IV: International Business (BBA012401 / BBA022401), 09/12 S1
+  'BTFT013603': { r: 0, b: 1 },  // B.Tech Food Technology Sem-VI: Food Biotechnology, 09/12 S2
+  'BBAF013001': { r: 0, b: 2 }   // BBA Sem-VI: Corporate Accounting, 09/12 S2
+};
