@@ -32,3 +32,14 @@ window.STUDENTS = {
   'BTFT013603': { r: 0, b: 1 },  // B.Tech Food Technology Sem-VI: Food Biotechnology, 09/12 S2
   'BBAF013001': { r: 0, b: 2 }   // BBA Sem-VI: Corporate Accounting, 09/12 S2
 };
+
+/* CODE_BACKLOG: backlog candidates writing a regular (Part I) paper, by course code.
+   Added on top of the regular class strength for that paper only.
+   From the super-backlog attendance lists, Nov-Dec 2026, generated 07/12/2026. */
+window.CODE_BACKLOG = {
+  'BTAIML032301': 4,  // B.Tech AIML Sem-III: Applied Statistics (2023 batch), 09/12 S1
+  'BTDS032301': 6,    // B.Tech Data Science Sem-III: Applied Statistics (2024 batch), 09/12 S1
+  'BTCSE043501': 1,   // B.Tech CSE Sem-V: AWS Cloud Computing-II (2023 batch), 09/12 S2
+  'AE002302': 5,      // B.Tech Agricultural Engg Sem-III: Principles of Agronomy (2024 batch), 10/12 S1
+  'AE003501': 1       // B.Tech Agricultural Engg Sem-V: Tractor Systems and Controls (2023 batch), 10/12 S2
+};

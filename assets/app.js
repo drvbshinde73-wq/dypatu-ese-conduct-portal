@@ -47,10 +47,12 @@
   const stuVal = v => v == null ? 0 : typeof v === 'object' ? (+v.r || 0) + (+v.b || 0) : (+v || 0);
   const stuPaper = p => codesOf(p).reduce((n, c) => n + stuVal(STU[c]), 0);
   const BCLS = window.CLASS_BACKLOG || {};
-  const HAS_BACK = Object.keys(BCLS).length > 0 || Object.values(STU).some(v => typeof v === 'object' && +v.b);
+  const CB = window.CODE_BACKLOG || {};
+  const codeBack = e => e.p.reduce((n, p) => n + codesOf(p).reduce((m, c) => m + (+CB[c] || 0), 0), 0);
+  const HAS_BACK = Object.keys(BCLS).length > 0 || Object.keys(CB).length > 0 || Object.values(STU).some(v => typeof v === 'object' && +v.b);
   const codeSplit = e => e.p.reduce((a, p) => { codesOf(p).forEach(c => { const v = STU[c]; if (v == null) return; if (typeof v === 'object') { a.r += +v.r || 0; a.b += +v.b || 0; } else if (e.pt === 2) a.b += +v || 0; else a.r += +v || 0; a.any = true; }); return a; }, { r: 0, b: 0, any: false });
-  const stuSplit = e => { const c = codeSplit(e); if (c.any) return { r: c.r, b: c.b };
-    return { r: e.pt === 1 ? (+clsOf(e) || 0) : 0, b: +BCLS[e.pr + '|' + e.g] || 0 }; };
+  const stuSplit = e => { const c = codeSplit(e), x = codeBack(e); if (c.any) return { r: c.r, b: c.b + x };
+    return { r: e.pt === 1 ? (+clsOf(e) || 0) : 0, b: (+BCLS[e.pr + '|' + e.g] || 0) + x }; };
   const stuEntry = e => { const s = stuSplit(e); return s.r + s.b; };
   const nfmt = n => n.toLocaleString('en-IN');
   const SLOT = { 1: '9:30 – 11:30 am', 2: '12:00 – 2:00 pm', 3: '2:30 – 4:30 pm' };
@@ -214,7 +216,8 @@
           let h = (code ? '<code>' + esc(code) + '</code> ' : '') + esc(sub);
           if (q && p.toLowerCase().includes(q)) h = '<mark>' + h + '</mark>';
           const sc = HAS_STU ? stuPaper(p) : 0;
-          return '<div class="paper">' + h + (sc ? ' <span class="stu">' + nfmt(sc) + '</span>' : '') + '</div>';
+          const bk = codesOf(p).reduce((m, c) => m + (+CB[c] || 0), 0);
+          return '<div class="paper">' + h + (sc ? ' <span class="stu">' + nfmt(sc) + '</span>' : '') + (bk ? ' <span class="stu">+' + nfmt(bk) + ' backlog</span>' : '') + '</div>';
         }).join('');
         return '<tr class="' + (first ? 'grp' : '') + '"><td class="nowrap">' + (first ? '<b>' + fmt(e.d) + '</b><br><small>' + e.w + '</small>' : '') + '</td>' +
           '<td class="nowrap">' + (first ? '<span class="pill s' + e.s + '">' + SLOT[e.s] + '</span>' : '') + '</td>' +
