@@ -30,7 +30,7 @@ Open `index.html` in any browser. To host it, enable **GitHub Pages** (Settings 
 | Approved duty order (tables and name search) | `assets/order.js` |
 | Extra duties not in the order | `assets/duties.js` |
 | Duty order PDF, form PDFs | `docs/`, `docs/forms/` |
-| Students appearing, by course code | `assets/students.js` |
+| Students appearing: exact counts for sessions held (`ACTUAL`), class strength for sessions ahead | `assets/students.js` |
 | Timetable papers | `assets/timetable.js` (from the final timetable PDF) |
 | Session timings, QP flow, overview text | `index.html` |
 | Colours and layout | `assets/style.css` |
