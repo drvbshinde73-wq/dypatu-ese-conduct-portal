@@ -47,12 +47,13 @@
   const stuVal = v => v == null ? 0 : typeof v === 'object' ? (+v.r || 0) + (+v.b || 0) : (+v || 0);
   const ACT = window.ACTUAL || {};
   const actOf = e => ACT[e.d + '|' + e.s];
-  const stuPaper = (p, e) => { const A = e && actOf(e); return A ? stuVal(A[p]) : codesOf(p).reduce((n, c) => n + stuVal(STU[c]), 0); };
+  const onl = (e, v) => v && v.online ? (+clsOf(e) || 0) : 0;
+  const stuPaper = (p, e) => { const A = e && actOf(e); return A ? (A[p] && A[p].online ? onl(e, A[p]) : stuVal(A[p])) : codesOf(p).reduce((n, c) => n + stuVal(STU[c]), 0); };
   const BCLS = window.CLASS_BACKLOG || {};
   const CB = window.CODE_BACKLOG || {};
   const codeBack = e => e.p.reduce((n, p) => n + codesOf(p).reduce((m, c) => m + (+CB[c] || 0), 0), 0);
   const HAS_BACK = Object.values(ACT).some(A => Object.values(A).some(v => +v.b)) || Object.keys(BCLS).length > 0 || Object.keys(CB).length > 0 || Object.values(STU).some(v => typeof v === 'object' && +v.b);
-  const codeSplit = e => { const A = actOf(e); if (A) return e.p.reduce((a, p) => { const v = A[p]; if (v) { a.r += +v.r || 0; a.b += +v.b || 0; } return a; }, { r: 0, b: 0, any: true }); return codeSplit0(e); };
+  const codeSplit = e => { const A = actOf(e); if (A) return e.p.reduce((a, p) => { const v = A[p]; if (v && v.online) a.r += onl(e, v); else if (v) { a.r += +v.r || 0; a.b += +v.b || 0; } return a; }, { r: 0, b: 0, any: true }); return codeSplit0(e); };
   const codeSplit0 = e => e.p.reduce((a, p) => { codesOf(p).forEach(c => { const v = STU[c]; if (v == null) return; if (typeof v === 'object') { a.r += +v.r || 0; a.b += +v.b || 0; } else if (e.pt === 2) a.b += +v || 0; else a.r += +v || 0; a.any = true; }); return a; }, { r: 0, b: 0, any: false });
   const stuSplit = e => { const c = codeSplit(e), x = actOf(e) ? 0 : codeBack(e); if (c.any) return { r: c.r, b: c.b + x };
     return { r: e.pt === 1 ? (+clsOf(e) || 0) : 0, b: (+BCLS[e.pr + '|' + e.g] || 0) + x }; };
@@ -222,7 +223,7 @@
           if (q && p.toLowerCase().includes(q)) h = '<mark>' + h + '</mark>';
           const sc = HAS_STU ? stuPaper(p, e) : 0; const av = actOf(e) && actOf(e)[p];
           const bk = codesOf(p).reduce((m, c) => m + (+CB[c] || 0), 0);
-          return '<div class="paper">' + h + (sc ? ' <span class="stu">' + nfmt(sc) + (av && +av.b ? (+av.r ? ' (B ' + nfmt(+av.b) + ')' : ' backlog') : '') + '</span>' : (av === undefined && actOf(e) ? ' <span class="stu">0</span>' : '')) + (bk ? ' <span class="stu">+' + nfmt(bk) + ' backlog</span>' : '') + '</div>';
+          return '<div class="paper">' + h + (av && av.online ? ' <span class="stu">Online' + (sc ? ' · ' + nfmt(sc) : '') + '</span>' : sc ? ' <span class="stu">' + nfmt(sc) + (av && +av.b ? (+av.r ? ' (B ' + nfmt(+av.b) + ')' : ' backlog') : '') + '</span>' : (av === undefined && actOf(e) ? ' <span class="stu">0</span>' : '')) + (bk ? ' <span class="stu">+' + nfmt(bk) + ' backlog</span>' : '') + '</div>';
         }).join('');
         return '<tr class="' + (first ? 'grp' : '') + '"><td class="nowrap">' + (first ? '<b>' + fmt(e.d) + '</b><br><small>' + e.w + '</small>' : '') + '</td>' +
           '<td class="nowrap">' + (first ? '<span class="pill s' + e.s + '">' + SLOT[e.s] + '</span>' : '') + '</td>' +

@@ -1,7 +1,7 @@
 /* Students appearing.
    ACTUAL: exact students who appeared, for every session already held, by paper exactly as written in the timetable.
      Key "YYYY-MM-DD|slot" (slot 1 = 9:30, 2 = 12:00, 3 = 2:30); value { "<paper line>": { r: regular, b: backlog } }.
-     A paper of a held session that is not listed had no students. Source: the ESE Dec 2026 seating lists (Block Finder).
+     A paper of a held session that is not listed had no students. { online: true } = held online separately; shown as Online with class strength. Source: the ESE Dec 2026 seating lists (Block Finder).
      After each session, add its counts here.
    CLASS_STUDENTS: class strength by programme and year (from "ATU 2026-2027 UG & PG Student Count", Dec 2026).
      Used only for the regular (Part I) papers of sessions not yet held. "Final Year" = Fourth Year for B.Tech.
@@ -187,6 +187,20 @@ window.ACTUAL = {
   },
   "2026-12-16|3": {
     "AE004703 : Landscape Irrigation Design and Management": {r: 34, b: 0}
+  },
+  "2026-12-17|1": {
+    "BTCSE032304 : Software Quality Assurance and Testing (Self-Learning)": { online: true },
+    "BTAIML032304 : Introduction to Artificial Intelligence (Self-Learning)": { online: true },
+    "BTDS032304 : Introduction to Data Science (Self-Learning)": { online: true },
+    "MCAS012301 : Prompt Engineering": { online: true },
+    "BTCSE022304 / BECSE002304 / BTCSE012304 / BECSE207 : Software Quality Assurance and Testing": { r: 0, b: 6 },
+    "BCA022304 : Design & Implementation of Algorithms": { r: 73, b: 0 },
+    "BCA002304 : Design and Implementation of Algorithms": { r: 0, b: 6 },
+    "BSDS002304 : Data Structure": { r: 27, b: 0 },
+    "MCAP012304 : Mobile Application Development": { r: 61, b: 0 },
+    "AE002407 : Applied Electronics and Instrumentation": { r: 0, b: 2 },
+    "BTFT012405 : Processing Technology of Cereals, Pulses & Oilseeds": { r: 0, b: 3 },
+    "MABM001404 / R0MABM001404 : Food Technology and Processing Management": { r: 0, b: 1 }
   }
 };
 window.STUDENTS = {};
