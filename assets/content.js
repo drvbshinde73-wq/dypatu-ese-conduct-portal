@@ -17,7 +17,7 @@ window.ROLES = [
         'Decides on any QP error, shortage or suspected leak reported during a session.'
       ]],
       ['Monitoring', [
-        'Receives the session reports (F4), Flying Squad reports (F6), external supervisor reports (F8) and unfair means reports (F7); approves Lapses Committee decisions (F11).',
+        'Receives the Flying Squad Visit Reports, Unfair Means Reports and Junior Supervisor Lapse Reports; approves Lapses Committee decisions.',
         'Makes surprise visits to halls, the confidential room and the strong room.'
       ]]
     ],
@@ -91,23 +91,23 @@ window.ROLES = [
         'Receives sealed QP packets from the QP Printing In-charge 20 minutes before (9:10 am, 11:40 am, 2:10 pm), checks seals and signs the receipt.',
         'Keeps packets in safe custody until issue.',
         'Issues QP packets hall-wise to Junior Supervisors 10 minutes before (9:20 am, 11:50 am, 2:20 pm) against signature.',
-        'Ensures packets are opened in the hall 5 minutes before, in front of 2 candidates (F3), and papers are given at start time.'
+        'Ensures packets are opened in the hall 5 minutes before, in front of 2 candidates, and papers are given at start time.'
       ]],
       ['Flying Squad', [
         'Receives the Flying Squad, verifies the COE\'s authority letter and gives full access to halls and records.',
-        'Acts on every observation of the Flying Squad at once and acknowledges its visit report (F6).'
+        'Acts on every observation of the Flying Squad at once and acknowledges its Flying Squad Visit Report.'
       ]],
       ['Entry check (frisking cancelled)', [
         'Frisking at the gates is cancelled; Frisking Supervisors and frisking staff now work as Flying Squad.',
         'Ensures candidates leave mobiles, bags and material outside the hall; any check of a candidate is by same-gender staff only, with dignity.'
       ]],
       ['Lapses', [
-        'Verifies every candidate lapse case on the spot and signs the unfair means case report (F7).',
-        'Reports staff lapses in the session report (F4).',
+        'Verifies every candidate lapse case on the spot and signs the Unfair Means Report.',
+        'Reports Junior Supervisor lapses on the Junior Supervisor Lapse Report, verified by the Dy. CoE (On-exam).',
         'Sends all lapse reports with sealed evidence to the COE within 24 hours, for the Lapses Committee.'
       ]],
       ['Reporting', [
-        'Sends the session reports (F4) to the COE and hands answer-book packets to CAP on F9 by 5:30 pm.'
+        'Sends the session records to the COE and hands answer-book packets to CAP against signature by 5:30 pm.'
       ]]
     ],
     no: ['Sitting in the office for the whole session.', 'Opening any QP packet before its time.', 'Suppressing or settling any lapse case informally.']
@@ -154,12 +154,12 @@ window.ROLES = [
       ['Printing', [
         'Receives downloaded QPs from the Dy. COE (Pre-Exam) against signature.',
         'Prints slot-wise: 8:15–8:50 am (Slot 1), 10:15–11:00 am (Slot 2), 12:45–1:30 pm (Slot 3).',
-        'Prints copies as per hall-wise candidate count + 5% spare; notes printer counter before and after (F1).',
+        'Prints copies as per hall-wise candidate count + 5% spare; notes printer counter before and after.',
         'Checks every printed set for pages, clarity and correct course code before packing.'
       ]],
       ['Packing and handover', [
         'Packs hall-wise; labels each packet with course code, slot, hall and number of copies.',
-        'Seals and signs across the seal; records in F1.',
+        'Seals and signs across the seal; records it in the printing register.',
         'Hands sealed packets to the Dy. COE (On-Exam) 20 minutes before conduction of exam: 9:10 am, 11:40 am, 2:10 pm, against signature.',
         'Shreds spoiled or extra prints at once and records the count.'
       ]]
@@ -181,7 +181,7 @@ window.ROLES = [
         'Checks the hall: desks, walls, floor; removes any written material.',
         'Seats candidates as per seating plan; verifies hall ticket and ID card against face and seating plan.',
         'Distributes answer books 15 minutes before (9:15 am, 11:45 am, 2:15 pm) and signs each answer book after verification.',
-        'Collects the QP packet from the Dy. COE (On-Exam) 10 minutes before; opens it at 5 minutes before in front of 2 candidates (F3).'
+        'Collects the QP packet from the Dy. COE (On-Exam) 10 minutes before; opens it at 5 minutes before in front of 2 candidates.'
       ]],
       ['During the paper', [
         'Distributes papers exactly at start time (9:30 am, 12:00 noon, 2:30 pm).',
@@ -206,9 +206,9 @@ window.ROLES = [
       ['Responsibilities (faculty-wise office order)', [
         'Report at 8:30 am every examination day; stay until Session III answer books are sealed and handed over.',
         'Check every block before each session and allot block supervisors; give relief only after posting a replacement.',
-        'Issue question paper packets and answer books block-wise against signature; packets are opened at the start time on camera (F3).',
-        'Take a round of every block every 30 minutes; verify every unfair means case on the spot and sign the F7 report.',
-        'Tally answer books and attendance sheets (F2) and submit the Session report (F4) to the Dy. CoE (On-exam) after each session.'
+        'Issue question paper packets and answer books block-wise against signature; packets are opened at the start time on camera.',
+        'Take a round of every block every 30 minutes; verify every unfair means case on the spot and sign the Unfair Means Report.',
+        'Tally answer books and attendance sheets and submit the session records to the Dy. CoE (On-exam) after each session; fill the Spell Completion Compliance Forms at the end of the spell.'
       ]]
     ],
     no: ['Leaving a block without a supervisor.', 'Opening a question paper packet before the start time or off camera.']
@@ -228,7 +228,7 @@ window.ROLES = [
         'Pat-down over clothes and visual check only; hand-held metal detector where provided.',
         'Religious items (turban, kara, hijab, burqa, mangalsutra) are respected and checked privately by same-gender staff.',
         'Not allowed inside: mobile, smartwatch, earphones, Bluetooth device, chits, books, bags, programmable calculator.',
-        'Item found at the gate is not a candidate lapse: deposit, warn and record in F5. Refusal to be frisked = entry denied, reported to Dy. COE (On-Exam).',
+        'Item found at the gate is not a candidate lapse: deposit, warn and record it. Refusal to be frisked = entry denied, reported to Dy. COE (On-Exam).',
         'Staff entering the block, including supervisors, are checked for mobiles too.'
       ]]
     ],
@@ -251,9 +251,9 @@ window.ROLES = [
         'The clerk writes the report, seizure memos and statements on the spot.'
       ]],
       ['Report', [
-        'Prepare F7 jointly with the hall supervisors for every lapse case found.',
+        'Prepare the Unfair Means Report jointly with the hall supervisors for every case found.',
         'Mass copying or staff involvement: inform the COE at once by phone, then in writing.',
-        'Submit the visit report (F6) to the COE the same day.'
+        'Submit the Flying Squad Visit Report to the Office of the CoE immediately after the session.'
       ]]
     ],
     no: ['Accepting hospitality, gifts or transport from anyone on duty.', 'Removing a candidate without recording the case.']
@@ -263,11 +263,11 @@ window.ROLES = [
     report: 'As directed by the Dy. CoE (Post-exam), at the CAP centre, for the whole spell.',
     groups: [
       ['Responsibilities (faculty-wise office order)', [
-        'Receive answer book packets from the Dy. CoE (On-exam) against the handover format (F9).',
+        'Receive answer book packets from the Dy. CoE (On-exam) against signature.',
         'Ensure answer books are dummy-coded / masked before assessment.',
         'Allot answer books to examiners and moderators with the model answers and scheme of marking.',
         'Get totals re-checked and marks verified; reseal assessed packets and return them to the strong room the same day.',
-        'Submit the CAP daily report (F10) to the Dy. CoE (Post-exam); keep assessment and marks strictly confidential.'
+        'Submit the CAP daily report to the Dy. CoE (Post-exam); keep assessment and marks strictly confidential.'
       ]]
     ],
     no: ['Disclosing marks, examiner names or dummy codes to anyone.', 'Allowing answer books out of the CAP centre.']
@@ -302,7 +302,7 @@ window.STAFF_LAPSES = [
   ['Absent from duty without permission', 'Written explanation; show-cause notice; entry in service record'],
   ['Late reporting (repeated)', 'Warning; show-cause on repeat'],
   ['Carrying or using a mobile in the hall', 'Seize; written report; show-cause; removal from exam duty'],
-  ['Chatting, reading, sleeping, leaving hall unattended', 'Immediate replacement; written report (F4); show-cause'],
+  ['Chatting, reading, sleeping, leaving hall unattended', 'Immediate replacement; Junior Supervisor Lapse Report; show-cause'],
   ['Ignoring or hiding a lapse case', 'Removal from duty; disciplinary inquiry'],
   ['Helping candidates (dictating, showing answers, allowing exchange)', 'Immediate removal; FIR where applicable; debar from exam work 3–5 years'],
   ['Leaking a question paper or answers', 'Police complaint; suspension; inquiry; debar from all exam work'],
@@ -317,7 +317,7 @@ window.EMERGENCIES = [
   ['Wrong paper / wrong packet', 'Do not distribute. Inform Dy. COE (On-Exam), who contacts the COE; record the delay.', 'qp'],
   ['Printing error / missing question', 'Supervisor informs Dy. COE (On-Exam) only; no explanation to candidates. COE decides; correction announced the same way in all halls.', 'qp'],
   ['Shortage of question papers', 'QP Printing In-charge prints extra in the confidential room only on written order of Dy. COE (On-Exam); counted and recorded.', 'qp'],
-  ['Seal found broken', 'Do not use the packet. Use a spare sealed packet; inform COE; record on F3.', 'qp'],
+  ['Seal found broken', 'Do not use the packet. Use a spare sealed packet; inform COE; record it in writing.', 'qp'],
   ['Suspected paper leak', 'Stop issue; seal remaining packets; inform COE and police immediately.', 'danger'],
   ['Candidate falls ill', 'First aid / doctor. Time lost is not compensated unless the COE allows. Record time out and in; escort if leaving.', 'care'],
   ['Candidate arrives late', 'Admit only up to 30 minutes after start (10:00 am, 12:30 pm, 3:00 pm); no extra time; record.', 'time'],

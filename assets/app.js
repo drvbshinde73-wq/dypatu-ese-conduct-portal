@@ -287,7 +287,7 @@
     [-20, 'Deposit mobile · check hall · sealed QP packets handed over · briefing', 'All supervisors · QP Printing In-charge → Dy. COE (On)', 'b'],
     [-15, 'Candidates seated as per seating plan · answer books distributed', 'Junior Supervisors', 'b'],
     [-10, 'QP packet issued to hall · candidates fill answer-book front page', 'Dy. COE (On) → Junior Supervisor', 'b'],
-    [-5, 'QP packet shown and opened before 2 candidates', 'Junior Supervisors (F3)', 'b'],
+    [-5, 'QP packet shown and opened before 2 candidates', 'Junior Supervisors', 'b'],
     [0, 'Question papers distributed · writing starts', 'Junior Supervisors', 'd'],
     [5, 'Hall ticket & ID verified · attendance sheet signed', 'Junior Supervisors', 'd'],
     [10, 'Answer books signed after verification', 'Junior Supervisors', 'd'],
@@ -499,7 +499,7 @@
       '</div>' +
       whole.map(x => '<div class="callout info"><b>' + esc(x.role) + '</b> · ' + esc(x.period || '') + (x.note ? '<br>' + esc(x.note) : '') + '</div>').join('') +
       (rows.length ? '<div class="table-wrap"><table class="data pduty"><thead><tr><th>Date</th><th>Session</th><th>Report by</th><th>Duty</th><th>Note</th></tr></thead><tbody>' + rows.map(tr).join('') + '</tbody></table></div>' : '') +
-      '<p class="small muted">As per Office Order Ref. No. ' + esc(ORD ? ORD.ref : '') + ' dated ' + esc(ORD ? ORD.date : '') + (f ? ' and the faculty-wise office order' : '') + '. Frisking is cancelled: Frisking Supervisors and frisking staff are converted to Flying Squad. Report 30 minutes before the session. To change a duty, submit the <a href="#formats/F12">Duty Adjustment Form (F12)</a>; no duty may be changed without it.</p>' +
+      '<p class="small muted">As per Office Order Ref. No. ' + esc(ORD ? ORD.ref : '') + ' dated ' + esc(ORD ? ORD.date : '') + (f ? ' and the faculty-wise office order' : '') + '. Frisking is cancelled: Frisking Supervisors and frisking staff are converted to Flying Squad. Report 30 minutes before the session. To change a duty, submit the <a href="#formats/daf">Duty Adjustment Form</a>; no duty may be changed without it.</p>' +
       rolesFor(mine, rows) +
       '</div>';
   }
@@ -545,19 +545,19 @@
   $('#emgGrid').innerHTML = (window.EMERGENCIES || []).map(e => '<div class="emg ' + e[2] + '">' + ic(EICON[e[2]] || 'alert', 'eic') + '<b>' + esc(e[0]) + '</b><p>' + esc(e[1]) + '</p></div>').join('');
 
   /* ---------- Formats ---------- */
-  const FORMS = window.FORMS || [];
-  if ($('#formGuide')) $('#formGuide').innerHTML = (window.FORMS_GUIDE || '') + '<p class="small"><b>F12 Duty Adjustment &amp; Exam Duty Form:</b> filled by the applicant with the substitute, at least 2 working days before the duty; approved by the HoD, Exam In-charge and Principal / Director.</p>';
-  if ($('#formTail')) $('#formTail').innerHTML = window.FORMS_TAIL || '';
-  $('#formIndex').innerHTML = FORMS.map(f => '<div class="fcard-wrap"><a href="#formats/' + f[0] + '" class="fcard" data-f="' + f[0] + '"><span>' + f[0] + '</span><b>' + esc(f[1]) + '</b><small>' + esc(f[2]) + '</small></a><a class="fpdf" href="docs/forms/' + f[0] + '.pdf" download title="Download ' + f[0] + ' as PDF">PDF</a></div>').join('');
+  const FMT = window.FORMATS || [];
+  const fUrl = f => 'docs/forms/' + f[4];
+  let fno = 0;
+  $('#formIndex').innerHTML = FMT.map(f => '<div class="fcard-wrap"><a href="#formats/' + f[0] + '" class="fcard' + (f[6] === 'ref' ? ' ref' : '') + '" data-f="' + f[0] + '"><span>' + (f[6] === 'ref' ? 'Ref.' : 'Form ' + (++fno)) + '</span><b>' + esc(f[1]) + '</b><small>' + esc(f[2]) + ' · ' + f[5] + ' page' + (f[5] > 1 ? 's' : '') + '</small></a><a class="fpdf" href="' + fUrl(f) + '" download title="Download PDF">PDF</a></div>').join('');
   function openForm(id) {
-    const f = FORMS.find(x => x[0] === id);
+    id = ({ F6: 'fsv', F7: 'ufm', F12: 'daf' })[id] || id;
+    const f = FMT.find(x => x[0] === id);
     $$('#formIndex a').forEach(a => a.classList.toggle('on', a.dataset.f === id));
-    if (!f) { $('#formView').innerHTML = '<p class="empty">Choose a format above to view and print it.</p>'; return; }
+    if (!f) { $('#formView').innerHTML = '<p class="empty">Choose a format above to view, print or download it.</p>'; return; }
     $('#formView').innerHTML =
-      '<div class="form-actions"><a class="btn primary sm" href="docs/forms/' + f[0] + '.pdf" download>Download ' + f[0] + ' (PDF)</a><button class="btn ghost sm" type="button" id="printBtn">Print ' + f[0] + '</button><a class="btn ghost sm" href="#formats">Close</a></div>' +
-      '<article class="sheet"><div class="sheet-head"><div><b>DYP-ATU · Office of the Controller of Examinations</b><span>End Semester Examination · Dec 2026</span></div><div class="fno">' + f[0] + '</div></div>' +
-      '<h3>' + esc(f[1]) + '</h3><p class="small muted">To be filled by: ' + esc(f[2]) + '</p>' + f[3] + '</article>';
-    $('#printBtn').addEventListener('click', () => window.print());
+      '<div class="form-actions"><a class="btn primary sm" href="' + fUrl(f) + '" download>Download PDF</a><a class="btn ghost sm" href="' + fUrl(f) + '" target="_blank" rel="noopener">Open / print</a><a class="btn ghost sm" href="#formats">Close</a></div>' +
+      '<div class="fmeta-box"><h3>' + esc(f[1]) + '</h3><p><b>Filled by:</b> ' + esc(f[2]) + '</p><p><b>When / to whom:</b> ' + esc(f[3]) + '</p></div>' +
+      '<object class="pdfview" data="' + fUrl(f) + '#view=FitH" type="application/pdf"><p class="empty">This browser cannot show the PDF here. <a href="' + fUrl(f) + '" target="_blank" rel="noopener">Open the PDF</a>.</p></object>';
     setTimeout(() => $('#formView').scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
   }
 

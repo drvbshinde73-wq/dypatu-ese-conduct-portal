@@ -16,7 +16,7 @@ It is a static site: plain HTML, CSS and JavaScript, with no build step and no s
 | Question Paper Flow | COE → Dy. COE (Pre-Exam) → QP Printing In-charge → Dy. COE (On-Exam) → hall |
 | Lapses | Procedure, 21 candidate cases, 12 staff lapses |
 | Emergencies | 17 situations and what to do |
-| Formats | F1–F12: F1–F11 reporting formats (pre-exam, on-exam, post-exam) and F12 Duty Adjustment & Exam Duty Form, each printable and downloadable as PDF |
+| Formats | Instructions to Senior Supervisor, Flying Squad Visit Report, Unfair Means Report, Junior Supervisor Lapse Report, Spell Completion Compliance Forms, Duty Adjustment Form, and the Lapses Committee constitution (reference), each viewable and downloadable as PDF |
 
 ## Run it
 

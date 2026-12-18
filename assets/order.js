@@ -64,27 +64,27 @@ window.ORDER = {
       'Report at the start of the allotted session (see table) and remain till it ends; the squad works as a pair.',
       'Visit every block at least once at random times; keep the visit schedule confidential.',
       'Check students (personal checking by a same-gender member only), desks and washrooms, and that supervisors are alert.',
-      'Seize unfair means material in front of the block supervisor and prepare the F7 report jointly; report mass copying to the CoE at once.',
-      'Submit the Flying squad visit report (F6) to the CoE, copy to the Dy. CoE (On-exam), the same day.'
+      'Seize unfair means material in front of the block supervisor and prepare the Unfair Means Report jointly; report mass copying to the CoE at once.',
+      'Submit the Flying Squad Visit Report to the Office of the CoE immediately after the session.'
     ],
     'Senior Supervisor': [
       'Report at 8:30 am every examination day; stay until Session III answer books are sealed and handed over.',
       'Check every block before each session and allot block supervisors; give relief only after posting a replacement.',
-      'Issue question paper packets and answer books block-wise against signature; packets are opened at the start time on camera (F3).',
-      'Take a round of every block every 30 minutes; verify every unfair means case on the spot and sign the F7 report.',
-      'Tally answer books and attendance sheets (F2) and submit the Session report (F4) to the Dy. CoE (On-exam) after each session.'
+      'Issue question paper packets and answer books block-wise against signature; packets are opened at the start time on camera.',
+      'Take a round of every block every 30 minutes; verify every unfair means case on the spot and sign the Unfair Means Report.',
+      'Tally answer books and attendance sheets and submit the session records to the Dy. CoE (On-exam) after each session.'
     ],
     'CAP Director': [
-      'Receive answer book packets from the Dy. CoE (On-exam) against the handover format (F9).',
+      'Receive answer book packets from the Dy. CoE (On-exam) against signature.',
       'Ensure answer books are dummy-coded / masked before assessment.',
       'Allot answer books to examiners and moderators with the model answers and scheme of marking.',
       'Get totals re-checked and marks verified; reseal assessed packets and return them to the strong room the same day.',
-      'Submit the CAP daily report (F10) to the Dy. CoE (Post-exam); keep assessment and marks strictly confidential.'
+      'Submit the CAP daily report to the Dy. CoE (Post-exam); keep assessment and marks strictly confidential.'
     ],
     'Question Paper Printing In-charge': [
       'Print question papers in person, only in the confidential printing room, under the Dy. CoE (Pre-exam).',
       'Print for regular and backlog students plus approved spares; seal packets course-wise and record seal numbers.',
-      'Maintain the printing & sealing register (F1); shred spoiled and extra prints the same day.',
+      'Maintain the printing & sealing register; shred spoiled and extra prints the same day.',
       'Hand sealed packets to the strong room against signature; never keep any copy, draft or file.',
       'Carry no mobile phone or storage device into the printing room; keep it locked when not in use.'
     ]
@@ -288,7 +288,7 @@ window.ORDER = {
 
   instructions: [
     'Every appointee shall report at the examination centre at the reporting time given above and sign the attendance register maintained by the Senior Supervisor.',
-    'No change, exchange or adjustment of duty is permitted except through the prescribed <b>Examination Duty Adjustment Form (F12)</b>, duly filled in and approved by the Controller of Examinations. No duty shall be adjusted without this form. In case of an unavoidable emergency, the appointee shall inform the Senior Supervisor and the Examination Section in writing at the earliest.',
+    'No change, exchange or adjustment of duty is permitted except through the prescribed <b>Examination Duty Adjustment Form</b>, duly filled in and approved by the Controller of Examinations. No duty shall be adjusted without this form. In case of an unavoidable emergency, the appointee shall inform the Senior Supervisor and the Examination Section in writing at the earliest.',
     'Junior Supervisors shall verify the identity of every candidate (hall ticket / identity card), check the seating, distribute and collect answer books and question papers exactly at the prescribed time, record the attendance and absentee statement, and hand over all material to the Senior Supervisor immediately after the session.',
     'Mobile phones, smart watches and other electronic devices are strictly prohibited for candidates in the examination halls. Supervisors shall keep their own mobile phones switched off or in silent mode and shall not use them inside the hall.',
     'Any case of malpractice or use of unfair means shall be reported immediately to the Senior Supervisor and the Flying Squad, with the material seized and a written report, as per the examination rules of the University.',
