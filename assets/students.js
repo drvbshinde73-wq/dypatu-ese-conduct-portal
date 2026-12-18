@@ -192,7 +192,6 @@ window.ACTUAL = {
     "BTCSE032304 : Software Quality Assurance and Testing (Self-Learning)": { online: true, r: 141 },
     "BTAIML032304 : Introduction to Artificial Intelligence (Self-Learning)": { online: true, r: 164 },
     "BTDS032304 : Introduction to Data Science (Self-Learning)": { online: true, r: 71 },
-    "MCAS012301 : Prompt Engineering": { online: true, r: 204 },
     "BTCSE022304 / BECSE002304 / BTCSE012304 / BECSE207 : Software Quality Assurance and Testing": { r: 0, b: 6 },
     "BCA022304 : Design & Implementation of Algorithms": { r: 73, b: 0 },
     "BCA002304 : Design and Implementation of Algorithms": { r: 0, b: 6 },
@@ -203,6 +202,7 @@ window.ACTUAL = {
     "MABM001404 / R0MABM001404 : Food Technology and Processing Management": { r: 0, b: 1 }
   },
   "2026-12-17|2": {
+    "MCAS012301 : Prompt Engineering": { online: true, r: 204 },
     "BTCSE043509 : C# .Net": { r: 173, b: 0 },
     "BTCSE023509 : C# Programming": { r: 0, b: 1 },
     "BTAIML043504 : Big Data Analytics": { r: 185, b: 0 },

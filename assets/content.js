@@ -97,8 +97,8 @@ window.ROLES = [
         'Receives the Flying Squad, verifies the COE\'s authority letter and gives full access to halls and records.',
         'Acts on every observation of the Flying Squad at once and acknowledges its visit report (F6).'
       ]],
-      ['Frisking Supervisor and team', [
-        'Posts a Frisking Supervisor and male and female frisking staff at every entry gate for each session.',
+      ['Frisking team', [
+        'Posts male and female frisking staff at every entry gate for each session (Frisking Supervisors now serve as Flying Squad B).',
         'Ensures frisking is done with dignity, by same-gender staff, and that no prohibited item enters the block.',
         'Checks the frisking report (F5) after entry closes.'
       ]],
@@ -205,11 +205,11 @@ window.ROLES = [
     report: '30 minutes before conduction of exam: 9:00 am, 11:30 am, 2:00 pm.', groups: [], no: []
   },
   {
-    id: 'frisk', name: 'Frisking Supervisor & Staff', full: 'Frisking Supervisor (teaching) with non-teaching frisking staff', tone: 'c8', count: '1 supervisor + 2–4 staff per gate',
-    report: 'Supervisor and staff: 30 minutes before conduction of exam (9:00 am, 11:30 am, 2:00 pm).',
+    id: 'frisk', name: 'Frisking Staff', full: 'Non-teaching frisking staff at each entry gate, under the Senior Supervisor (Internal)', tone: 'c8', count: '2–4 staff per gate',
+    report: 'Staff: 30 minutes before conduction of exam (9:00 am, 11:30 am, 2:00 pm).',
     groups: [
       ['Team', [
-        'Frisking Supervisor (teaching faculty) leads each entry gate.',
+        'The Senior Supervisor (Internal) oversees frisking at each entry gate; the former Frisking Supervisors now serve as Flying Squad B.',
         'Non-teaching staff: at least one man for male candidates and one woman for female candidates at every gate, for the full entry period.',
         'If no woman is available, female candidates wait until one arrives; the Dy. COE (On-Exam) arranges one immediately.'
       ]],
@@ -226,7 +226,7 @@ window.ROLES = [
     no: ['Removing clothing or touching private areas.', 'Comments on body, dress, caste or religion.', 'Frisking staff carrying their own mobiles while on duty.']
   },
   {
-    id: 'squad', name: 'Flying Squad', full: 'Flying Squad: 1 male senior staff + 1 female senior staff + 1 clerk', tone: 'c9', count: '2 members + 1 clerk',
+    id: 'squad', name: 'Flying Squad', full: 'Flying Squad: Squad A and Squad B (former Frisking Supervisors), 2 members each, with 1 clerk', tone: 'c9', count: '2 squads of 2 + 1 clerk',
     report: 'Unannounced; at least one visit to every session. Reports directly to the COE.',
     groups: [
       ['Visit', [

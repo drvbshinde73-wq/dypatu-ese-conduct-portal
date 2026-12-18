@@ -281,7 +281,7 @@
     [15, 'First round of all halls', 'Senior Supervisors', 'd'],
     [20, 'Absentees marked in red on attendance sheet', 'Junior Supervisors', 'd'],
     [25, 'Hall-wise absentee count sent to Dy. COE (On)', 'Junior Supervisors → Dy. COE (On)', 'd'],
-    [30, 'Last entry for late candidates · frisking closes', 'Frisking Supervisor', 'd'],
+    [30, 'Last entry for late candidates · frisking closes', 'Frisking team', 'd'],
     [60, 'Earliest exit for candidates', 'Junior Supervisors', 'd'],
     [90, '"30 minutes left" announcement', 'Junior Supervisors', 'd'],
     [110, '"10 minutes left" announcement', 'Junior Supervisors', 'd'],
@@ -368,6 +368,7 @@
 
     $('#ordRef').textContent = 'Office Order · Ref. No. ' + ORD.ref + ' · dated ' + ORD.date;
     $('#ordSubject').textContent = ORD.subject;
+    if (ORD.revision) $('#ordRevision').textContent = ORD.revision; else $('#ordRevision').remove();
     $('#ordRefs').innerHTML = '<b>References</b><ol>' + ORD.refs.map(r => '<li>' + esc(r) + '</li>').join('') + '</ol><p>' + esc(ORD.intro) + '</p>';
     $('#ordSpells tbody').innerHTML = ORD.spells.map(x => '<tr><td><b>' + esc(x.name) + '</b></td><td>' + esc(x.days) + '</td><td>' + esc(x.period) + '</td></tr>').join('');
     $('#ordSessions tbody').innerHTML = ORD.sessions.map(x => '<tr><td><b>' + esc(x[0]) + '</b></td><td>' + esc(x[1]) + '</td><td>' + esc(x[2]) + '</td></tr>').join('');
@@ -402,7 +403,7 @@
   const dow = d => DOW[new Date(d + 'T00:00:00').getDay()];
   const ttSlots = new Set(TT.map(e => e.d + '|' + e.s));
   const ttDates = [...new Set(TT.map(e => e.d))].sort();
-  const ROLEOF = r => /Junior/.test(r) ? 'jr' : /Senior/.test(r) ? 'senior' : /Flying Squad$/.test(r) ? 'squad' : /Frisking/.test(r) ? 'frisk' : /CAP/.test(r) ? 'cap' : /Printing/.test(r) ? 'qpc' : '';
+  const ROLEOF = r => /Junior/.test(r) ? 'jr' : /Senior/.test(r) ? 'senior' : /^Flying Squad/.test(r) ? 'squad' : /Frisking/.test(r) ? 'frisk' : /CAP/.test(r) ? 'cap' : /Printing/.test(r) ? 'qpc' : '';
   /* Spell-wide duties: expand to the exam days of that spell (and to the sessions that have papers). */
   const spellDays = from => {
     if (!ORD || !from) return [];
@@ -411,18 +412,22 @@
     return ttDates.filter(d => d >= lo && d < hi);
   };
   const sortKey = n => norm(n).replace(/^(dr|prof)\s+/, '').replace(/^(dr|prof)\s+/, '');
+  const FAC = (ORD && ORD.faculty) || {};
+  const fullName = n => (FAC[n] || [])[0] || n;
   const PEOPLE = [...new Set(DUTIES.map(x => x.name))].sort((a, b) => sortKey(a).localeCompare(sortKey(b)));
-  $('#dutyNames').innerHTML = PEOPLE.map(n => '<option value="' + esc(n) + '">').join('');
+  $('#dutyNames').innerHTML = PEOPLE.map(n => '<option value="' + esc(fullName(n)) + '">').join('');
   const istToday = () => new Date(Date.now() + 330 * 6e4).toISOString().slice(0, 10);
 
   function personCard(name) {
     const mine = DUTIES.filter(x => x.name === name);
-    const info = [...new Set(mine.map(x => x.place).filter(Boolean))];
+    const f = FAC[name];
+    const info = [...new Set((f && f[1] ? [f[1]] : []).concat(mine.map(x => x.place)).filter(Boolean))];
+    if (f) info.push('Faculty-wise Office Order No. ' + f[2]);
     const rows = [], whole = [];
     mine.forEach(x => {
       if (x.d) rows.push({ d: x.d, s: x.s, role: x.role, note: x.note });
       else if (x.from && /Spell/.test(x.period || '')) spellDays(x.from).forEach(d => {
-        if (x.s) { if (ttSlots.has(d + '|' + x.s)) rows.push({ d, s: x.s, role: x.role, note: '' }); }
+        if (x.s) { if (ttSlots.has(d + '|' + x.s)) rows.push({ d, s: x.s, role: x.role, note: /Squad B/.test(x.role) ? 'Converted from Frisking Supervisor' : '' }); }
         else rows.push({ d, s: 0, role: x.role, note: 'Whole day, all sessions' });
       });
       else whole.push(x);
@@ -444,7 +449,7 @@
         [r.note ? esc(r.note) : '', noPaper ? '<span class="warn">No paper in this session in the revised timetable. Confirm with the Senior Supervisor.</span>' : ''].filter(Boolean).join('<br>') + '</td></tr>';
     };
     return '<div class="pcard">' +
-      '<div class="pc-head"><div><h3>' + esc(name) + '</h3>' + (info.length ? '<p class="muted">' + info.map(esc).join(' · ') + '</p>' : '') + '<p>' + roleLinks + '</p></div>' +
+      '<div class="pc-head"><div><h3>' + esc(fullName(name)) + '</h3>' + (info.length ? '<p class="muted">' + info.map(esc).join(' · ') + '</p>' : '') + '<p>' + roleLinks + '</p></div>' +
       '<button type="button" class="btn ghost sm" onclick="window.print()">Print my duties</button></div>' +
       '<div class="pc-stats">' +
         (rows.length ? '<div><b>' + rows.length + '</b><span>duties allotted</span></div><div><b>' + nDays + '</b><span>exam days</span></div>' : '') +
@@ -453,7 +458,7 @@
       '</div>' +
       whole.map(x => '<div class="callout info"><b>' + esc(x.role) + '</b> · ' + esc(x.period || '') + (x.note ? '<br>' + esc(x.note) : '') + '</div>').join('') +
       (rows.length ? '<div class="table-wrap"><table class="data pduty"><thead><tr><th>Date</th><th>Session</th><th>Report by</th><th>Duty</th><th>Note</th></tr></thead><tbody>' + rows.map(tr).join('') + '</tbody></table></div>' : '') +
-      '<p class="small muted">As per Office Order Ref. No. ' + esc(ORD ? ORD.ref : '') + ' dated ' + esc(ORD ? ORD.date : '') + '. Report 30 minutes before the session. To change a duty, submit the <a href="#formats/F12">Duty Adjustment Form (F12)</a>; no duty may be changed without it.</p>' +
+      '<p class="small muted">As per Office Order Ref. No. ' + esc(ORD ? ORD.ref : '') + ' dated ' + esc(ORD ? ORD.date : '') + (f ? ' and the faculty-wise office order' : '') + '. Frisking Supervisors are converted to Flying Squad (Squad B). Report 30 minutes before the session. To change a duty, submit the <a href="#formats/F12">Duty Adjustment Form (F12)</a>; no duty may be changed without it.</p>' +
       '</div>';
   }
 
@@ -462,14 +467,16 @@
     const out = $('#dutyOut');
     if (!q) { out.innerHTML = '<p class="msg">' + PEOPLE.length + ' names from the approved duty order. Type part of your name, or pick it from the list.</p>'; return; }
     const words = q.split(' ');
-    const names = PEOPLE.filter(n => { const k = norm(n); return words.every(w => k.split(' ').some(p => p.startsWith(w)) || k.includes(w)); });
+    const keyOf = n => norm(n + ' ' + fullName(n));
+    let names = PEOPLE.filter(n => { const k = keyOf(n).split(' '); return words.every(w => k.some(p => p.startsWith(w))); });
+    if (!names.length) names = PEOPLE.filter(n => { const k = keyOf(n); return words.every(w => k.includes(w)); });
     if (!names.length) { out.innerHTML = '<p class="msg">No duty found for "' + esc(raw) + '". Try your surname only, or contact the Dy. CoE (Pre-exam).</p>'; return; }
-    const exact = names.find(n => norm(n) === q);
+    const exact = names.find(n => norm(n) === q || norm(fullName(n)) === q);
     if (names.length === 1 || exact) { out.innerHTML = personCard(exact || names[0]); return; }
     out.innerHTML = '<p class="msg">' + names.length + ' names match. Pick yours:</p><div class="pick">' +
-      names.slice(0, 40).map(n => '<button type="button" class="chip" data-n="' + esc(n) + '">' + esc(n) + '</button>').join('') + '</div>';
+      names.slice(0, 40).map(n => '<button type="button" class="chip" data-n="' + esc(n) + '">' + esc(fullName(n)) + '</button>').join('') + '</div>';
   }
-  $('#dutyOut').addEventListener('click', e => { const b = e.target.closest('.chip[data-n]'); if (b) { $('#dutyName').value = b.dataset.n; findDuties(); $('#dutyName').blur(); } });
+  $('#dutyOut').addEventListener('click', e => { const b = e.target.closest('.chip[data-n]'); if (b) { $('#dutyName').value = fullName(b.dataset.n); findDuties(); $('#dutyName').blur(); } });
   $('#dutyName').addEventListener('input', findDuties);
   findDuties();
 

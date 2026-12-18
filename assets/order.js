@@ -25,17 +25,52 @@ window.ORDER = {
     ['Session III', '02:30 PM – 04:30 PM', '02:00 PM']
   ],
 
+  /* Faculty-wise office orders (CoE/ESE-Dec 2026/Duty/01–30): full name, designation and order no. for each Section A name. */
+  faculty: {
+    'Dr. Aniket V. More': ['Dr. Aniket Vasant More', 'I/C Physical Director', '23'],
+    'Dr. Mangal A. Patil': ['Dr. Mangal Adagounda Patil', 'Assistant Professor', '30'],
+    'Dr. Namita S. Patil': ['Dr. Namita Sharad Patil', 'Assistant Professor', '14'],
+    'Dr. Ranjit S. Patil': ['Dr. Ranjit Sambhaji Patil', '', '26'],
+    'Dr. Sagar M. Chavan': ['Dr. Sagar Madhukar Chavan', 'Assistant Professor', '16'],
+    'Dr. Sarika S. Wandre': ['Dr. Sarika Santu Wandre', '', '28'],
+    'Dr. Shankar S. Pujari': ['Dr. Shankar Suryappa Pujari', 'Assistant Professor', '20'],
+    'Dr. Shivanand S. Shirkole': ['Dr. Shivanand Shankarrao Shirkole', 'Associate Professor', '13'],
+    'Dr. Shrikant D. Bhopale': ['Dr. Shrikant Dnyandeo Bhopale', 'Associate Professor', '07'],
+    'Dr. Shubhangi S. Jagtap': ['Dr. Shubhangi Shantanu Jagtap', 'Associate Professor', '19'],
+    'Dr. Tanaji R. Bhosale': ['Dr. Tanaji Ramchandra Bhosale', 'Assistant Professor', '15'],
+    'Dr. Utkarsh A. Avalekar': ['Dr. Utkarsh Arun Avalekar', 'Assistant Professor', '09'],
+    'Dr. Varsha P. Desai': ['Dr. Varsha Prashant Desai', 'Assistant Professor', '11'],
+    'Dr. Vidya L. Badadare': ['Dr. Vidya Laxmikant Badadare', 'Assistant Professor', '03'],
+    'Dr. Vikramsinh M. Ingale': ['Dr. Vikramsinh Mahadeo Ingale', 'Assistant Professor', '12'],
+    'Dr. Yogesh V. Chimate': ['Dr. Yogesh Virupaksha Chimate', 'Assistant Professor', '08'],
+    'Mr. Chandramadhav V. Powar': ['Mr. Chandramadhav Vijay Powar', '', '27'],
+    'Mr. Digvijay M. Mohite': ['Mr. Digvijay Mohanrao Mohite', 'Assistant Professor', '10'],
+    'Mr. Kumar M. Chakre': ['Mr. Kumar Mukund Chakre', '', '29'],
+    'Mr. Naresh A. Kamble': ['Mr. Naresh Ashok Kamble', 'Assistant Professor', '02'],
+    'Mr. Pradip M. Patil': ['Mr. Pradip Maruti Patil', 'Training and Placement Officer', '25'],
+    'Mr. Ravindra S. Kamble': ['Mr. Ravindra Suresh Kamble', 'Assistant Professor', '06'],
+    'Mr. Somnath J. Salunkhe': ['Mr. Somnath Janardhan Salunkhe', 'Assistant Professor', '21'],
+    'Mr. Vishal H. Pundikar': ['Mr. Vishal Harishchandra Pundikar', 'Assistant Professor', '04'],
+    'Mrs. Poonam S. Khade': ['Mrs. Poonam Sandesh Khade', 'Deputy Physical Director', '24'],
+    'Prof. (Dr.) Anil T. Gaikwad': ['Prof. (Dr.) Anil Trimbakrao Gaikwad', 'Professor', '18'],
+    'Prof. (Dr.) Murali M. Bhupathi': ['Prof. (Dr.) Murali Manohar Bhupathi', 'Professor', '17'],
+    'Prof. (Dr.) Sangram T. Patil': ['Prof. (Dr.) Sangram Tukaram Patil', 'Professor', '01'],
+    'Prof. (Dr.) Vinayak G. Parale': ['Prof. (Dr.) Vinayak Ganapati Parale', 'Professor', '22'],
+    'Prof. (Dr.) Yuvaraj M. Patil': ['Prof. (Dr.) Yuvaraj Mahadeo Patil', 'Professor', '05']
+  },
+  revision: 'Revision: the Frisking Supervisors of Section A are converted to Flying Squad. They now work as a second squad (Squad B) in the same spell and session; Squad A is the original Flying Squad. The frisking team (Section D) continues at the gates under the Senior Supervisor (Internal).',
+
   /* A. Officials and squads, for the whole of each spell. [duty, session (0 = whole spell), Spell I, Spell II, Spell III] */
   officials: [
     ['Senior Supervisor (Internal)', 0, ['Mr. Chandramadhav V. Powar', 'Dr. Ranjit S. Patil'], ['Mr. Vishal H. Pundikar', 'Mr. Kumar M. Chakre'], ['Dr. Vikramsinh M. Ingale', 'Mr. Pradip M. Patil']],
     ['CAP Director', 0, ['Dr. Shrikant D. Bhopale'], ['Dr. Varsha P. Desai'], ['Mr. Ravindra S. Kamble']],
     ['Question Paper Printing In-charge', 0, ['Dr. Sarika S. Wandre'], ['Mr. Naresh A. Kamble'], ['Dr. Tanaji R. Bhosale']],
-    ['Flying Squad', 1, ['Dr. Namita S. Patil', 'Dr. Utkarsh A. Avalekar'], ['Dr. Sarika S. Wandre', 'Dr. Yogesh V. Chimate'], ['Dr. Mangal A. Patil', 'Prof. (Dr.) Anil T. Gaikwad']],
-    ['Flying Squad', 2, ['Dr. Varsha P. Desai', 'Prof. (Dr.) Yuvaraj M. Patil'], ['Dr. Vidya L. Badadare', 'Prof. (Dr.) Sangram T. Patil'], ['Dr. Shubhangi S. Jagtap', 'Mr. Digvijay M. Mohite']],
-    ['Flying Squad', 3, ['Mr. Ravindra S. Kamble', 'Prof. (Dr.) Vinayak G. Parale'], ['Dr. Namita S. Patil', 'Dr. Shivanand S. Shirkole'], ['Dr. Vidya L. Badadare', 'Prof. (Dr.) Murali M. Bhupathi']],
-    ['Frisking Supervisor', 1, ['Mrs. Poonam S. Khade', 'Mr. Kumar M. Chakre'], ['Dr. Aniket V. More', 'Mr. Chandramadhav V. Powar'], ['Mrs. Poonam S. Khade', 'Dr. Ranjit S. Patil']],
-    ['Frisking Supervisor', 2, ['Dr. Vikramsinh M. Ingale', 'Mr. Naresh A. Kamble'], ['Mrs. Poonam S. Khade', 'Dr. Shrikant D. Bhopale'], ['Dr. Shankar S. Pujari', 'Dr. Aniket V. More']],
-    ['Frisking Supervisor', 3, ['Dr. Aniket V. More', 'Dr. Sagar M. Chavan'], ['Dr. Sagar M. Chavan', 'Dr. Tanaji R. Bhosale'], ['Mr. Somnath J. Salunkhe', 'Mr. Vishal H. Pundikar']]
+    ['Flying Squad – Squad A', 1, ['Dr. Namita S. Patil', 'Dr. Utkarsh A. Avalekar'], ['Dr. Sarika S. Wandre', 'Dr. Yogesh V. Chimate'], ['Dr. Mangal A. Patil', 'Prof. (Dr.) Anil T. Gaikwad']],
+    ['Flying Squad – Squad A', 2, ['Dr. Varsha P. Desai', 'Prof. (Dr.) Yuvaraj M. Patil'], ['Dr. Vidya L. Badadare', 'Prof. (Dr.) Sangram T. Patil'], ['Dr. Shubhangi S. Jagtap', 'Mr. Digvijay M. Mohite']],
+    ['Flying Squad – Squad A', 3, ['Mr. Ravindra S. Kamble', 'Prof. (Dr.) Vinayak G. Parale'], ['Dr. Namita S. Patil', 'Dr. Shivanand S. Shirkole'], ['Dr. Vidya L. Badadare', 'Prof. (Dr.) Murali M. Bhupathi']],
+    ['Flying Squad – Squad B', 1, ['Mrs. Poonam S. Khade', 'Mr. Kumar M. Chakre'], ['Dr. Aniket V. More', 'Mr. Chandramadhav V. Powar'], ['Mrs. Poonam S. Khade', 'Dr. Ranjit S. Patil']],
+    ['Flying Squad – Squad B', 2, ['Dr. Vikramsinh M. Ingale', 'Mr. Naresh A. Kamble'], ['Mrs. Poonam S. Khade', 'Dr. Shrikant D. Bhopale'], ['Dr. Shankar S. Pujari', 'Dr. Aniket V. More']],
+    ['Flying Squad – Squad B', 3, ['Dr. Aniket V. More', 'Dr. Sagar M. Chavan'], ['Dr. Sagar M. Chavan', 'Dr. Tanaji R. Bhosale'], ['Mr. Somnath J. Salunkhe', 'Mr. Vishal H. Pundikar']]
   ],
 
   /* B.1 Examination clerks, 09/12/2026 – 05/01/2027. [name, designation, duty] */
@@ -206,7 +241,7 @@ window.ORDER = {
     'Junior Supervisors shall verify the identity of every candidate (hall ticket / identity card), check the seating, distribute and collect answer books and question papers exactly at the prescribed time, record the attendance and absentee statement, and hand over all material to the Senior Supervisor immediately after the session.',
     'Mobile phones, smart watches and other electronic devices are strictly prohibited for candidates in the examination halls. Supervisors shall keep their own mobile phones switched off or in silent mode and shall not use them inside the hall.',
     'Any case of malpractice or use of unfair means shall be reported immediately to the Senior Supervisor and the Flying Squad, with the material seized and a written report, as per the examination rules of the University.',
-    'Frisking shall be done with dignity and courtesy, strictly by staff of the same gender as the candidate. Prohibited material found during frisking shall be deposited with the Frisking Supervisor before the candidate enters the hall.',
+    'Frisking shall be done with dignity and courtesy, strictly by staff of the same gender as the candidate. Prohibited material found during frisking shall be deposited at the frisking counter at the gate before the candidate enters the hall.',
     'The Flying Squads shall visit all examination halls and laboratories during the session and submit their report, with the clerk’s record, to the Controller of Examinations on the same day.',
     'Clerks and peons shall assist the Senior Supervisor and the Examination Section in the movement of question papers, answer books and stationery, and in all other work connected with the examination.',
     'Non-compliance with this order, absence from duty without permission, or adjustment of duty without the Examination Duty Adjustment Form will be viewed seriously and reported to the <b>Lapses Committee, chaired by the Hon’ble Vice-Chancellor</b>, for necessary action as per the University rules.'
