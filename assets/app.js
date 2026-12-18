@@ -114,17 +114,15 @@
       [progs.length, 'Programmes', 'in ' + schools + ' schools', started ? '<div class="sprog small"><b>' + progsDone + '</b> of ' + progs.length + ' completed</div>' : '', 'minor'],
       [3, 'Slots a day', todays.length ? 'Today' : '', slotsViz, 'minor'],
       (() => {
-        /* Actual count (Block Finder) of the sessions already over. */
-        const now = nowMs(); let reg = 0, back = 0, onl = 0, ns = 0, bp = 0;
-        sessList.filter(x => x.en <= now).forEach(x => {
-          const v = ACT[x.d + '|' + x.s]; if (!v) return; ns++;
-          Object.values(v).forEach(c => { if (c.online) onl += +c.r || 0; else { reg += +c.r || 0; back += +c.b || 0; if (+c.b) bp++; } });
+        /* Student count from the QP Pre-Check Sheet: sessions already over, and the whole examination. */
+        const now = nowMs(); let reg = 0, back = 0, onl = 0, ns = 0, all = 0;
+        sessList.forEach(x => {
+          const v = ACT[x.d + '|' + x.s]; if (!v) return;
+          const t = Object.values(v).reduce((n, c) => n + (+c.r || 0) + (c.online ? 0 : +c.b || 0), 0); all += t;
+          if (x.en > now) return; ns++;
+          Object.values(v).forEach(c => { if (c.online) onl += +c.r || 0; else { reg += +c.r || 0; back += +c.b || 0; } });
         });
-        const papersW = reg + back + onl;
-        const UQ = window.UNIQUE || {};
-        const lastK = sessList.filter(x => x.en <= now && UQ[x.d + '|' + x.s]).map(x => x.d + '|' + x.s).sort().pop();
-        const u = lastK && UQ[lastK];
-        return ns && u ? [u.all, 'Students appeared', nfmt(u.all - (u.back - u.both)) + ' regular · ' + nfmt(u.back - u.both) + ' backlog only', '<div class="sprog small">Distinct students (PRNs), <b>' + ns + '</b> sessions held · ' + nfmt(u.back) + ' wrote backlog papers · ' + nfmt(papersW) + ' papers written</div>', 'minor']
+        return ns ? [reg + back + onl, 'Students appeared', nfmt(reg + onl) + ' regular · ' + nfmt(back) + ' backlog', '<div class="sprog small">Total of <b>' + ns + '</b> sessions held (QP Pre-Check Sheet)' + (onl ? ' · ' + nfmt(onl) + ' online' : '') + ' · ' + nfmt(all) + ' for the whole exam</div>', 'minor']
           : [(window.ROLES || []).length, 'Duty roles', 'COE to Flying Squad', '', 'minor'];
       })()
     ];
