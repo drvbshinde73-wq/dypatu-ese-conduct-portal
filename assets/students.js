@@ -245,3 +245,31 @@ window.ACTUAL = {
 window.STUDENTS = {};
 window.CLASS_BACKLOG = {};
 window.CODE_BACKLOG = {};
+
+/* Distinct students (unique PRNs) who have appeared, cumulative up to and including each session.
+   From the Block Finder seating (window.SEATING). all = distinct students; reg = with a regular paper;
+   back = with a backlog paper; both = with both. Update when the Block Finder adds a session. */
+window.UNIQUE = {
+  "2026-12-09|1": { all: 576, reg: 537, back: 39, both: 0 },
+  "2026-12-09|2": { all: 1066, reg: 1052, back: 39, both: 25 },
+  "2026-12-09|3": { all: 1277, reg: 1267, back: 39, both: 29 },
+  "2026-12-10|1": { all: 1649, reg: 1628, back: 112, both: 91 },
+  "2026-12-10|2": { all: 1796, reg: 1786, back: 116, both: 106 },
+  "2026-12-10|3": { all: 1865, reg: 1855, back: 116, both: 106 },
+  "2026-12-11|1": { all: 1866, reg: 1855, back: 135, both: 124 },
+  "2026-12-11|2": { all: 1867, reg: 1855, back: 138, both: 126 },
+  "2026-12-11|3": { all: 1873, reg: 1861, back: 138, both: 126 },
+  "2026-12-14|1": { all: 1873, reg: 1861, back: 142, both: 130 },
+  "2026-12-14|2": { all: 1876, reg: 1861, back: 145, both: 130 },
+  "2026-12-14|3": { all: 1876, reg: 1861, back: 145, both: 130 },
+  "2026-12-15|1": { all: 1876, reg: 1861, back: 147, both: 132 },
+  "2026-12-15|2": { all: 1876, reg: 1861, back: 147, both: 132 },
+  "2026-12-16|1": { all: 1876, reg: 1861, back: 148, both: 133 },
+  "2026-12-16|2": { all: 1877, reg: 1861, back: 149, both: 133 },
+  "2026-12-16|3": { all: 1877, reg: 1861, back: 149, both: 133 },
+  "2026-12-17|1": { all: 1881, reg: 1861, back: 155, both: 135 },
+  "2026-12-17|2": { all: 2085, reg: 2065, back: 156, both: 136 },
+  "2026-12-18|1": { all: 2085, reg: 2065, back: 164, both: 144 },
+  "2026-12-18|2": { all: 2100, reg: 2065, back: 179, both: 144 },
+  "2026-12-18|3": { all: 2100, reg: 2065, back: 179, both: 144 }
+};
