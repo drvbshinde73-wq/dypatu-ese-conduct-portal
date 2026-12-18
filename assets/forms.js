@@ -1,7 +1,8 @@
 /* Formats in use, ESE Dec 2026: the PDFs prepared by the Office of the Controller of Examinations.
    [id, title, filled by, when / submitted to, file in docs/forms/, pages, kind] */
 window.FORMATS = [
-  ['ufm', 'Report of Unfair Means / Malpractice', 'Supervisor who detects the case (Junior / Senior Supervisor or Flying Squad), with the student', 'On the spot; signed by the Senior Supervisor and sent to the CoE with the sealed seized material and answer book.', 'Unfair_Means_Report.pdf', 2, 'form'],
+  ['ufm', 'Report of Unfair Means / Malpractice', 'Supervisor who detects the case (Junior / Senior Supervisor or Flying Squad), with the student', 'On the spot: examination and student details, nature of unfair means, material seized, action taken and description of the incident. Attach Form 2.', 'Unfair_Means_Report.pdf', 1, 'form'],
+  ['ufs', 'Unfair Means: Statement of Student, Witness / Verification and Enclosures', 'Student (statement), Junior Supervisor, Senior Supervisor and Flying Squad member (witnesses)', 'With Form 1, the same day; signed by the Senior Supervisor and sent to the CoE with the sealed seized material and answer book.', 'Unfair_Means_Statement_and_Witness.pdf', 1, 'form'],
   ['ssi', 'Instructions to Senior Supervisor', 'Senior Supervisor (read and follow)', 'Every session. Staff attendance sheet overleaf.', 'Instructions_to_Senior_Supervisor.pdf', 1, 'form'],
   ['jsl', 'Report of Lapse / Non-compliance by Junior Supervisor', 'Senior Supervisor (reported by)', 'Same day; verified by the Deputy CoE (On-exam) and forwarded by the CoE to the Lapses Committee.', 'Junior_Supervisor_Lapse_Report.pdf', 1, 'form'],
   ['fsv', 'Flying Squad Visit Report', 'Flying Squad (with clerk)', 'Every session; submitted to the Office of the CoE immediately after the session and received by the Deputy CoE.', 'Flying_Squad_Visit_Report.pdf', 2, 'form'],
