@@ -189,10 +189,10 @@ window.ACTUAL = {
     "AE004703 : Landscape Irrigation Design and Management": {r: 34, b: 0}
   },
   "2026-12-17|1": {
-    "BTCSE032304 : Software Quality Assurance and Testing (Self-Learning)": { online: true },
-    "BTAIML032304 : Introduction to Artificial Intelligence (Self-Learning)": { online: true },
-    "BTDS032304 : Introduction to Data Science (Self-Learning)": { online: true },
-    "MCAS012301 : Prompt Engineering": { online: true },
+    "BTCSE032304 : Software Quality Assurance and Testing (Self-Learning)": { online: true, r: 141 },
+    "BTAIML032304 : Introduction to Artificial Intelligence (Self-Learning)": { online: true, r: 164 },
+    "BTDS032304 : Introduction to Data Science (Self-Learning)": { online: true, r: 71 },
+    "MCAS012301 : Prompt Engineering": { online: true, r: 204 },
     "BTCSE022304 / BECSE002304 / BTCSE012304 / BECSE207 : Software Quality Assurance and Testing": { r: 0, b: 6 },
     "BCA022304 : Design & Implementation of Algorithms": { r: 73, b: 0 },
     "BCA002304 : Design and Implementation of Algorithms": { r: 0, b: 6 },
@@ -201,6 +201,45 @@ window.ACTUAL = {
     "AE002407 : Applied Electronics and Instrumentation": { r: 0, b: 2 },
     "BTFT012405 : Processing Technology of Cereals, Pulses & Oilseeds": { r: 0, b: 3 },
     "MABM001404 / R0MABM001404 : Food Technology and Processing Management": { r: 0, b: 1 }
+  },
+  "2026-12-17|2": {
+    "BTCSE043509 : C# .Net": { r: 173, b: 0 },
+    "BTCSE023509 : C# Programming": { r: 0, b: 1 },
+    "BTAIML043504 : Big Data Analytics": { r: 185, b: 0 },
+    "BTDS043504 : Big Data Analytics": { r: 56, b: 0 },
+    "BSDS003504 : Research Methodology": { r: 17, b: 0 },
+    "BCA023504 : Unstructured Database": { r: 81, b: 0 },
+    "AE003608 : Water Harvesting and Soil Conservation Structures": { r: 0, b: 1 },
+    "BTFT013604 : New Food Product Development": { r: 0, b: 1 }
+  },
+  "2026-12-18|1": {
+    "AE012306 : Soil Mechanics*": { r: 49, b: 0 },
+    "AE002306 : Soil Mechanics*": { r: 0, b: 1 },
+    "BTFT022304 : Processing of Milk and Milk Products": { r: 71, b: 0 },
+    "BTFT012304 : Processing of Milk and Milk Products": { r: 0, b: 2 },
+    "FST012304 : Dairy Technology": { r: 27, b: 0 },
+    "ACH002104 : Advanced Spectroscopic Methods": { r: 6, b: 0 },
+    "OCH002104 : Advanced Spectroscopic Methods": { r: 8, b: 0 },
+    "BBA022304 : Business Law": { r: 50, b: 0 },
+    "BBA012305 : Business Law": { r: 0, b: 2 },
+    "MBAB012002 : Marketing Analytics": { r: 18, b: 0 },
+    "R0MABM001304 : Farm Business Management": { r: 34, b: 0 },
+    "MABM001304 : Farm Business Management": { r: 0, b: 1 },
+    "MPM001304 : Pharma Industry in International Marketing": { r: 27, b: 0 },
+    "BTCSE022404 / BTCSE002404 : Relational Database Management System": { r: 0, b: 16 },
+    "BTAIML032405 / BTAIML022405 / BTAIML002405 : Introduction to Machine Learning": { r: 0, b: 15 },
+    "BTDS032405 / BTDS022405 / BEDS002405 : Introduction to Machine Learning": { r: 0, b: 1 },
+    "BCA022404 : Introduction to Internet of Things": { r: 0, b: 1 }
+  },
+  "2026-12-18|2": {
+    "AE003505 : Drainage Engineering*": { r: 53, b: 1 },
+    "BTFT013504 : Food Quality, Safety Standards and Certification": { r: 70, b: 0 },
+    "BBAF023001 : Corporate Accounting": { r: 17, b: 0 },
+    "BCA013604 : Cyber Security": { r: 0, b: 2 },
+    "BCA013607 : Computational Mathematics": { r: 0, b: 25 }
+  },
+  "2026-12-18|3": {
+    "AE004702 : Food Packaging Technology": { r: 34, b: 0 }
   }
 };
 window.STUDENTS = {};

@@ -47,7 +47,7 @@
   const stuVal = v => v == null ? 0 : typeof v === 'object' ? (+v.r || 0) + (+v.b || 0) : (+v || 0);
   const ACT = window.ACTUAL || {};
   const actOf = e => ACT[e.d + '|' + e.s];
-  const onl = (e, v) => v && v.online ? (+clsOf(e) || 0) : 0;
+  const onl = (e, v) => v && v.online ? (v.r != null ? +v.r : (+clsOf(e) || 0)) : 0;
   const stuPaper = (p, e) => { const A = e && actOf(e); return A ? (A[p] && A[p].online ? onl(e, A[p]) : stuVal(A[p])) : codesOf(p).reduce((n, c) => n + stuVal(STU[c]), 0); };
   const BCLS = window.CLASS_BACKLOG || {};
   const CB = window.CODE_BACKLOG || {};
