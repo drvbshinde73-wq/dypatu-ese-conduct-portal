@@ -811,3 +811,14 @@ table.data .num-col { text-align: right; white-space: nowrap; }
 .fpdf:hover { background: var(--brand); color: #fff; }
 @media print { .dl-bar, .fpdf { display: none !important; } }
 @media print { .registers { display: none !important; } }
+
+/* Formats (F1–F12) */
+.fguide { margin: 12px 0 18px; }
+.fguide > div { padding: 12px 4px 0; }
+.fguide table.ftab { background: var(--surface); }
+.fguide h3, .fguide h4 { margin: 8px 0; }
+.fchk { list-style: none; padding-left: 0; margin: 6px 0 10px; }
+.fchk li { padding-left: 26px; position: relative; margin: 4px 0; }
+.fchk li::before { content: ''; position: absolute; left: 2px; top: 3px; width: 13px; height: 13px; border: 1.5px solid currentColor; border-radius: 2px; }
+.sheet .ftab th { font-weight: 600; }
+@media print { html, body { background: #fff !important; } .fguide, #formats > .lead { display: none !important; } .panel, .panel > * { animation: none !important; opacity: 1 !important; transform: none !important; } }

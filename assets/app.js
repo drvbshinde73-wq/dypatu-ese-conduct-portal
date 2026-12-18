@@ -271,10 +271,10 @@
   const TL = [
     [-30, 'Staff report · sign register · frisking starts at gates', 'Senior & Junior Supervisors, Frisking team', 'b'],
     [-25, 'Duty allotment & hall lists collected · answer books & stationery issued hall-wise', 'Dy. COE (On) → Junior Supervisors', 'b'],
-    [-20, 'Deposit mobile · check hall · sealed QP packets handed over · briefing', 'All supervisors · QP Printing In-charge → Dy. COE (On) (F-5)', 'b'],
+    [-20, 'Deposit mobile · check hall · sealed QP packets handed over · briefing', 'All supervisors · QP Printing In-charge → Dy. COE (On)', 'b'],
     [-15, 'Candidates seated as per seating plan · answer books distributed', 'Junior Supervisors', 'b'],
     [-10, 'QP packet issued to hall · candidates fill answer-book front page', 'Dy. COE (On) → Junior Supervisor', 'b'],
-    [-5, 'QP packet shown and opened before 2 candidates', 'Junior Supervisors (F-6)', 'b'],
+    [-5, 'QP packet shown and opened before 2 candidates', 'Junior Supervisors (F3)', 'b'],
     [0, 'Question papers distributed · writing starts', 'Junior Supervisors', 'd'],
     [5, 'Hall ticket & ID verified · attendance sheet signed', 'Junior Supervisors', 'd'],
     [10, 'Answer books signed after verification', 'Junior Supervisors', 'd'],
@@ -438,6 +438,8 @@
 
   /* ---------- Formats ---------- */
   const FORMS = window.FORMS || [];
+  if ($('#formGuide')) $('#formGuide').innerHTML = (window.FORMS_GUIDE || '') + '<p class="small"><b>F12 Duty Adjustment &amp; Exam Duty Form:</b> filled by the applicant with the substitute, at least 2 working days before the duty; approved by the HoD, Exam In-charge and Principal / Director.</p>';
+  if ($('#formTail')) $('#formTail').innerHTML = window.FORMS_TAIL || '';
   $('#formIndex').innerHTML = FORMS.map(f => '<div class="fcard-wrap"><a href="#formats/' + f[0] + '" class="fcard" data-f="' + f[0] + '"><span>' + f[0] + '</span><b>' + esc(f[1]) + '</b><small>' + esc(f[2]) + '</small></a><a class="fpdf" href="docs/forms/' + f[0] + '.pdf" download title="Download ' + f[0] + ' as PDF">PDF</a></div>').join('');
   function openForm(id) {
     const f = FORMS.find(x => x[0] === id);
