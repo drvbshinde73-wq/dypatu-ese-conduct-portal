@@ -822,3 +822,25 @@ table.data .num-col { text-align: right; white-space: nowrap; }
 .fchk li::before { content: ''; position: absolute; left: 2px; top: 3px; width: 13px; height: 13px; border: 1.5px solid currentColor; border-radius: 2px; }
 .sheet .ftab th { font-weight: 600; }
 @media print { html, body { background: #fff !important; } .fguide, #formats > .lead { display: none !important; } .panel, .panel > * { animation: none !important; opacity: 1 !important; transform: none !important; } }
+
+/* Find my duties: person card */
+.pick { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: .9rem; cursor: pointer; }
+.chip:hover, .chip:focus-visible { border-color: var(--brand); color: var(--brand); }
+.pcard { border: 1px solid var(--line); border-radius: 14px; padding: 16px; background: var(--surface); display: flex; flex-direction: column; gap: 12px; }
+.pc-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
+.pc-head h3 { margin: 0 0 4px; font-size: 1.3rem; }
+.pc-head p { margin: 2px 0; }
+.pc-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+.pc-stats > div { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; background: var(--surface-2); display: flex; flex-direction: column; }
+.pc-stats b { font-size: 1.3rem; color: var(--brand); }
+.pc-stats span { font-size: .82rem; color: var(--ink-2); }
+.pc-stats .nx { border-color: var(--brand); }
+.pduty tr.past td { opacity: .55; }
+.pduty tr.next td { background: color-mix(in srgb, var(--brand) 10%, transparent); }
+.pduty .warn { color: var(--warn); font-size: .85rem; }
+@media print {
+  body:has(#roles:not([hidden])) .finder ~ *, body:has(#roles:not([hidden])) .finder label, body:has(#roles:not([hidden])) .pc-head .btn { display: none !important; }
+  #roles .panel-head { display: none !important; }
+  .pduty tr.past td { opacity: 1; }
+}

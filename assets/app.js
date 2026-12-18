@@ -397,20 +397,79 @@
 
   /* ---------- Find my duties ---------- */
   const DUTIES = (window.DUTIES || []).concat(orderDuties);
-  function findDuties() {
-    const q = norm($('#dutyName').value);
-    const out = $('#dutyOut');
-    if (!q) { out.innerHTML = DUTIES.length ? '' : '<p class="msg">The duty allotment is awaiting approval. Once it is approved and uploaded, type your name here to see your dates, slots and halls.</p>'; return; }
-    if (!DUTIES.length) { out.innerHTML = '<p class="msg">The duty allotment is not published yet. It will appear here after approval.</p>'; return; }
-    const words = q.split(' ');
-    const hits = DUTIES.filter(x => { const n = norm(x.name); return words.every(w => n.includes(w)); })
-      .sort((a, b) => (a.d || a.from || '').localeCompare(b.d || b.from || '') || (a.d ? 1 : 0) - (b.d ? 1 : 0) || (a.s || 0) - (b.s || 0));
-    if (!hits.length) { out.innerHTML = '<p class="msg">No duty found for "' + esc($('#dutyName').value.trim()) + '". Try your surname only, or contact the Dy. COE (Pre-Exam).</p>'; return; }
-    const names = [...new Set(hits.map(x => x.name))];
-    out.innerHTML = '<p class="msg">' + hits.length + ' dut' + (hits.length === 1 ? 'y' : 'ies') + ' for ' + names.map(esc).join(', ') + '</p><div class="duty-list">' +
-      hits.map(x => '<div class="duty"><b>' + (x.d ? fmt(x.d) : esc(x.period || 'All days')) + '</b><span>' + (x.s ? SESS[x.s] + ' · ' + SLOT[x.s] : 'All sessions') + '</span><b>' + esc(x.role || '') + '</b><span>' + esc(x.place || '') + '</span>' +
-        (names.length > 1 ? '<span>' + esc(x.name) + '</span>' : '') + (x.note ? '<span>' + esc(x.note) + '</span>' : '') + '</div>').join('') + '</div>';
+  const REPORT = { 1: '9:00 am', 2: '11:30 am', 3: '2:00 pm' };
+  const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const dow = d => DOW[new Date(d + 'T00:00:00').getDay()];
+  const ttSlots = new Set(TT.map(e => e.d + '|' + e.s));
+  const ttDates = [...new Set(TT.map(e => e.d))].sort();
+  const ROLEOF = r => /Junior/.test(r) ? 'jr' : /Senior/.test(r) ? 'senior' : /Flying Squad$/.test(r) ? 'squad' : /Frisking/.test(r) ? 'frisk' : /CAP/.test(r) ? 'cap' : /Printing/.test(r) ? 'qpc' : '';
+  /* Spell-wide duties: expand to the exam days of that spell (and to the sessions that have papers). */
+  const spellDays = from => {
+    if (!ORD || !from) return [];
+    const i = ORD.spells.findIndex(sp => parseDates(sp.dates)[0] === from); if (i < 0) return [];
+    const lo = from, hi = ORD.spells[i + 1] ? parseDates(ORD.spells[i + 1].dates)[0] : '9999';
+    return ttDates.filter(d => d >= lo && d < hi);
+  };
+  const sortKey = n => norm(n).replace(/^(dr|prof)\s+/, '').replace(/^(dr|prof)\s+/, '');
+  const PEOPLE = [...new Set(DUTIES.map(x => x.name))].sort((a, b) => sortKey(a).localeCompare(sortKey(b)));
+  $('#dutyNames').innerHTML = PEOPLE.map(n => '<option value="' + esc(n) + '">').join('');
+  const istToday = () => new Date(Date.now() + 330 * 6e4).toISOString().slice(0, 10);
+
+  function personCard(name) {
+    const mine = DUTIES.filter(x => x.name === name);
+    const info = [...new Set(mine.map(x => x.place).filter(Boolean))];
+    const rows = [], whole = [];
+    mine.forEach(x => {
+      if (x.d) rows.push({ d: x.d, s: x.s, role: x.role, note: x.note });
+      else if (x.from && /Spell/.test(x.period || '')) spellDays(x.from).forEach(d => {
+        if (x.s) { if (ttSlots.has(d + '|' + x.s)) rows.push({ d, s: x.s, role: x.role, note: '' }); }
+        else rows.push({ d, s: 0, role: x.role, note: 'Whole day, all sessions' });
+      });
+      else whole.push(x);
+    });
+    rows.sort((a, b) => a.d.localeCompare(b.d) || a.s - b.s);
+    const today = istToday();
+    const next = rows.find(r => r.d >= today);
+    const roles = [...new Set(mine.map(x => x.role))];
+    const nDays = new Set(rows.map(r => r.d)).size;
+    const spells = ORD ? ORD.spells.map((sp, i) => {
+      const lo = parseDates(sp.dates)[0], hi = ORD.spells[i + 1] ? parseDates(ORD.spells[i + 1].dates)[0] : '9999';
+      return [sp.name, rows.filter(r => r.d >= lo && r.d < hi).length];
+    }) : [];
+    const roleLinks = roles.map(r => { const id = ROLEOF(r); return '<span class="tag">' + esc(r) + '</span>' + (id ? ' <a href="#roles/' + id + '" class="small">duties of this role</a>' : ''); }).join(' ');
+    const tr = r => {
+      const noPaper = r.s && !ttSlots.has(r.d + '|' + r.s);
+      const cls = (r.d < today ? 'past' : '') + (next && r === next ? ' next' : '');
+      return '<tr class="' + cls.trim() + '"><td><b>' + fmt(r.d) + '</b><br><span class="muted">' + dow(r.d) + '</span></td><td>' + (r.s ? SESS[r.s] + '<br><span class="muted">' + SLOT[r.s] + '</span>' : 'All sessions') + '</td><td>' + (r.s ? REPORT[r.s] : '30 min before Session I') + '</td><td>' + esc(r.role) + '</td><td>' +
+        [r.note ? esc(r.note) : '', noPaper ? '<span class="warn">No paper in this session in the revised timetable. Confirm with the Senior Supervisor.</span>' : ''].filter(Boolean).join('<br>') + '</td></tr>';
+    };
+    return '<div class="pcard">' +
+      '<div class="pc-head"><div><h3>' + esc(name) + '</h3>' + (info.length ? '<p class="muted">' + info.map(esc).join(' · ') + '</p>' : '') + '<p>' + roleLinks + '</p></div>' +
+      '<button type="button" class="btn ghost sm" onclick="window.print()">Print my duties</button></div>' +
+      '<div class="pc-stats">' +
+        (rows.length ? '<div><b>' + rows.length + '</b><span>duties allotted</span></div><div><b>' + nDays + '</b><span>exam days</span></div>' : '') +
+        spells.map(([n, c]) => '<div><b>' + c + '</b><span>' + esc(n) + '</span></div>').join('') +
+        (next ? '<div class="nx"><b>' + fmt(next.d) + '</b><span>Next duty · ' + (next.s ? SESS[next.s] + ', report by ' + REPORT[next.s] : 'all sessions') + '</span></div>' : rows.length ? '<div class="nx"><b>Done</b><span>All allotted duties are over</span></div>' : '') +
+      '</div>' +
+      whole.map(x => '<div class="callout info"><b>' + esc(x.role) + '</b> · ' + esc(x.period || '') + (x.note ? '<br>' + esc(x.note) : '') + '</div>').join('') +
+      (rows.length ? '<div class="table-wrap"><table class="data pduty"><thead><tr><th>Date</th><th>Session</th><th>Report by</th><th>Duty</th><th>Note</th></tr></thead><tbody>' + rows.map(tr).join('') + '</tbody></table></div>' : '') +
+      '<p class="small muted">As per Office Order Ref. No. ' + esc(ORD ? ORD.ref : '') + ' dated ' + esc(ORD ? ORD.date : '') + '. Report 30 minutes before the session. To change a duty, submit the <a href="#formats/F12">Duty Adjustment Form (F12)</a>; no duty may be changed without it.</p>' +
+      '</div>';
   }
+
+  function findDuties() {
+    const raw = $('#dutyName').value.trim(), q = norm(raw);
+    const out = $('#dutyOut');
+    if (!q) { out.innerHTML = '<p class="msg">' + PEOPLE.length + ' names from the approved duty order. Type part of your name, or pick it from the list.</p>'; return; }
+    const words = q.split(' ');
+    const names = PEOPLE.filter(n => { const k = norm(n); return words.every(w => k.split(' ').some(p => p.startsWith(w)) || k.includes(w)); });
+    if (!names.length) { out.innerHTML = '<p class="msg">No duty found for "' + esc(raw) + '". Try your surname only, or contact the Dy. CoE (Pre-exam).</p>'; return; }
+    const exact = names.find(n => norm(n) === q);
+    if (names.length === 1 || exact) { out.innerHTML = personCard(exact || names[0]); return; }
+    out.innerHTML = '<p class="msg">' + names.length + ' names match. Pick yours:</p><div class="pick">' +
+      names.slice(0, 40).map(n => '<button type="button" class="chip" data-n="' + esc(n) + '">' + esc(n) + '</button>').join('') + '</div>';
+  }
+  $('#dutyOut').addEventListener('click', e => { const b = e.target.closest('.chip[data-n]'); if (b) { $('#dutyName').value = b.dataset.n; findDuties(); $('#dutyName').blur(); } });
   $('#dutyName').addEventListener('input', findDuties);
   findDuties();
 
