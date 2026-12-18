@@ -90,7 +90,7 @@ window.ORDER = {
     ]
   },
 
-  revision: 'Revision: the Frisking Supervisors of Section A are converted to Flying Squad. They now work as a second squad (Squad B) in the same spell and session; Squad A is the original Flying Squad. The frisking team (Section D) continues at the gates under the Senior Supervisor (Internal).',
+  revision: 'Revision: the Frisking Supervisors of Section A are converted to Flying Squad. They now work as a second squad (Squad B) in the same spell and session; Squad A is the original Flying Squad. The frisking team (Section D) continues at the gates under the Senior Supervisor (Internal). Mr. Vijay S. Kekare (Section B.1) is reassigned to answer book cutting and scanning.',
 
   /* A. Officials and squads, for the whole of each spell. [duty, session (0 = whole spell), Spell I, Spell II, Spell III] */
   officials: [
@@ -106,6 +106,25 @@ window.ORDER = {
   ],
 
   /* B.1 Examination clerks, 09/12/2026 – 05/01/2027. [name, designation, duty] */
+  /* Examination Section: officers and supporting staff, for the whole examination. [name, duty, designation / section] */
+  officeStaff: [
+    ['Dr. Gurunath Mote', 'Controller of Examinations (CoE)', 'Office of the Controller of Examinations'],
+    ['Dr. Vinayak Shinde', 'Deputy CoE (On-exam)', 'Office of the Controller of Examinations'],
+    ['Mr. Abhijit Shinde', 'Deputy CoE (Pre-exam)', 'Office of the Controller of Examinations'],
+    ['Mr. Kishor More', 'Deputy CoE (Post-exam)', 'Office of the Controller of Examinations'],
+    ['Mr. Vikram Bhoje', 'Supporting staff – answer book cutting, scanning, ERP and office work', 'Examination Section'],
+    ['Mr. Nilesh Chaugale', 'Supporting staff – answer book cutting, scanning, ERP and office work', 'Examination Section'],
+    ['Mr. Sumit More', 'Supporting staff – answer book cutting, scanning, ERP and office work', 'Examination Section'],
+    ['Mrs. Aparna Shelar', 'Supporting staff – answer book cutting, scanning, ERP and office work', 'Examination Section'],
+    ['Mr. Abhijit Patil', 'Supporting staff – answer book cutting, scanning, ERP and office work', 'Examination Section'],
+    ['Mrs. Anuradha Jadhav', 'Supporting staff – answer book cutting, scanning, ERP and office work', 'Examination Section'],
+    ['Mr. Abhishek Jadhav', 'Supporting staff – answer book cutting, scanning, ERP and office work', 'Examination Section']
+  ],
+  /* Duties changed after the order. [name, new duty, designation] — replaces the person's Section B duty in the search. */
+  reassigned: [
+    ['Mr. Vijay Shivaji Kekare', 'Answer book cutting and scanning', 'Lab Assistant, Food Technology']
+  ],
+
   clerks: [
     ['Mr. Pratik Hambir Shinde', 'Lab Assistant, Agricultural Engineering', 'Examination clerk – all sessions'],
     ['Mr. Vijay Shivaji Kekare', 'Lab Assistant, Food Technology', 'Examination clerk – all sessions'],

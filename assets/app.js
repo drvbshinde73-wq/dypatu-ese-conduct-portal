@@ -352,7 +352,10 @@
     const spellFrom = i => parseDates(ORD.spells[i].dates)[0];
     ORD.officials.forEach(([duty, s, ...sp]) => sp.forEach((names, i) => names.forEach(n =>
       add(n, duty, null, s || null, '', '', ORD.spells[i].name + ' · ' + ORD.spells[i].period, spellFrom(i)))));
-    ORD.clerks.forEach(([n, des, duty]) => add(n, duty, null, null, des, '', '09/12/2026 – 05/01/2027', '2026-12-09'));
+    const RE = ORD.reassigned || [];
+    (ORD.officeStaff || []).forEach(([n, duty, des]) => add(n, duty, null, null, des, '', '09/12/2026 – 05/01/2027 and till results', null));
+    RE.forEach(([n, duty, des]) => add(n, duty, null, null, des, 'Reassigned in place of Examination clerk duty (Section B.1)', '09/12/2026 – 05/01/2027', '2026-12-09'));
+    ORD.clerks.forEach(([n, des, duty]) => { if (!RE.some(r => r[0] === n)) add(n, duty, null, null, des, '', '09/12/2026 – 05/01/2027', '2026-12-09'); });
     ORD.peons.forEach(([sp, s, dts, names]) => names.forEach(n => parseDates(dts).forEach(d => add(n, 'Peon', d, s, '', 'Report 30 min before the session'))));
     ORD.squadClerks.forEach(([n, des, ...ss]) => ss.forEach((t, i) => parseDates(t).forEach(d => add(n, 'Clerk with Flying Squad', d, i + 1, des))));
     ORD.frisking.forEach(([n, des, gate, ...rest]) => {
@@ -406,7 +409,7 @@
   const dow = d => DOW[new Date(d + 'T00:00:00').getDay()];
   const ttSlots = new Set(TT.map(e => e.d + '|' + e.s));
   const ttDates = [...new Set(TT.map(e => e.d))].sort();
-  const ROLEOF = r => /Junior/.test(r) ? 'jr' : /Senior/.test(r) ? 'senior' : /Flying Squad/.test(r) ? 'squad' : /Frisking/.test(r) ? 'frisk' : /CAP/.test(r) ? 'cap' : /Printing/.test(r) ? 'qpc' : '';
+  const ROLEOF = r => /^Controller/.test(r) ? 'coe' : /CoE \(On-exam\)/.test(r) ? 'on' : /CoE \(Pre-exam\)/.test(r) ? 'pre' : /CoE \(Post-exam\)/.test(r) ? 'post' : /Junior/.test(r) ? 'jr' : /Senior/.test(r) ? 'senior' : /Flying Squad/.test(r) ? 'squad' : /Frisking/.test(r) ? 'frisk' : /CAP/.test(r) ? 'cap' : /Printing/.test(r) ? 'qpc' : '';
   const RESPOF = r => /Senior Supervisor/.test(r) ? 'Senior Supervisor' : /^Flying Squad/.test(r) ? 'Flying Squad' : /CAP Director/.test(r) ? 'CAP Director' : /Printing/.test(r) ? 'Question Paper Printing In-charge' : '';
   function rolesFor(mine, rows) {
     /* One section per role, in the order of the person's first duty in that role. */
@@ -424,7 +427,7 @@
         '<section><ul class="ticks">' + ORD.resp[rk].map(i => '<li>' + esc(i) + '</li>').join('') + '</ul></section>' +
         (r ? '<section><a href="#roles/' + r.id + '">Full role card: ' + esc(r.name) + ' →</a></section>' : '');
       else if (r) body = roleInner(r, 'h3').replace('<span class="eyebrow">' + esc(r.count) + '</span>', '<span class="eyebrow">' + esc(when) + '</span>');
-      else body = '<header><span class="eyebrow">' + esc(when) + '</span><h3>' + esc(duty) + '</h3><p>Work as directed by the Senior Supervisor and the Dy. CoE (On-exam), as per the Duty Order instructions.</p></header>';
+      else body = '<header><span class="eyebrow">' + esc(when) + '</span><h3>' + esc(duty) + '</h3><p>' + (/cutting|scanning|Supporting/i.test(duty) ? 'Work in the Examination Section as directed by the Dy. CoE (Post-exam) and the CoE: answer book cutting and scanning, ERP entries and office work, keeping all records confidential.' : 'Work as directed by the Senior Supervisor and the Dy. CoE (On-exam), as per the Duty Order instructions.') + '</p></header>';
       out.push('<article class="role-body ' + (r ? r.tone : '') + '">' + body + '</article>');
     });
     return out.length ? '<h3 class="my-roles-h">Your roles and responsibilities <span class="muted">(in the order of your first duty)</span></h3><div class="my-roles">' + out.join('') + '</div>' : '';
@@ -462,7 +465,7 @@
     const next = rows.find(r => r.d >= today);
     const roles = [...new Set(mine.map(x => x.role))];
     const nDays = new Set(rows.map(r => r.d)).size;
-    const spells = ORD ? ORD.spells.map((sp, i) => {
+    const spells = ORD && rows.length ? ORD.spells.map((sp, i) => {
       const lo = parseDates(sp.dates)[0], hi = ORD.spells[i + 1] ? parseDates(ORD.spells[i + 1].dates)[0] : '9999';
       return [sp.name, rows.filter(r => r.d >= lo && r.d < hi).length];
     }) : [];
