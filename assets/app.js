@@ -77,7 +77,7 @@
   const sessList = [...sessions].map(k => { const d = k.slice(0, 10), s = +k.slice(10); const st = new Date(d + 'T00:00:00+05:30').getTime() + START_MIN[s] * 6e4; return { d, s, st, en: st + 120 * 6e4 }; });
   const asof = (() => { const m = location.search.match(/[?&]asof=([\dT:-]+)/); return m ? new Date(m[1] + (m[1].length <= 10 ? 'T23:59' : '') + ':00+05:30').getTime() : null; })();
   const nowMs = () => asof || Date.now();
-  const schools = new Set(TT.map(e => e.sec)).size;
+  const schools = 2; /* the University has 2 schools; timetable "sec" groups are departments */
   const pct = (x, t) => (t ? Math.round(x / t * 1000) / 10 : 0);
   const bar = segs => '<div class="sbar">' + segs.map(([v, c]) => '<i class="' + c + '" style="width:' + v + '%"></i>').join('') + '</div>';
   const key = items => '<div class="skey">' + items.map(([c, t]) => '<span><i class="' + c + '"></i>' + t + '</span>').join('') + '</div>';
