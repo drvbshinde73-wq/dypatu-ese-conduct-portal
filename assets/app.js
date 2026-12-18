@@ -325,11 +325,14 @@
         '<p class="pending">Duties for this role will be published here after approval.</p>';
       return;
     }
-    $('#roleBody').innerHTML =
-      '<header><span class="eyebrow">' + esc(r.count) + '</span><h2>' + esc(r.name) + '</h2><p>' + esc(r.full) + '</p></header>' +
+    $('#roleBody').innerHTML = roleInner(r);
+  }
+  function roleInner(r, h) {
+    h = h || 'h2';
+    return '<header><span class="eyebrow">' + esc(r.count) + '</span><' + h + '>' + esc(r.name) + '</' + h + '><p>' + esc(r.full) + '</p></header>' +
       '<div class="report"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 10.4 3.2 3.2-1.4 1.4L11 13.2V6h2v6.4Z"/></svg><div><b>Reporting</b><span>' + esc(r.report) + '</span></div></div>' +
       r.groups.map(([t, items]) => '<section><h3>' + esc(t) + '</h3><ul class="ticks">' + items.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul></section>').join('') +
-      '<section class="no"><h3>Strictly prohibited</h3><ul class="crosses">' + r.no.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul></section>';
+      (r.no.length ? '<section class="no"><h3>Strictly prohibited</h3><ul class="crosses">' + r.no.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul></section>' : '');
   }
 
   const norm = t => String(t).toLowerCase().replace(/^(dr|prof|mr|mrs|ms|shri|smt)\.?\s+/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -403,7 +406,29 @@
   const dow = d => DOW[new Date(d + 'T00:00:00').getDay()];
   const ttSlots = new Set(TT.map(e => e.d + '|' + e.s));
   const ttDates = [...new Set(TT.map(e => e.d))].sort();
-  const ROLEOF = r => /Junior/.test(r) ? 'jr' : /Senior/.test(r) ? 'senior' : /^Flying Squad/.test(r) ? 'squad' : /Frisking/.test(r) ? 'frisk' : /CAP/.test(r) ? 'cap' : /Printing/.test(r) ? 'qpc' : '';
+  const ROLEOF = r => /Junior/.test(r) ? 'jr' : /Senior/.test(r) ? 'senior' : /Flying Squad/.test(r) ? 'squad' : /Frisking/.test(r) ? 'frisk' : /CAP/.test(r) ? 'cap' : /Printing/.test(r) ? 'qpc' : '';
+  const RESPOF = r => /Senior Supervisor/.test(r) ? 'Senior Supervisor' : /^Flying Squad/.test(r) ? 'Flying Squad' : /CAP Director/.test(r) ? 'CAP Director' : /Printing/.test(r) ? 'Question Paper Printing In-charge' : '';
+  function rolesFor(mine, rows) {
+    /* One section per role, in the order of the person's first duty in that role. */
+    const first = {};
+    rows.forEach(x => { const k = x.role; if (!(k in first) || x.d < first[k]) first[k] = x.d; });
+    mine.forEach(x => { if (!(x.role in first)) first[x.role] = x.d || x.from || '9999'; });
+    const seen = new Set(), out = [];
+    Object.keys(first).sort((p, q) => first[p].localeCompare(first[q])).forEach(duty => {
+      const id = ROLEOF(duty), rk = RESPOF(duty), key = rk || id || duty;
+      if (seen.has(key)) return; seen.add(key);
+      const r = ROLES.find(x => x.id === id);
+      const when = first[duty] && first[duty] !== '9999' ? 'First duty ' + fmt(first[duty]) : '';
+      let body;
+      if (rk && ORD.resp && ORD.resp[rk]) body = '<header><span class="eyebrow">' + esc(when) + '</span><h3>' + esc(rk) + '</h3><p>' + esc(duty) + ' · roles and responsibilities as per the faculty-wise office order</p></header>' +
+        '<section><ul class="ticks">' + ORD.resp[rk].map(i => '<li>' + esc(i) + '</li>').join('') + '</ul></section>' +
+        (r ? '<section><a href="#roles/' + r.id + '">Full role card: ' + esc(r.name) + ' →</a></section>' : '');
+      else if (r) body = roleInner(r, 'h3').replace('<span class="eyebrow">' + esc(r.count) + '</span>', '<span class="eyebrow">' + esc(when) + '</span>');
+      else body = '<header><span class="eyebrow">' + esc(when) + '</span><h3>' + esc(duty) + '</h3><p>Work as directed by the Senior Supervisor and the Dy. CoE (On-exam), as per the Duty Order instructions.</p></header>';
+      out.push('<article class="role-body ' + (r ? r.tone : '') + '">' + body + '</article>');
+    });
+    return out.length ? '<h3 class="my-roles-h">Your roles and responsibilities <span class="muted">(in the order of your first duty)</span></h3><div class="my-roles">' + out.join('') + '</div>' : '';
+  }
   /* Spell-wide duties: expand to the exam days of that spell (and to the sessions that have papers). */
   const spellDays = from => {
     if (!ORD || !from) return [];
@@ -459,6 +484,7 @@
       whole.map(x => '<div class="callout info"><b>' + esc(x.role) + '</b> · ' + esc(x.period || '') + (x.note ? '<br>' + esc(x.note) : '') + '</div>').join('') +
       (rows.length ? '<div class="table-wrap"><table class="data pduty"><thead><tr><th>Date</th><th>Session</th><th>Report by</th><th>Duty</th><th>Note</th></tr></thead><tbody>' + rows.map(tr).join('') + '</tbody></table></div>' : '') +
       '<p class="small muted">As per Office Order Ref. No. ' + esc(ORD ? ORD.ref : '') + ' dated ' + esc(ORD ? ORD.date : '') + (f ? ' and the faculty-wise office order' : '') + '. Frisking Supervisors are converted to Flying Squad (Squad B). Report 30 minutes before the session. To change a duty, submit the <a href="#formats/F12">Duty Adjustment Form (F12)</a>; no duty may be changed without it.</p>' +
+      rolesFor(mine, rows) +
       '</div>';
   }
 

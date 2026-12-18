@@ -58,6 +58,38 @@ window.ORDER = {
     'Prof. (Dr.) Vinayak G. Parale': ['Prof. (Dr.) Vinayak Ganapati Parale', 'Professor', '22'],
     'Prof. (Dr.) Yuvaraj M. Patil': ['Prof. (Dr.) Yuvaraj Mahadeo Patil', 'Professor', '05']
   },
+  /* Roles and responsibilities per duty, from the faculty-wise office orders. */
+  resp: {
+    'Flying Squad': [
+      'Report at the start of the allotted session (see table) and remain till it ends; the squad works as a pair.',
+      'Visit every block at least once at random times; keep the visit schedule confidential.',
+      'Check students (personal checking by a same-gender member only), desks and washrooms, and that supervisors are alert.',
+      'Seize unfair means material in front of the block supervisor and prepare the F7 report jointly; report mass copying to the CoE at once.',
+      'Submit the Flying squad visit report (F6) to the CoE, copy to the Dy. CoE (On-exam), the same day.'
+    ],
+    'Senior Supervisor': [
+      'Report at 8:30 am every examination day; stay until Session III answer books are sealed and handed over.',
+      'Check every block before each session and allot block supervisors; give relief only after posting a replacement.',
+      'Issue question paper packets and answer books block-wise against signature; packets are opened at the start time on camera (F3).',
+      'Take a round of every block every 30 minutes; verify every unfair means case on the spot and sign the F7 report.',
+      'Tally answer books and attendance sheets (F2) and submit the Session report (F4) to the Dy. CoE (On-exam) after each session.'
+    ],
+    'CAP Director': [
+      'Receive answer book packets from the Dy. CoE (On-exam) against the handover format (F9).',
+      'Ensure answer books are dummy-coded / masked before assessment.',
+      'Allot answer books to examiners and moderators with the model answers and scheme of marking.',
+      'Get totals re-checked and marks verified; reseal assessed packets and return them to the strong room the same day.',
+      'Submit the CAP daily report (F10) to the Dy. CoE (Post-exam); keep assessment and marks strictly confidential.'
+    ],
+    'Question Paper Printing In-charge': [
+      'Print question papers in person, only in the confidential printing room, under the Dy. CoE (Pre-exam).',
+      'Print for regular and backlog students plus approved spares; seal packets course-wise and record seal numbers.',
+      'Maintain the printing & sealing register (F1); shred spoiled and extra prints the same day.',
+      'Hand sealed packets to the strong room against signature; never keep any copy, draft or file.',
+      'Carry no mobile phone or storage device into the printing room; keep it locked when not in use.'
+    ]
+  },
+
   revision: 'Revision: the Frisking Supervisors of Section A are converted to Flying Squad. They now work as a second squad (Squad B) in the same spell and session; Squad A is the original Flying Squad. The frisking team (Section D) continues at the gates under the Senior Supervisor (Internal).',
 
   /* A. Officials and squads, for the whole of each spell. [duty, session (0 = whole spell), Spell I, Spell II, Spell III] */

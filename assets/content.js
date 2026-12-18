@@ -201,8 +201,18 @@ window.ROLES = [
     no: ['Mobile phone in the hall, even switched off.', 'Supervising a hall where a relative appears.', 'Chatting with other faculty beyond duty matters.', 'Reading, sleeping, sitting continuously, or leaving the hall unattended.', 'Explaining any question or helping any candidate.']
   },
   {
-    id: 'senior', name: 'Senior Supervisors', full: '2 Internal Senior Supervisors + 1 External Senior Supervisor (every session)', tone: 'c7', count: '2 Internal + 1 External', pending: true,
-    report: '30 minutes before conduction of exam: 9:00 am, 11:30 am, 2:00 pm.', groups: [], no: []
+    id: 'senior', name: 'Senior Supervisors', full: '2 Internal Senior Supervisors + 1 External Senior Supervisor (every session)', tone: 'c7', count: '2 Internal + 1 External',
+    report: 'Internal Senior Supervisor: 8:30 am every examination day of the spell, till Session III answer books are sealed and handed over.',
+    groups: [
+      ['Responsibilities (faculty-wise office order)', [
+        'Report at 8:30 am every examination day; stay until Session III answer books are sealed and handed over.',
+        'Check every block before each session and allot block supervisors; give relief only after posting a replacement.',
+        'Issue question paper packets and answer books block-wise against signature; packets are opened at the start time on camera (F3).',
+        'Take a round of every block every 30 minutes; verify every unfair means case on the spot and sign the F7 report.',
+        'Tally answer books and attendance sheets (F2) and submit the Session report (F4) to the Dy. CoE (On-exam) after each session.'
+      ]]
+    ],
+    no: ['Leaving a block without a supervisor.', 'Opening a question paper packet before the start time or off camera.']
   },
   {
     id: 'frisk', name: 'Frisking Staff', full: 'Non-teaching frisking staff at each entry gate, under the Senior Supervisor (Internal)', tone: 'c8', count: '2–4 staff per gate',
@@ -250,8 +260,18 @@ window.ROLES = [
     no: ['Accepting hospitality, gifts or transport from anyone on duty.', 'Removing a candidate without recording the case.']
   },
   {
-    id: 'cap', name: 'CAP Director', full: 'Director, Central Assessment Programme (CAP)', tone: 'c4', count: 'Duties awaiting approval', pending: true,
-    report: 'To be published after approval.', groups: [], no: []
+    id: 'cap', name: 'CAP Director', full: 'Director, Central Assessment Programme (CAP)', tone: 'c4', count: '1 per spell',
+    report: 'As directed by the Dy. CoE (Post-exam), at the CAP centre, for the whole spell.',
+    groups: [
+      ['Responsibilities (faculty-wise office order)', [
+        'Receive answer book packets from the Dy. CoE (On-exam) against the handover format (F9).',
+        'Ensure answer books are dummy-coded / masked before assessment.',
+        'Allot answer books to examiners and moderators with the model answers and scheme of marking.',
+        'Get totals re-checked and marks verified; reseal assessed packets and return them to the strong room the same day.',
+        'Submit the CAP daily report (F10) to the Dy. CoE (Post-exam); keep assessment and marks strictly confidential.'
+      ]]
+    ],
+    no: ['Disclosing marks, examiner names or dummy codes to anyone.', 'Allowing answer books out of the CAP centre.']
   }
 ];
 

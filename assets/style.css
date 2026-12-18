@@ -844,3 +844,12 @@ table.data .num-col { text-align: right; white-space: nowrap; }
   #roles .panel-head { display: none !important; }
   .pduty tr.past td { opacity: 1; }
 }
+.scf { margin: 0 0 18px; }
+.scf ul { margin: 8px 0 10px; padding-left: 20px; }
+.scf .dl-bar { margin-top: 6px; }
+@media print { .scf { display: none !important; } }
+.my-roles-h { margin: 8px 0 0; font-size: 1.1rem; }
+.my-roles { display: grid; gap: 14px; }
+.my-roles .role-body h3 { margin: 4px 0; }
+.my-roles .role-body header { padding: 16px 18px 12px; }
+@media print { .my-roles .role-body { break-inside: avoid; box-shadow: none; } }
