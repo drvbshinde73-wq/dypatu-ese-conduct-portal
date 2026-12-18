@@ -57,7 +57,7 @@ window.ROLES = [
         'Compiles session-wise present and absent statements after each session for records and result processing.'
       ]],
       ['Staff and material', [
-        'Prepares session-wise duty allotment of Senior Supervisors (2 Internal + 1 External), Junior Supervisors, Frisking staff and Flying Squad (Duty Allotment Register); keeps 10% reserve staff.',
+        'Prepares session-wise duty allotment of Senior Supervisors (2 Internal + 1 External), Junior Supervisors and Flying Squad (Duty Allotment Register); keeps 10% reserve staff.',
         'Applies the supervision norm: 1 Junior Supervisor for a lab of 20 or a classroom of 30; 2 Junior Supervisors for a hall of 50–60.',
         'Collects a written declaration from all staff before the first session that no relative is appearing.',
         'Arranges answer books, supplements, seals, envelopes and stationery in adequate stock.'
@@ -97,10 +97,9 @@ window.ROLES = [
         'Receives the Flying Squad, verifies the COE\'s authority letter and gives full access to halls and records.',
         'Acts on every observation of the Flying Squad at once and acknowledges its visit report (F6).'
       ]],
-      ['Frisking team', [
-        'Posts male and female frisking staff at every entry gate for each session (Frisking Supervisors now serve as Flying Squad B).',
-        'Ensures frisking is done with dignity, by same-gender staff, and that no prohibited item enters the block.',
-        'Checks the frisking report (F5) after entry closes.'
+      ['Entry check (frisking cancelled)', [
+        'Frisking at the gates is cancelled; Frisking Supervisors and frisking staff now work as Flying Squad.',
+        'Ensures candidates leave mobiles, bags and material outside the hall; any check of a candidate is by same-gender staff only, with dignity.'
       ]],
       ['Lapses', [
         'Verifies every candidate lapse case on the spot and signs the unfair means case report (F7).',
@@ -236,7 +235,7 @@ window.ROLES = [
     no: ['Removing clothing or touching private areas.', 'Comments on body, dress, caste or religion.', 'Frisking staff carrying their own mobiles while on duty.']
   },
   {
-    id: 'squad', name: 'Flying Squad', full: 'Flying Squad: Squad A and Squad B (former Frisking Supervisors), 2 members each, with 1 clerk', tone: 'c9', count: '2 squads of 2 + 1 clerk',
+    id: 'squad', name: 'Flying Squad', full: 'Flying Squad: Squad A, Squad B (former Frisking Supervisors) and staff (former frisking team), with 1 clerk. Frisking is cancelled.', tone: 'c9', count: '2 squads + staff + clerk',
     report: 'Unannounced; at least one visit to every session. Reports directly to the COE.',
     groups: [
       ['Visit', [

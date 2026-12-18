@@ -113,7 +113,17 @@
       [papers, 'Course papers', TT.filter(e => e.pt === 1).reduce((n, e) => n + e.p.length, 0) + ' Part I · ' + TT.filter(e => e.pt === 2).reduce((n, e) => n + e.p.length, 0) + ' Part II', prog(papersDone, papers, papersLive, 'conducted'), 'major'],
       [progs.length, 'Programmes', 'in ' + schools + ' schools', started ? '<div class="sprog small"><b>' + progsDone + '</b> of ' + progs.length + ' completed</div>' : '', 'minor'],
       [3, 'Slots a day', todays.length ? 'Today' : '', slotsViz, 'minor'],
-      HAS_STU ? [stuTotal + backTotal, 'Students', nfmt(stuTotal) + ' regular · ' + nfmt(backTotal) + ' backlog', backTotal ? '<div class="sprog small">Backlog in <b>' + backPapers + '</b> papers so far</div>' : '', 'minor'] : [(window.ROLES || []).length, 'Duty roles', 'COE to frisking team', '', 'minor']
+      (() => {
+        /* Actual count (Block Finder) of the sessions already over. */
+        const now = nowMs(); let reg = 0, back = 0, onl = 0, ns = 0, bp = 0;
+        sessList.filter(x => x.en <= now).forEach(x => {
+          const v = ACT[x.d + '|' + x.s]; if (!v) return; ns++;
+          Object.values(v).forEach(c => { if (c.online) onl += +c.r || 0; else { reg += +c.r || 0; back += +c.b || 0; if (+c.b) bp++; } });
+        });
+        const tot = reg + back + onl;
+        return ns ? [tot, 'Students appeared', nfmt(reg + onl) + ' regular · ' + nfmt(back) + ' backlog', '<div class="sprog small">Actual count of <b>' + ns + '</b> sessions held' + (onl ? ' (' + nfmt(onl) + ' online)' : '') + ' · backlog in ' + bp + ' papers</div>', 'minor']
+          : [(window.ROLES || []).length, 'Duty roles', 'COE to Flying Squad', '', 'minor'];
+      })()
     ];
     const first = !$('#statGrid').children.length;
     $('#statGrid').innerHTML = S.map(([n, l, cap, viz, cls]) => '<div class="stat ' + cls + '"><div class="sn"><b data-n="' + n + '">' + n + '</b><span>' + l + '</span></div>' + (cap ? '<small>' + cap + '</small>' : '') + viz + '</div>').join('');
@@ -269,7 +279,7 @@
 
   /* ---------- Session timeline ---------- */
   const TL = [
-    [-30, 'Staff report · sign register · frisking starts at gates', 'Senior & Junior Supervisors, Frisking team', 'b'],
+    [-30, 'Staff report · sign register', 'Senior & Junior Supervisors, Flying Squad', 'b'],
     [-25, 'Duty allotment & hall lists collected · answer books & stationery issued hall-wise', 'Dy. COE (On) → Junior Supervisors', 'b'],
     [-20, 'Deposit mobile · check hall · sealed QP packets handed over · briefing', 'All supervisors · QP Printing In-charge → Dy. COE (On)', 'b'],
     [-15, 'Candidates seated as per seating plan · answer books distributed', 'Junior Supervisors', 'b'],
@@ -281,7 +291,7 @@
     [15, 'First round of all halls', 'Senior Supervisors', 'd'],
     [20, 'Absentees marked in red on attendance sheet', 'Junior Supervisors', 'd'],
     [25, 'Hall-wise absentee count sent to Dy. COE (On)', 'Junior Supervisors → Dy. COE (On)', 'd'],
-    [30, 'Last entry for late candidates · frisking closes', 'Frisking team', 'd'],
+    [30, 'Last entry for late candidates', 'Senior Supervisor', 'd'],
     [60, 'Earliest exit for candidates', 'Junior Supervisors', 'd'],
     [90, '"30 minutes left" announcement', 'Junior Supervisors', 'd'],
     [110, '"10 minutes left" announcement', 'Junior Supervisors', 'd'],
@@ -311,7 +321,7 @@
   renderTL();
 
   /* ---------- Roles ---------- */
-  const ROLES = window.ROLES || [];
+  const ROLES = (window.ROLES || []).filter(r => r.id !== 'frisk');
   const RICON = { coe: 'star', pre: 'calcheck', on: 'flag', post: 'chart', qpc: 'printer', jr: 'users', senior: 'person', frisk: 'shield', squad: 'eye', cap: 'doc' };
   $('#roleList').innerHTML = ROLES.map(r =>
     '<a role="tab" href="#roles/' + r.id + '" data-role="' + r.id + '" class="' + r.tone + (r.pending ? ' pend' : '') + '">' + ic(RICON[r.id] || 'person', 'ric') + '<b>' + esc(r.name) + '</b><small>' + esc(r.count) + '</small></a>').join('');
@@ -359,7 +369,7 @@
     ORD.peons.forEach(([sp, s, dts, names]) => names.forEach(n => parseDates(dts).forEach(d => add(n, 'Peon', d, s, '', 'Report 30 min before the session'))));
     ORD.squadClerks.forEach(([n, des, ...ss]) => ss.forEach((t, i) => parseDates(t).forEach(d => add(n, 'Clerk with Flying Squad', d, i + 1, des))));
     ORD.frisking.forEach(([n, des, gate, ...rest]) => {
-      rest.slice(0, 3).forEach((t, i) => parseDates(t).forEach(d => add(n, 'Frisking (' + gate + ' gate)', d, i + 1, des, 'Report 30 min before the session')));
+      rest.slice(0, 3).forEach((t, i) => parseDates(t).forEach(d => add(n, 'Flying Squad – staff', d, i + 1, des, 'Frisking cancelled; converted to Flying Squad')));
       const other = rest[3] || '';
       const role = other.split(':')[0].trim();
       /* Jr. Supervisor and flying-squad clerk duties also appear in Sections E and C; add only what is not listed there. */
@@ -486,7 +496,7 @@
       '</div>' +
       whole.map(x => '<div class="callout info"><b>' + esc(x.role) + '</b> · ' + esc(x.period || '') + (x.note ? '<br>' + esc(x.note) : '') + '</div>').join('') +
       (rows.length ? '<div class="table-wrap"><table class="data pduty"><thead><tr><th>Date</th><th>Session</th><th>Report by</th><th>Duty</th><th>Note</th></tr></thead><tbody>' + rows.map(tr).join('') + '</tbody></table></div>' : '') +
-      '<p class="small muted">As per Office Order Ref. No. ' + esc(ORD ? ORD.ref : '') + ' dated ' + esc(ORD ? ORD.date : '') + (f ? ' and the faculty-wise office order' : '') + '. Frisking Supervisors are converted to Flying Squad (Squad B). Report 30 minutes before the session. To change a duty, submit the <a href="#formats/F12">Duty Adjustment Form (F12)</a>; no duty may be changed without it.</p>' +
+      '<p class="small muted">As per Office Order Ref. No. ' + esc(ORD ? ORD.ref : '') + ' dated ' + esc(ORD ? ORD.date : '') + (f ? ' and the faculty-wise office order' : '') + '. Frisking is cancelled: Frisking Supervisors and frisking staff are converted to Flying Squad. Report 30 minutes before the session. To change a duty, submit the <a href="#formats/F12">Duty Adjustment Form (F12)</a>; no duty may be changed without it.</p>' +
       rolesFor(mine, rows) +
       '</div>';
   }

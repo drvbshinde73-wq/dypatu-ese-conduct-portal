@@ -90,7 +90,7 @@ window.ORDER = {
     ]
   },
 
-  revision: 'Revision: the Frisking Supervisors of Section A are converted to Flying Squad. They now work as a second squad (Squad B) in the same spell and session; Squad A is the original Flying Squad. The frisking team (Section D) continues at the gates under the Senior Supervisor (Internal). Mr. Vijay S. Kekare (Section B.1) is reassigned to answer book cutting and scanning.',
+  revision: 'Revision: Frisking is cancelled and converted to Flying Squad. The Frisking Supervisors of Section A now work as a second squad (Squad B) in the same spell and session (Squad A is the original Flying Squad), and the frisking team of Section D works as Flying Squad staff on the same dates and sessions. Mr. Vijay S. Kekare (Section B.1) is reassigned to answer book cutting and scanning.',
 
   /* A. Officials and squads, for the whole of each spell. [duty, session (0 = whole spell), Spell I, Spell II, Spell III] */
   officials: [
@@ -292,7 +292,7 @@ window.ORDER = {
     'Junior Supervisors shall verify the identity of every candidate (hall ticket / identity card), check the seating, distribute and collect answer books and question papers exactly at the prescribed time, record the attendance and absentee statement, and hand over all material to the Senior Supervisor immediately after the session.',
     'Mobile phones, smart watches and other electronic devices are strictly prohibited for candidates in the examination halls. Supervisors shall keep their own mobile phones switched off or in silent mode and shall not use them inside the hall.',
     'Any case of malpractice or use of unfair means shall be reported immediately to the Senior Supervisor and the Flying Squad, with the material seized and a written report, as per the examination rules of the University.',
-    'Frisking shall be done with dignity and courtesy, strictly by staff of the same gender as the candidate. Prohibited material found during frisking shall be deposited at the frisking counter at the gate before the candidate enters the hall.',
+    'Frisking is cancelled. Any check of a candidate shall be done with dignity and courtesy, strictly by staff of the same gender as the candidate.',
     'The Flying Squads shall visit all examination halls and laboratories during the session and submit their report, with the clerk’s record, to the Controller of Examinations on the same day.',
     'Clerks and peons shall assist the Senior Supervisor and the Examination Section in the movement of question papers, answer books and stationery, and in all other work connected with the examination.',
     'Non-compliance with this order, absence from duty without permission, or adjustment of duty without the Examination Duty Adjustment Form will be viewed seriously and reported to the <b>Lapses Committee, chaired by the Hon’ble Vice-Chancellor</b>, for necessary action as per the University rules.'
