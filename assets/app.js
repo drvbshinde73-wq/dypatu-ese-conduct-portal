@@ -46,7 +46,7 @@
   const codesOf = p => { const i = p.indexOf(' : '); return (i > 0 ? p.slice(0, i) : '').split('/').map(c => c.trim()).filter(Boolean); };
   const stuVal = v => v == null ? 0 : typeof v === 'object' ? (+v.r || 0) + (+v.b || 0) : (+v || 0);
   const ACT = window.ACTUAL || {};
-  const actOf = e => ACT[e.d + '|' + e.s];
+  const actOf = e => e.pt === 3 ? undefined : ACT[e.d + '|' + e.s]; /* Part III (First Year backlog): no counts yet */
   const onl = (e, v) => v && v.online ? (v.r != null ? +v.r : (+clsOf(e) || 0)) : 0;
   const stuPaper = (p, e) => { const A = e && actOf(e); return A ? (A[p] && A[p].online ? onl(e, A[p]) : stuVal(A[p])) : codesOf(p).reduce((n, c) => n + stuVal(STU[c]), 0); };
   const BCLS = window.CLASS_BACKLOG || {};
@@ -64,7 +64,7 @@
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const fmt = d => Number(d.slice(8)) + ' ' + MON.at(Number(d.slice(5, 7)) - 1) + ' ' + d.slice(0, 4);
   const dates = [...new Set(TT.map(e => e.d))].sort();
-  const progs = [...new Set(TT.map(e => e.pr))].sort((a, b) => TT.findIndex(e => e.pr === a && e.pt === 1) - TT.findIndex(e => e.pr === b && e.pt === 1));
+  const progs = [...new Set(TT.map(e => e.pr))].sort((a, b) => { const f = p => { for (const pt of [1, 2, 3]) { const i = TT.findIndex(e => e.pr === p && e.pt === pt); if (i >= 0) return pt * 1e4 + i; } return 9e9; }; return f(a) - f(b); });
   const state = { q: '', pr: '', pt: '', s: '', d: '', y: '', sem: '' };
   const yearOf = e => e.g.split(' Sem')[0];
   const semOf = e => (e.g.match(/Sem-([IVX]+)/) || [])[1] || '';
@@ -110,7 +110,7 @@
     const S = [
       [dates.length, 'Exam days', fmt(dates[0]).replace(/ \d{4}$/, '') + ' – ' + fmt(dates.at(-1)).replace(/ \d{4}$/, ''), prog(daysDone, dates.length, 0, 'days done'), 'major'],
       [sessions.size, 'Sessions', [1, 2, 3].map(s => sessList.filter(x => x.s === s).length + ' at ' + SLOTSHORT[s]).join(' · '), prog(done.length, sessList.length, live ? 1 : 0, 'done'), 'major'],
-      [papers, 'Course papers', TT.filter(e => e.pt === 1).reduce((n, e) => n + e.p.length, 0) + ' Part I · ' + TT.filter(e => e.pt === 2).reduce((n, e) => n + e.p.length, 0) + ' Part II', prog(papersDone, papers, papersLive, 'conducted'), 'major'],
+      [papers, 'Course papers', TT.filter(e => e.pt === 1).reduce((n, e) => n + e.p.length, 0) + ' Part I · ' + TT.filter(e => e.pt === 2).reduce((n, e) => n + e.p.length, 0) + ' Part II · ' + TT.filter(e => e.pt === 3).reduce((n, e) => n + e.p.length, 0) + ' Part III', prog(papersDone, papers, papersLive, 'conducted'), 'major'],
       [progs.length, 'Programmes', 'in ' + schools + ' schools', started ? '<div class="sprog small"><b>' + progsDone + '</b> of ' + progs.length + ' completed</div>' : '', 'minor'],
       [3, 'Slots a day', todays.length ? 'Today' : '', slotsViz, 'minor'],
       (() => {
@@ -238,7 +238,7 @@
         }).join('');
         return '<tr class="' + (first ? 'grp' : '') + '"><td class="nowrap">' + (first ? '<b>' + fmt(e.d) + '</b><br><small>' + e.w + '</small>' : '') + '</td>' +
           '<td class="nowrap">' + (first ? '<span class="pill s' + e.s + '">' + SLOT[e.s] + '</span>' : '') + '</td>' +
-          '<td>' + esc(e.pr) + '<br><small class="muted">Part ' + (e.pt === 1 ? 'I' : 'II') + '</small></td><td>' + esc(e.g) + '</td><td>' + ps + '</td><td class="num-col">' + cellStu(e) + (HAS_STU && first ? '<br><small class="muted">session ' + nfmt(rows.filter(r => r.d + r.s === key).reduce((n, r) => n + stuEntry(r), 0)) + '</small>' : '') + '</td></tr>';
+          '<td>' + esc(e.pr) + '<br><small class="muted">Part ' + (['', 'I', 'II', 'III'][e.pt] || '') + '</small></td><td>' + esc(e.g) + '</td><td>' + ps + '</td><td class="num-col">' + cellStu(e) + (HAS_STU && first ? '<br><small class="muted">session ' + nfmt(rows.filter(r => r.d + r.s === key).reduce((n, r) => n + stuEntry(r), 0)) + '</small>' : '') + '</td></tr>';
       }).join('');
     }
     renderStuSummary(rows);
