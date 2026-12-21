@@ -37,6 +37,7 @@ body:
         - "B. Tech ENTC"
         - "B. Tech Mechanical"
         - "B. Tech Civil"
+        - "B. Tech Dairy Technology"
         - "B. Tech Bioinformatics"
     validations:
       required: true

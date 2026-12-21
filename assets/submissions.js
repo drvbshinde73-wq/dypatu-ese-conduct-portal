@@ -6,7 +6,7 @@
   /* Programmes running First Year Sem I (Scholarship 2026 final count sheet): [department, programme, DSY admission] */
   var PROGS = [['B. Tech', 'B. Tech CSE', 1], ['B. Tech', 'B. Tech AIML', 1], ['B. Tech', 'B. Tech DS', 1], ['B. Tech', 'B. Tech Agri', 1],
     ['B. Tech', 'B. Tech Food', 1], ['B. Tech', 'B. Tech ENTC', 1], ['B. Tech', 'B. Tech Mechanical', 1], ['B. Tech', 'B. Tech Civil', 1],
-    ['B. Tech', 'B. Tech Dairy Technology', 0], ['Design', 'B. Design', 0], ['Computer Application', 'BCA', 0],
+    ['B. Tech', 'B. Tech Dairy Technology', 1], ['Design', 'B. Design', 0], ['Computer Application', 'BCA', 0],
     ['Computer Application', 'B.Sc. DS', 0], ['Computer Application', 'MCA', 0], ['Food', 'M. Tech Food', 0], ['Food', 'M.Sc. Food', 0],
     ['Chemistry', 'M.Sc. Organic Chemistry', 0], ['Management', 'BBA', 0], ['Management', 'MBA', 0], ['Management', 'MBA-ABM', 0],
     ['Management', 'MBA-Pharma', 0], ['Law', 'BA LLB', 0], ['Law', 'LLB', 0], ['M. Tech', 'M. Tech Civil', 0], ['M. Tech', 'M. Tech ENTC', 0],
