@@ -37,7 +37,7 @@ function fileBase_(track, prog) {
   return 'FY' + CODE[prog] + '_SemI';
 }
 function group_(track, prog) { return prog === 'Integrated' ? 'Integrated' : (track === 'dsy' ? 'DSY' : 'First Year'); }
-var HEAD = ['Uploaded at', 'Track', 'Item', 'Department', 'Programme', 'Year', 'Semester', 'Exam Co-ordinator', 'Head of Department', 'File name', 'File link'];
+var HEAD = ['Uploaded at', 'Track', 'Item', 'Department', 'Programme', 'Year', 'Semester', 'Exam Co-ordinator', 'Head of Department', 'File name', 'File link', 'Co-ordinator contact', 'Head contact'];
 
 function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 
@@ -83,7 +83,7 @@ function doPost(e) {
   try {
     var d = JSON.parse((e && e.postData && e.postData.contents) || '{}');
     var clean = function (v, n) { return String(v || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n || 120); };
-    var track = clean(d.track, 10), prog = clean(d.prog), dept = clean(d.dept), coord = clean(d.coord), head = clean(d.head);
+    var track = clean(d.track, 10), prog = clean(d.prog), dept = clean(d.dept), coord = clean(d.coord), head = clean(d.head), coordTel = clean(d.coordTel, 15), headTel = clean(d.headTel, 15);
     var year = track === 'dsy' ? (prog === 'B. Tech Bioinformatics' ? 'Second Year' : 'Second Year (DSY)') : 'First Year', sem = track === 'dsy' ? 'Sem III' : 'Sem I';
     if (!PROGS[track] || PROGS[track].indexOf(prog) < 0) return out_({ ok: false, error: 'Unknown programme.' });
     if (!dept || !coord || !head) return out_({ ok: false, error: 'Department, Exam Co-ordinator and Head of Department are required.' });
@@ -102,7 +102,7 @@ function doPost(e) {
       var dir = sub_(sub_(folder_(), KIND_FOLDER[f.kind]), group_(track, prog));
       var fname = fileBase_(track, prog) + (name.match(/\.docx?$/i) || ['.docx'])[0].toLowerCase();
       var file = dir.createFile(Utilities.newBlob(bytes, clean(f.type, 100) || 'application/octet-stream', fname));
-      sh.appendRow([new Date(), track, f.kind, dept, prog, year, sem, coord, head, fname, file.getUrl()]);
+      sh.appendRow([new Date(), track, f.kind, dept, prog, year, sem, coord, head, fname, file.getUrl(), coordTel, headTel]);
       done[key_(track, prog, f.kind)] = true;
       saved.push(KIND_LABEL[f.kind]);
     });

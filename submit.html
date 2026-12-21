@@ -52,13 +52,14 @@
       <button type="button" role="tab" data-t="dsy" aria-selected="false"><b>2. DSY – Sem III</b><span>All B. Tech programmes</span></button>
       <button type="button" role="tab" data-t="int" aria-selected="false"><b>3. Integrated – Sem I</b><span>Course structure + MSE timetable</span></button>
     </div>
-    <div id="closed" class="msg info" hidden>Uploads open shortly. Please check again later.</div>
     <form id="f" novalidate>
       <div class="full"><label for="prog">Programme <em>*</em></label><select id="prog" required></select></div>
       <div><label for="year">Year</label><input id="year" type="text" readonly></div>
       <div><label for="sem">Semester</label><input id="sem" type="text" readonly></div>
       <div><label for="coord">Name of Exam Co-ordinator <em>*</em></label><input id="coord" type="text" maxlength="100" required></div>
+      <div><label for="coordTel">Contact No. of Exam Co-ordinator <em>*</em></label><input id="coordTel" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" required></div>
       <div><label for="head">Name of Head of Department <em>*</em></label><input id="head" type="text" maxlength="100" required></div>
+      <div><label for="headTel">Contact No. of Head of Department <em>*</em></label><input id="headTel" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" required></div>
       <div class="file" id="box-cs"><label for="cs">Course structure (Word file)</label><input id="cs" type="file" accept=".doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"><p></p></div>
       <div class="file" id="box-mse"><label for="mse">MSE timetable (Word file)</label><input id="mse" type="file" accept=".doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"><p></p></div>
       <div class="full"><div id="msg" class="msg" hidden></div></div>
@@ -108,11 +109,11 @@
     var T = TABS[tab], prog = $('prog').value, open = 0;
     Object.keys(KINDS).forEach(function (k) {
       var e = prog && S.state.done[S.key(T.track, prog, k)], box = $('box-' + k), inp = $(k);
-      box.classList.toggle('done', !!e); inp.disabled = !!e || !window.SUBMIT_ENDPOINT; if (e) inp.value = '';
+      box.classList.toggle('done', !!e); inp.disabled = !!e; if (e) inp.value = '';
       box.querySelector('p').textContent = e ? '✔ Already uploaded on ' + new Date(e.at).toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) + '. Locked.' : 'Choose the .doc / .docx file.';
       if (!e) open++;
     });
-    $('go').disabled = !window.SUBMIT_ENDPOINT || (prog && !open);
+    $('go').disabled = !!(prog && !open);
   }
   function b64(file) {
     return new Promise(function (res, rej) {
@@ -123,7 +124,6 @@
   document.querySelectorAll('.tabs button').forEach(function (b) { b.addEventListener('click', function () { setTab(b.dataset.t); }); });
   $('prog').addEventListener('change', function () { setYear(); lockFiles(); msg(''); });
   document.addEventListener('subs:loaded', lockFiles);
-  if (!window.SUBMIT_ENDPOINT) $('closed').hidden = false;
 
   $('f').addEventListener('submit', function (ev) {
     ev.preventDefault();
@@ -131,6 +131,9 @@
     var coord = $('coord').value.trim(), head = $('head').value.trim();
     if (!prog) return msg('Select the programme.', 'err');
     if (!coord || !head) return msg('Enter the names of the Exam Co-ordinator and the Head of Department.', 'err');
+    var coordTel = $('coordTel').value.replace(/\D/g, ''), headTel = $('headTel').value.replace(/\D/g, '');
+    if (!/^[6-9]\d{9}$/.test(coordTel)) return msg('Enter a valid 10-digit contact number of the Exam Co-ordinator.', 'err');
+    if (!/^[6-9]\d{9}$/.test(headTel)) return msg('Enter a valid 10-digit contact number of the Head of Department.', 'err');
     var files = Object.keys(KINDS).filter(function (k) { return !$(k).disabled && $(k).files[0]; });
     if (!files.length) return msg('Choose at least one Word file to upload.', 'err');
     for (var i = 0; i < files.length; i++) {
@@ -138,13 +141,14 @@
       if (!/\.docx?$/i.test(f.name)) return msg(KINDS[files[i]] + ': only Word (.doc / .docx) files are accepted.', 'err');
       if (f.size > 15 * 1024 * 1024) return msg(KINDS[files[i]] + ': the file is larger than 15 MB.', 'err');
     }
+    if (!window.SUBMIT_ENDPOINT) return msg('Uploading opens shortly. Please try again later.', 'info');
     var list = files.map(function (k) { return KINDS[k] + ' – ' + $(k).files[0].name; }).join('\n');
     if (!confirm('Submit for ' + prog + ' (' + T.sem + ')?\n\n' + list + '\n\nOnce uploaded, a file cannot be replaced.')) return;
     $('go').disabled = true; msg('Uploading… please wait, do not close this page.', 'info');
     Promise.all(files.map(function (k) { var f = $(k).files[0]; return b64(f).then(function (d) { return { kind: k, name: f.name, type: f.type, data: d }; }); }))
       .then(function (fs) {
         return fetch(window.SUBMIT_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ track: T.track, dept: dept, prog: prog, coord: coord, head: head, files: fs }) });
+          body: JSON.stringify({ track: T.track, dept: dept, prog: prog, coord: coord, coordTel: coordTel, head: head, headTel: headTel, files: fs }) });
       })
       .then(function (r) { return r.json(); })
       .then(function (j) {
