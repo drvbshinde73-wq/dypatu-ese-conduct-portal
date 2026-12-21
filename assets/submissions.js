@@ -65,7 +65,6 @@
       tb.appendChild(tr);
     });
     t.appendChild(tb); wrap.appendChild(t); box.appendChild(wrap);
-    box.appendChild(el('small', 'Status as on ' + fmt(new Date()) + '.'));
   }
 
   function renderAll() {
