@@ -18,7 +18,7 @@ var PROGS = {
   dsy: ['B. Tech CSE', 'B. Tech AIML', 'B. Tech DS', 'B. Tech Agri', 'B. Tech Food', 'B. Tech ENTC', 'B. Tech Mechanical',
     'B. Tech Civil', 'B. Tech Bioinformatics']
 };
-var TRACK_LABEL = { s1: 'First Year Sem I', dsy: 'DSY Sem III' };
+var TRACK_LABEL = { s1: 'First Year Sem I', dsy: 'Sem III' };
 var KIND_LABEL = { cs: 'Course structure', mse: 'MSE timetable' };
 var HEAD = ['Uploaded at', 'Track', 'Item', 'Department', 'Programme', 'Year', 'Semester', 'Exam Co-ordinator', 'Head of Department', 'File name', 'File link'];
 
@@ -67,7 +67,7 @@ function doPost(e) {
     var d = JSON.parse((e && e.postData && e.postData.contents) || '{}');
     var clean = function (v, n) { return String(v || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n || 120); };
     var track = clean(d.track, 10), prog = clean(d.prog), dept = clean(d.dept), coord = clean(d.coord), head = clean(d.head);
-    var year = track === 'dsy' ? 'Second Year (DSY)' : 'First Year', sem = track === 'dsy' ? 'Sem III' : 'Sem I';
+    var year = track === 'dsy' ? (prog === 'B. Tech Bioinformatics' ? 'Second Year' : 'Second Year (DSY)') : 'First Year', sem = track === 'dsy' ? 'Sem III' : 'Sem I';
     if (!PROGS[track] || PROGS[track].indexOf(prog) < 0) return out_({ ok: false, error: 'Unknown programme.' });
     if (!dept || !coord || !head) return out_({ ok: false, error: 'Department, Exam Co-ordinator and Head of Department are required.' });
     var files = (d.files || []).filter(function (f) { return f && KIND_LABEL[f.kind] && f.data; });

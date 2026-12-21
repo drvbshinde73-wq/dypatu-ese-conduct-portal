@@ -75,7 +75,7 @@
 </main>
 <footer>Dr. Vinayak Shinde · ESE Conduct Portal · Office of the Controller of Examinations · Dec 2026</footer>
 <script src="assets/submit-config.js?v=20261221e"></script>
-<script src="assets/submissions.js?v=20261221f"></script>
+<script src="assets/submissions.js?v=20261221g"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -104,8 +104,10 @@
     var T = TABS[tab], d = $('dept').value;
     var list = T.progs.filter(function (p) { return !d || p[0] === d; }).map(function (p) { return p[1]; });
     opt($('prog'), list, list.length > 1 ? 'Select programme' : null);
+    setYear();
     lockFiles();
   }
+  function setYear() { $('year').value = $('prog').value === 'B. Tech Bioinformatics' ? 'Second Year' : TABS[tab].year; }
   function lockFiles() {
     var T = TABS[tab], prog = $('prog').value, open = 0;
     Object.keys(KINDS).forEach(function (k) {
@@ -124,7 +126,7 @@
 
   document.querySelectorAll('.tabs button').forEach(function (b) { b.addEventListener('click', function () { setTab(b.dataset.t); }); });
   $('dept').addEventListener('change', fillProgs);
-  $('prog').addEventListener('change', function () { lockFiles(); msg(''); });
+  $('prog').addEventListener('change', function () { setYear(); lockFiles(); msg(''); });
   document.addEventListener('subs:loaded', lockFiles);
   if (!window.SUBMIT_ENDPOINT) $('closed').hidden = false;
 
