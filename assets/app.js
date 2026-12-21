@@ -359,10 +359,12 @@
   const dash = t => (!t || t === '—') ? '<span class="muted">—</span>' : esc(t);
   const orderDuties = [];
   if (ORD) {
-    const add = (name, role, d, s, place, note, period, from) => orderDuties.push({ name, role, d, s, place: place || '', note: note || '', period, from });
+    const add = (name, role, d, s, place, note, period, from, start) => orderDuties.push({ name, role, d, s, place: place || '', note: note || '', period, from, start });
+    /* Officials: "~" = former Frisking Supervisor (italics in the order); "(from dd/mm/yyyy)" = starts on that date. */
+    const offName = n => { const m = n.match(/\(from (\d\d)\/(\d\d)\/(\d{4})\)/); return { n: n.replace(/^~/, '').replace(/\s*\(from [^)]*\)/, '').trim(), ex: n[0] === '~', start: m ? m[3] + '-' + m[2] + '-' + m[1] : '', label: n.replace(/^~/, '') }; };
     const spellFrom = i => parseDates(ORD.spells[i].dates)[0];
-    ORD.officials.forEach(([duty, s, ...sp]) => sp.forEach((names, i) => names.forEach(n =>
-      add(n, duty, null, s || null, '', '', ORD.spells[i].name + ' · ' + ORD.spells[i].period, spellFrom(i)))));
+    ORD.officials.forEach(([duty, s, ...sp]) => sp.forEach((names, i) => names.forEach(raw => { const o = offName(raw);
+      add(o.n, duty, null, s || null, '', [o.ex ? 'Former Frisking Supervisor; frisking cancelled' : '', o.start ? 'From ' + fmt(o.start) : ''].filter(Boolean).join('; '), ORD.spells[i].name + ' · ' + ORD.spells[i].period, spellFrom(i), o.start); })));
     const RE = ORD.reassigned || [];
     (ORD.officeStaff || []).forEach(([n, duty, des]) => add(n, duty, null, null, des, '', '09/12/2026 – 05/01/2027 and till results', null));
     RE.forEach(([n, duty, des]) => add(n, duty, null, null, des, 'Reassigned in place of Examination clerk duty (Section B.1)', '09/12/2026 – 05/01/2027', '2026-12-09'));
@@ -391,11 +393,14 @@
     $('#ordSessions tbody').innerHTML = ORD.sessions.map(x => '<tr><td><b>' + esc(x[0]) + '</b></td><td>' + esc(x[1]) + '</td><td>' + esc(x[2]) + '</td></tr>').join('');
     $('#ordOfficials thead').innerHTML = '<tr><th>Sr.</th><th>Duty</th><th>Session</th>' + ORD.spells.map(x => '<th>' + esc(x.name) + '<br><span class="muted">' + esc(x.period) + '</span></th>').join('') + '</tr>';
     $('#ordOfficials tbody').innerHTML = ORD.officials.map(([duty, s, ...sp], i) => '<tr><td>' + (i + 1) + '</td><td><b>' + esc(duty) + '</b></td><td>' + (s ? SESS[s] + '<br><span class="muted">' + esc(ORD.sessions[s - 1][1]) + '</span>' : 'Whole spell') + '</td>' +
-      sp.map(names => '<td>' + names.map(esc).join('<br>') + '</td>').join('') + '</tr>').join('');
+      sp.map(names => '<td>' + names.map(n => { const o = offName(n); return o.ex ? '<i>' + esc(o.label) + '</i>' : esc(o.label); }).join('<br>') + '</td>').join('') + '</tr>').join('');
     $('#ordClerks tbody').innerHTML = ORD.clerks.map((c, i) => '<tr><td>' + (i + 1) + '</td><td><b>' + esc(c[0]) + '</b></td><td>' + esc(c[1]) + '</td><td>' + esc(c[2]) + '</td></tr>').join('');
-    $('#ordPeons tbody').innerHTML = ORD.peons.map(([sp, s, d, names], i) => '<tr' + (i && ORD.peons[i - 1][0] !== sp ? ' class="grp"' : '') + '><td>' + esc(ORD.spells[sp].name) + '</td><td>' + SESS[s] + '<br><span class="muted">' + esc(ORD.sessions[s - 1][1]) + '</span></td><td>' + esc(d) + '</td><td>' + names.map(esc).join('<br>') + '</td></tr>').join('');
+    if (!ORD.peons.length) $$('.ord-peons').forEach(e => e.remove());
+    if (!ORD.frisking.length) $$('.ord-frisk').forEach(e => e.remove());
+    if (!ORD.instructions.length) $$('.ord-ins').forEach(e => e.remove());
+    if ($('#ordPeons')) $('#ordPeons tbody').innerHTML = ORD.peons.map(([sp, s, d, names], i) => '<tr' + (i && ORD.peons[i - 1][0] !== sp ? ' class="grp"' : '') + '><td>' + esc(ORD.spells[sp].name) + '</td><td>' + SESS[s] + '<br><span class="muted">' + esc(ORD.sessions[s - 1][1]) + '</span></td><td>' + esc(d) + '</td><td>' + names.map(esc).join('<br>') + '</td></tr>').join('');
     $('#ordSquadClerks tbody').innerHTML = ORD.squadClerks.map((c, i) => '<tr><td>' + (i + 1) + '</td><td><b>' + esc(c[0]) + '</b></td><td>' + esc(c[1]) + '</td>' + c.slice(2).map(t => '<td>' + dash(t) + '</td>').join('') + '</tr>').join('');
-    $('#ordFrisk tbody').innerHTML = ORD.frisking.map((c, i) => '<tr><td>' + (i + 1) + '</td><td><b>' + esc(c[0]) + '</b></td><td>' + esc(c[1]) + '</td><td>' + esc(c[2]) + '</td>' + c.slice(3).map(t => '<td>' + dash(t) + '</td>').join('') + '</tr>').join('');
+    if ($('#ordFrisk')) $('#ordFrisk tbody').innerHTML = ORD.frisking.map((c, i) => '<tr><td>' + (i + 1) + '</td><td><b>' + esc(c[0]) + '</b></td><td>' + esc(c[1]) + '</td><td>' + esc(c[2]) + '</td>' + c.slice(3).map(t => '<td>' + dash(t) + '</td>').join('') + '</tr>').join('');
     const nJ = ORD.junior.length;
     const jRows = ORD.junior.map((c, i) => ['<tr><td>' + (i + 1) + '</td><td><b>' + esc(c[0]) + '</b></td><td>' + esc(c[1]) + '</td>' + c.slice(2).map(t => '<td>' + dash(t) + '</td>').join('') + '</tr>', norm(c[0] + ' ' + c[1])])
       .concat(ORD.onCall.map((c, i) => ['<tr class="oncall"><td>' + (nJ + i + 1) + '</td><td><b>' + esc(c[0]) + '</b></td><td>' + esc(c[1]) + '</td><td colspan="3"><span class="tag">On call</span> ' + esc(ORD.onCallNote) + '</td></tr>', norm(c[0] + ' ' + c[1])]));
@@ -407,8 +412,7 @@
     };
     $('#jsSearch').addEventListener('input', renderJ); renderJ();
     $('#ordJrNote').textContent = ORD.juniorNote;
-    $('#ordInstr').innerHTML = ORD.instructions.map(t => '<li>' + t + '</li>').join('');
-    $('#ordClosing').textContent = ORD.closing;
+    if ($('#ordInstr')) { $('#ordInstr').innerHTML = ORD.instructions.map(t => '<li>' + t + '</li>').join(''); $('#ordClosing').textContent = ORD.closing; }
     $('#ordCopy').innerHTML = ORD.copyTo.map(t => '<li>' + esc(t) + '</li>').join('');
     $$('.ord-toc a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const t = $(a.getAttribute('href')); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
   }
@@ -420,7 +424,7 @@
   const dow = d => DOW[new Date(d + 'T00:00:00').getDay()];
   const ttSlots = new Set(TT.map(e => e.d + '|' + e.s));
   const ttDates = [...new Set(TT.map(e => e.d))].sort();
-  const ROLEOF = r => /^Controller/.test(r) ? 'coe' : /CoE \(On-exam\)/.test(r) ? 'on' : /CoE \(Pre-exam\)/.test(r) ? 'pre' : /CoE \(Post-exam\)/.test(r) ? 'post' : /Junior/.test(r) ? 'jr' : /Senior/.test(r) ? 'senior' : /Flying Squad/.test(r) ? 'squad' : /Frisking/.test(r) ? 'frisk' : /CAP/.test(r) ? 'cap' : /Printing/.test(r) ? 'qpc' : '';
+  const ROLEOF = r => /^Controller/.test(r) ? 'coe' : /CoE \(On-exam\)/.test(r) ? 'on' : /CoE \(Pre-exam\)/.test(r) ? 'pre' : /CoE \(Post-exam\)/.test(r) ? 'post' : /Junior/.test(r) ? 'jr' : /Senior/.test(r) ? 'senior' : /Flying Squad/.test(r) ? 'squad' : /Frisking/.test(r) ? 'frisk' : /CAP Director/.test(r) ? 'cap' : /Printing/.test(r) ? 'qpc' : '';
   const RESPOF = r => /Senior Supervisor/.test(r) ? 'Senior Supervisor' : /^Flying Squad/.test(r) ? 'Flying Squad' : /CAP Director/.test(r) ? 'CAP Director' : /Printing/.test(r) ? 'Question Paper Printing In-charge' : '';
   function rolesFor(mine, rows) {
     /* One section per role, in the order of the person's first duty in that role. */
@@ -464,7 +468,8 @@
     mine.forEach(x => {
       if (x.d) rows.push({ d: x.d, s: x.s, role: x.role, note: x.note });
       else if (x.from && /Spell/.test(x.period || '')) spellDays(x.from).forEach(d => {
-        if (x.s) { if (ttSlots.has(d + '|' + x.s)) rows.push({ d, s: x.s, role: x.role, note: /Squad B/.test(x.role) ? 'Converted from Frisking Supervisor' : '' }); }
+        if (x.start && d < x.start) return;
+        if (x.s) { if (ttSlots.has(d + '|' + x.s)) rows.push({ d, s: x.s, role: x.role, note: x.note }); }
         else rows.push({ d, s: 0, role: x.role, note: 'Whole day, all sessions' });
       });
       else whole.push(x);

@@ -218,7 +218,7 @@ window.ROLES = [
     report: 'Staff: 30 minutes before conduction of exam (9:00 am, 11:30 am, 2:00 pm).',
     groups: [
       ['Team', [
-        'The Senior Supervisor (Internal) oversees frisking at each entry gate; the former Frisking Supervisors now serve as Flying Squad B.',
+        'The Senior Supervisor (Internal) oversees frisking at each entry gate; the former Frisking Supervisors now serve in the Flying Squad of the same session and spell.',
         'Non-teaching staff: at least one man for male candidates and one woman for female candidates at every gate, for the full entry period.',
         'If no woman is available, female candidates wait until one arrives; the Dy. COE (On-Exam) arranges one immediately.'
       ]],
@@ -235,7 +235,7 @@ window.ROLES = [
     no: ['Removing clothing or touching private areas.', 'Comments on body, dress, caste or religion.', 'Frisking staff carrying their own mobiles while on duty.']
   },
   {
-    id: 'squad', name: 'Flying Squad', full: 'Flying Squad: Squad A, Squad B (former Frisking Supervisors) and staff (former frisking team), with 1 clerk. Frisking is cancelled.', tone: 'c9', count: '2 squads + staff + clerk',
+    id: 'squad', name: 'Flying Squad', full: 'Flying Squad of each session and spell, including the officers appointed earlier as Frisking Supervisors, with 1 clerk. Frisking is cancelled.', tone: 'c9', count: '3–4 members + clerk',
     report: 'Unannounced; at least one visit to every session. Reports directly to the COE.',
     groups: [
       ['Visit', [
