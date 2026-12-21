@@ -457,11 +457,9 @@
   $('#dutyNames').innerHTML = PEOPLE.map(n => '<option value="' + esc(fullName(n)) + '">').join('');
   const istToday = () => new Date(Date.now() + 330 * 6e4).toISOString().slice(0, 10);
 
-  function personCard(name) {
+  function dutyData(name) {
     const mine = DUTIES.filter(x => x.name === name);
     const f = FAC[name];
-    const info = [...new Set((f && f[1] ? [f[1]] : []).concat(mine.map(x => x.place)).filter(Boolean))];
-    if (f) info.push('Faculty-wise Office Order No. ' + f[2]);
     const rows = [], whole = [];
     mine.forEach(x => {
       if (x.d) rows.push({ d: x.d, s: x.s, role: x.role, note: x.note });
@@ -472,6 +470,45 @@
       else whole.push(x);
     });
     rows.sort((a, b) => a.d.localeCompare(b.d) || a.s - b.s);
+    return { mine, f, rows, whole };
+  }
+
+  /* Printable duty letter: one page per person. */
+  function slip(name) {
+    const { mine, f, rows, whole } = dutyData(name);
+    const place = [...new Set((f && f[1] ? [f[1]] : []).concat(mine.map(x => x.place)).filter(Boolean))].join(' · ');
+    const roles = [...new Set(mine.map(x => x.role))];
+    const body = rows.map((r, i) => '<tr><td>' + (i + 1) + '</td><td>' + fmt(r.d) + '</td><td>' + dow(r.d) + '</td><td>' + (r.s ? SESS[r.s] : 'All sessions') + '</td><td>' + (r.s ? SLOT[r.s] : 'Whole day') + '</td><td>' + (r.s ? REPORT[r.s] : '8:30 am') + '</td><td>' + esc(r.role) + (r.note && !/Whole day|Frisking/i.test(r.note) ? '<br><small>' + esc(r.note) + '</small>' : '') + (r.s && !ttSlots.has(r.d + '|' + r.s) ? '<br><small><b>No paper (rescheduled); confirm</b></small>' : '') + '</td></tr>').join('');
+    return '<div class="slip">' +
+      '<div class="sl-h"><b>D. Y. Patil Agriculture &amp; Technical University, Talsande, Kolhapur</b><span>Office of the Controller of Examinations</span>' +
+      '<h2>Examination Duty Letter · End Semester Examination, December 2026</h2>' +
+      '<p>Ref.: Office Order No. ' + esc(ORD ? ORD.ref : '') + ' dated ' + esc(ORD ? ORD.date : '') + (f ? ' · Faculty-wise Office Order No. ' + esc(f[2]) : '') + '</p></div>' +
+      '<table class="sl-id"><tr><th>Name</th><td><b>' + esc(fullName(name)) + '</b></td></tr>' +
+      (place ? '<tr><th>Designation / Department</th><td>' + esc(place) + '</td></tr>' : '') +
+      '<tr><th>Duty allotted</th><td>' + roles.map(esc).join('; ') + '</td></tr>' +
+      (rows.length ? '<tr><th>Total</th><td>' + rows.length + ' duties on ' + new Set(rows.map(r => r.d)).size + ' exam days</td></tr>' : '') + '</table>' +
+      (rows.length ? '<table class="sl-t"><thead><tr><th>Sr.</th><th>Date</th><th>Day</th><th>Session</th><th>Time</th><th>Report by</th><th>Duty</th></tr></thead><tbody>' + body + '</tbody></table>' : '') +
+      whole.map(x => '<p class="sl-w"><b>' + esc(x.role) + '</b> · ' + esc(x.period || 'Throughout the examination') + (x.note ? ' · ' + esc(x.note) : '') + '</p>').join('') +
+      '<ol class="sl-ins"><li>Report 30 minutes before the session and sign the attendance register.</li><li>Carry your duty ID; mobile phones are not allowed in the examination hall.</li>' +
+      '<li>Frisking is cancelled; Frisking Supervisors and frisking staff work as Flying Squad.</li><li>No duty may be changed without an approved Duty Adjustment Form.</li></ol>' +
+      '<div class="sl-sign"><div>Received<br><br>Signature: ____________________<br>Date: ____________</div><div><br><br><b>Controller of Examinations</b><br>DYP-ATU, Talsande</div></div>' +
+      '</div>';
+  }
+  function printSlips(names) {
+    let area = document.getElementById('slipArea');
+    if (!area) { area = document.createElement('div'); area.id = 'slipArea'; document.body.appendChild(area); }
+    area.innerHTML = names.map(slip).join('');
+    document.body.classList.add('print-slips');
+    const done = () => { document.body.classList.remove('print-slips'); area.innerHTML = ''; window.removeEventListener('afterprint', done); };
+    window.addEventListener('afterprint', done);
+    setTimeout(() => window.print(), 50);
+  }
+  window.printSlips = printSlips;
+
+  function personCard(name) {
+    const { mine, f, rows, whole } = dutyData(name);
+    const info = [...new Set((f && f[1] ? [f[1]] : []).concat(mine.map(x => x.place)).filter(Boolean))];
+    if (f) info.push('Faculty-wise Office Order No. ' + f[2]);
     const today = istToday();
     const next = rows.find(r => r.d >= today);
     const roles = [...new Set(mine.map(x => x.role))];
@@ -489,7 +526,7 @@
     };
     return '<div class="pcard">' +
       '<div class="pc-head"><div><h3>' + esc(fullName(name)) + '</h3>' + (info.length ? '<p class="muted">' + info.map(esc).join(' · ') + '</p>' : '') + '<p>' + roleLinks + '</p></div>' +
-      '<button type="button" class="btn ghost sm" onclick="window.print()">Print my duties</button></div>' +
+      '<button type="button" class="btn ghost sm" data-print="' + esc(name) + '">Print duty letter</button></div>' +
       '<div class="pc-stats">' +
         (rows.length ? '<div><b>' + rows.length + '</b><span>duties allotted</span></div><div><b>' + nDays + '</b><span>exam days</span></div>' : '') +
         spells.map(([n, c]) => '<div><b>' + c + '</b><span>' + esc(n) + '</span></div>').join('') +
@@ -516,6 +553,9 @@
     out.innerHTML = '<p class="msg">' + names.length + ' names match. Pick yours:</p><div class="pick">' +
       names.slice(0, 40).map(n => '<button type="button" class="chip" data-n="' + esc(n) + '">' + esc(fullName(n)) + '</button>').join('') + '</div>';
   }
+  $('#dutyOut').addEventListener('click', e => { const pb = e.target.closest('[data-print]'); if (pb) { printSlips([pb.dataset.print]); return; } });
+  const allBtn = $('#printAll');
+  if (allBtn) { allBtn.textContent = 'Print duty letters of all ' + PEOPLE.length + ' staff'; allBtn.addEventListener('click', () => printSlips(PEOPLE)); }
   $('#dutyOut').addEventListener('click', e => { const b = e.target.closest('.chip[data-n]'); if (b) { $('#dutyName').value = fullName(b.dataset.n); findDuties(); $('#dutyName').blur(); } });
   $('#dutyName').addEventListener('input', findDuties);
   findDuties();
