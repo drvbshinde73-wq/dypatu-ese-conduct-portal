@@ -9,6 +9,9 @@
  * Deploy: Deploy > New deployment > Web app; Execute as: Me; Who has access: Anyone.
  */
 var FOLDER_NAME = 'ESE Course Structure & MSE Submissions';
+/* Already created in My Drive: folder 'ESE Course Structure & MSE Submissions' and its 'ESE Submissions – Log' sheet */
+var FOLDER_ID = '1Lk2qkEv0obNp4BIv0zW324jT6wh4Mfhf';
+var SHEET_ID = '1nJXyBMiDqd-ZGLTGMXkAp_InVPIchXsETCXKr__P6T4';
 var MAX_BYTES = 15 * 1024 * 1024;
 var PROGS = {
   s1: ['B. Tech CSE', 'B. Tech AIML', 'B. Tech DS', 'B. Tech Agri', 'B. Tech Food', 'B. Tech ENTC', 'B. Tech Mechanical',
@@ -42,13 +45,13 @@ var HEAD = ['Uploaded at', 'Track', 'Item', 'Department', 'Programme', 'Year', '
 function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 
 function folder_() {
-  var p = PropertiesService.getScriptProperties(), id = p.getProperty('folder');
+  var p = PropertiesService.getScriptProperties(), id = p.getProperty('folder') || FOLDER_ID;
   if (id) { try { return DriveApp.getFolderById(id); } catch (e) {} }
   var f = DriveApp.createFolder(FOLDER_NAME); p.setProperty('folder', f.getId()); return f;
 }
 function sub_(parent, name) { var it = parent.getFoldersByName(name); return it.hasNext() ? it.next() : parent.createFolder(name); }
 function sheet_() {
-  var p = PropertiesService.getScriptProperties(), id = p.getProperty('sheet'), ss;
+  var p = PropertiesService.getScriptProperties(), id = p.getProperty('sheet') || SHEET_ID, ss;
   if (id) { try { ss = SpreadsheetApp.openById(id); } catch (e) { ss = null; } }
   if (!ss) {
     ss = SpreadsheetApp.create('ESE Submissions – Log');
