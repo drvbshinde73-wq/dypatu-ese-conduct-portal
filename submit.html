@@ -10,14 +10,17 @@
   header{background:#1f2d5c;color:#fff;padding:22px 20px}
   header small{opacity:.8;display:block}
   header h1{margin:6px 0 0;font-size:1.35rem}
-  main{max-width:720px;margin:24px auto;padding:0 16px}
+  main{max-width:1000px;margin:24px auto;padding:0 16px}
   .card{background:#fff;border:1px solid #dde3ef;border-radius:10px;padding:20px 22px;margin-bottom:18px}
   h2{font-size:1.05rem;margin:0 0 10px}
-  ol,ul{padding-left:22px;margin:6px 0}
-  li{margin:4px 0}
-  .btn{display:inline-block;background:#1f2d5c;color:#fff;text-decoration:none;padding:12px 22px;border-radius:8px;font-weight:600;margin-top:8px}
-  .btn:hover{background:#2c3f80}
-  .note{font-size:.9rem;color:#556}
+  ol{padding-left:22px;margin:6px 0} li{margin:4px 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:10px}
+  .opt{display:block;border:1px solid #c9d2e6;border-radius:10px;padding:14px 16px;text-decoration:none;color:#1c2333;background:#f9fbff}
+  .opt:hover{border-color:#1f2d5c;background:#eef2fb}
+  .opt b{display:block;color:#1f2d5c;font-size:1rem;margin-bottom:4px}
+  .opt span{font-size:.88rem;color:#556}
+  .opt.all{background:#1f2d5c;border-color:#1f2d5c}.opt.all b,.opt.all span{color:#fff}
+  .note{font-size:.88rem;color:#556}
   footer{text-align:center;font-size:.85rem;color:#667;padding:10px 16px 30px}
 </style>
 </head>
@@ -28,25 +31,33 @@
 </header>
 <main>
   <div class="card">
-    <h2>Exam coordinators: please submit these Word (.docx) files</h2>
-    <ul>
-      <li>First Semester course structure</li>
-      <li>DSY (Direct Second Year) course structure</li>
-      <li>MSE timetable</li>
-    </ul>
-    <a class="btn" href="https://github.com/drvbshinde73-wq/dypatu-ese-conduct-portal/issues/new?template=course-structure-mse.yml">Open submission form</a>
+    <h2>Upload status</h2>
+    <div class="sub-status"></div>
   </div>
+
+  <div class="card">
+    <h2>Upload your Word (.docx) files</h2>
+    <p class="note">Each form asks for: Name of Department · Programme · Year · Semester · Name of Exam Co-ordinator · Name of Head of Department, then the file upload. Upload the files one by one, or all three together in the integrated form.</p>
+    <div class="grid">
+      <a class="opt" target="_blank" rel="noopener" href="https://github.com/drvbshinde73-wq/dypatu-ese-conduct-portal/issues/new?template=1-first-year.yml"><b>1. First Year</b><span>Course structure, First Year (Sem I / II)</span></a>
+      <a class="opt" target="_blank" rel="noopener" href="https://github.com/drvbshinde73-wq/dypatu-ese-conduct-portal/issues/new?template=2-dsy.yml"><b>2. DSY</b><span>Course structure, Direct Second Year (Sem III / IV)</span></a>
+      <a class="opt" target="_blank" rel="noopener" href="https://github.com/drvbshinde73-wq/dypatu-ese-conduct-portal/issues/new?template=3-mse.yml"><b>3. MSE timetable</b><span>Mid Semester Examination timetable</span></a>
+      <a class="opt all" target="_blank" rel="noopener" href="https://github.com/drvbshinde73-wq/dypatu-ese-conduct-portal/issues/new?template=4-integrated.yml"><b>4. Integrated</b><span>All three files in one submission</span></a>
+    </div>
+  </div>
+
   <div class="card">
     <h2>How to submit</h2>
     <ol>
-      <li>Click <b>Open submission form</b>. Sign in with a free GitHub account (or create one with your email).</li>
-      <li>Fill in your name, school and programme.</li>
-      <li>Drag each Word file into its box. Wait until the file link appears in the box.</li>
-      <li>Press <b>Create</b> at the bottom. Your submission is received.</li>
+      <li>Click a form above. Sign in with a free GitHub account (or create one with your email; it takes a minute).</li>
+      <li>Select the department, year and semester; type the programme, Exam Co-ordinator and Head of Department names.</li>
+      <li>Drag the Word file into the upload box. Wait until the file link appears in the box.</li>
+      <li>Press <b>Create</b> at the bottom. The status table on this page shows <b>✔ Uploaded</b> after you refresh.</li>
     </ol>
-    <p class="note">One submission per programme. To correct a file, open your submission again and add a comment with the new file. Note: submitted files can be seen by anyone with the link.</p>
+    <p class="note">To replace a file, submit the same form again; the latest upload is counted. Submitted files can be opened by anyone who has the link.</p>
   </div>
 </main>
 <footer>Dr. Vinayak Shinde · ESE Conduct Portal · Office of the Controller of Examinations · Dec 2026</footer>
+<script src="assets/submissions.js?v=20261221a"></script>
 </body>
 </html>

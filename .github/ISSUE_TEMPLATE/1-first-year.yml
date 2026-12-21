@@ -1,0 +1,73 @@
+name: "1. First Year course structure"
+description: "Upload the First Year course structure (Word file)."
+title: "[FY] <Department> – <Programme>"
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Office of the Controller of Examinations, DYP-ATU, Talsande**
+        Fill in the details, drag the Word file(s) into the upload box(es), then press **Create** at the bottom.
+  - type: dropdown
+    id: dept
+    attributes:
+      label: "Name of Department"
+      options:
+        - "Computer Science & Engineering (CSE / AIML / DS)"
+        - "Computer Applications"
+        - "Agricultural Engineering"
+        - "Food Technology & Sciences"
+        - "School of Management"
+        - "Other"
+    validations:
+      required: true
+  - type: input
+    id: prog
+    attributes:
+      label: "Programme"
+      placeholder: "e.g. B. Tech CSE"
+    validations:
+      required: true
+  - type: dropdown
+    id: year
+    attributes:
+      label: "Year"
+      options:
+        - "First Year"
+      default: 0
+    validations:
+      required: true
+  - type: dropdown
+    id: sem
+    attributes:
+      label: "Semester"
+      options:
+        - "Sem I"
+        - "Sem II"
+        - "Sem I and Sem II"
+      default: 0
+    validations:
+      required: true
+  - type: input
+    id: coord
+    attributes:
+      label: "Name of Exam Co-ordinator"
+    validations:
+      required: true
+  - type: input
+    id: head
+    attributes:
+      label: "Name of Head of Department"
+    validations:
+      required: true
+  - type: textarea
+    id: fy
+    attributes:
+      label: "Upload: First Year course structure (Word file)"
+      description: "Drag and drop the Word (.docx) file into this box and wait until its link appears."
+    validations:
+      required: true
+  - type: textarea
+    id: remarks
+    attributes:
+      label: "Remarks"
