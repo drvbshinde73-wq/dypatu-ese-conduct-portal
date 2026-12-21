@@ -20,6 +20,23 @@ var PROGS = {
 };
 var TRACK_LABEL = { s1: 'First Year Sem I', dsy: 'Sem III' };
 var KIND_LABEL = { cs: 'Course structure', mse: 'MSE timetable' };
+/* Drive layout (in My Drive): <FOLDER_NAME>/Course Structures|MSE Timetables/First Year|DSY|Integrated */
+var KIND_FOLDER = { cs: 'Course Structures', mse: 'MSE Timetables' };
+/* Programme -> file-name code, e.g. B. Tech CSE -> BTech_CSE */
+var CODE = { 'B. Tech CSE': 'BTech_CSE', 'B. Tech AIML': 'BTech_AIML', 'B. Tech DS': 'BTech_DS', 'B. Tech Agri': 'BTech_Agri',
+  'B. Tech Food': 'BTech_Food', 'B. Tech ENTC': 'BTech_ENTC', 'B. Tech Mechanical': 'BTech_Mechanical', 'B. Tech Civil': 'BTech_Civil',
+  'B. Tech Dairy Technology': 'BTech_DairyTechnology', 'B. Tech Bioinformatics': 'BTech_Bioinformatics', 'B. Design': 'BDesign',
+  'BCA': 'BCA', 'B.Sc. DS': 'BSc_DS', 'MCA': 'MCA', 'M. Tech Food': 'MTech_Food', 'M.Sc. Food': 'MSc_Food',
+  'M.Sc. Organic Chemistry': 'MSc_OrganicChemistry', 'BBA': 'BBA', 'MBA': 'MBA', 'MBA-ABM': 'MBA_ABM', 'MBA-Pharma': 'MBA_Pharma',
+  'BA LLB': 'BA_LLB', 'LLB': 'LLB', 'M. Tech Civil': 'MTech_Civil', 'M. Tech ENTC': 'MTech_ENTC', 'M. Tech CSE': 'MTech_CSE',
+  'M. Tech AIML': 'MTech_AIML', 'M. Tech DS': 'MTech_DS', 'M. Tech Agri': 'MTech_Agri', 'Integrated': 'Integrated' };
+/* e.g. FYBTech_CSE_SemI, DSY_SYBTech_CSE_SemIII, SYBTech_Bioinformatics_SemIII, Integrated_FY_SemI */
+function fileBase_(track, prog) {
+  if (prog === 'Integrated') return 'Integrated_FY_SemI';
+  if (track === 'dsy') return (prog === 'B. Tech Bioinformatics' ? '' : 'DSY_') + 'SY' + CODE[prog] + '_SemIII';
+  return 'FY' + CODE[prog] + '_SemI';
+}
+function group_(track, prog) { return prog === 'Integrated' ? 'Integrated' : (track === 'dsy' ? 'DSY' : 'First Year'); }
 var HEAD = ['Uploaded at', 'Track', 'Item', 'Department', 'Programme', 'Year', 'Semester', 'Exam Co-ordinator', 'Head of Department', 'File name', 'File link'];
 
 function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
@@ -76,14 +93,14 @@ function doPost(e) {
     var sh = sheet_(), done = {};
     rows_().forEach(function (r) { done[key_(r[1], r[4], r[2])] = true; });
     var saved = [], refused = [], bad = [];
-    var dir = sub_(sub_(folder_(), TRACK_LABEL[track]), prog);
     files.forEach(function (f) {
       var name = clean(f.name, 150);
       if (!/\.(docx?|DOCX?)$/.test(name)) { bad.push(KIND_LABEL[f.kind] + ': only Word (.doc / .docx) files'); return; }
       if (done[key_(track, prog, f.kind)]) { refused.push(KIND_LABEL[f.kind]); return; }
       var bytes = Utilities.base64Decode(String(f.data));
       if (bytes.length > MAX_BYTES) { bad.push(KIND_LABEL[f.kind] + ': file larger than 15 MB'); return; }
-      var fname = prog + ' – ' + TRACK_LABEL[track] + ' – ' + KIND_LABEL[f.kind] + ' – ' + name;
+      var dir = sub_(sub_(folder_(), KIND_FOLDER[f.kind]), group_(track, prog));
+      var fname = fileBase_(track, prog) + (name.match(/\.docx?$/i) || ['.docx'])[0].toLowerCase();
       var file = dir.createFile(Utilities.newBlob(bytes, clean(f.type, 100) || 'application/octet-stream', fname));
       sh.appendRow([new Date(), track, f.kind, dept, prog, year, sem, coord, head, fname, file.getUrl()]);
       done[key_(track, prog, f.kind)] = true;
