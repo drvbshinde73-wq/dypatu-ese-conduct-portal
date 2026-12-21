@@ -12,7 +12,9 @@
     ['Management', 'MBA-Pharma', 0], ['Law', 'BA LLB', 0], ['Law', 'LLB', 0], ['M. Tech', 'M. Tech Civil', 0], ['M. Tech', 'M. Tech ENTC', 0],
     ['M. Tech', 'M. Tech CSE', 0], ['M. Tech', 'M. Tech AIML', 0], ['M. Tech', 'M. Tech DS', 0], ['M. Tech', 'M. Tech Agri', 0],
     ['Integrated', 'Integrated', 0]];
-  var KINDS = [['fy', 'First Year', /^upload: first year/i], ['dsy', 'DSY', /^upload: dsy/i], ['mse', 'MSE timetable', /^upload: mse/i]];
+  /* [key, column label, applies to DSY form?, upload field] */
+  var KINDS = [['s1cs', 'Sem I course structure', 0, /^upload: course structure/i], ['s1mse', 'Sem I MSE timetable', 0, /^upload: mse/i],
+    ['dcs', 'DSY Sem III course structure', 1, /^upload: course structure/i], ['dmse', 'DSY Sem III MSE timetable', 1, /^upload: mse/i]];
 
   var css = '.sub-status table{width:100%;border-collapse:collapse;font-size:.92rem;background:#fff}' +
     '.sub-status th,.sub-status td{border:1px solid #dde3ef;padding:7px 9px;text-align:left;vertical-align:top}' +
@@ -37,8 +39,9 @@
     var r = { dept: f['Name of Department'] || '', prog: f['Programme'] || '', year: f['Year'] || '', sem: f['Semester'] || '',
       coord: f['Name of Exam Co-ordinator'] || '', head: f['Name of Head of Department'] || '',
       url: issue.html_url, at: issue.created_at, files: {} };
+    var isDsy = /dsy/i.test(r.year) || /dsy/i.test(issue.title || '');
     Object.keys(f).forEach(function (k) {
-      KINDS.forEach(function (kd) { if (kd[2].test(k) && /https:\/\/\S+/.test(f[k])) r.files[kd[0]] = true; });
+      KINDS.forEach(function (kd) { if (!!kd[2] === isDsy && kd[3].test(k) && /https:\/\/\S+/.test(f[k])) r.files[kd[0]] = true; });
     });
     return r;
   }
@@ -57,14 +60,14 @@
     });
 
     var sum = el('div', null, 'sum'), cnt = function (k) { return order.filter(function (o) { return rows[o].k[k]; }).length; };
-    var due = function (k) { return order.filter(function (o) { return k !== 'dsy' || rows[o].dsy || rows[o].k.dsy; }).length; };
+    var due = function (k) { return order.filter(function (o) { return !(k === 'dcs' || k === 'dmse') || rows[o].dsy || rows[o].k[k]; }).length; };
     [['Programmes (First Year Sem I)', PROGS.length], ['Submissions', subs.length]].concat(KINDS.map(function (kd) { return [kd[1] + ' uploaded', cnt(kd[0]) + ' / ' + due(kd[0])]; })).forEach(function (x) {
       var d = el('div'); d.appendChild(el('b', String(x[1]))); d.appendChild(el('span', x[0])); sum.appendChild(d);
     });
     box.appendChild(sum);
 
     var wrap = el('div', null, 'wrap'), t = el('table'), hr = el('tr');
-    ['Sr.', 'Department', 'Programme', 'Exam Co-ordinator', 'Head', 'First Year', 'DSY', 'MSE timetable'].forEach(function (h) { hr.appendChild(el('th', h)); });
+    ['Sr.', 'Department', 'Programme', 'Exam Co-ordinator', 'Head'].concat(KINDS.map(function (kd) { return kd[1]; })).forEach(function (h) { hr.appendChild(el('th', h)); });
     var th = el('thead'); th.appendChild(hr); t.appendChild(th);
     var tb = el('tbody');
     order.forEach(function (k) {
@@ -74,7 +77,7 @@
       KINDS.forEach(function (kd) {
         var s = R.k[kd[0]], td = el('td');
         if (s) { td.className = 'ok'; var a = el('a', '✔ Uploaded'); a.href = s.url; a.target = '_blank'; a.rel = 'noopener'; td.appendChild(a); td.appendChild(el('br')); td.appendChild(el('small', fmt(s.at) + (s.year ? ' · ' + s.year : '') + (s.sem ? ' · ' + s.sem : ''))); }
-        else if (kd[0] === 'dsy' && !R.dsy) { td.className = 'na'; td.textContent = 'N/A'; }
+        else if (kd[2] && !R.dsy) { td.className = 'na'; td.textContent = 'N/A'; }
         else { td.className = 'pend'; td.textContent = 'Pending'; }
         tr.appendChild(td);
       });

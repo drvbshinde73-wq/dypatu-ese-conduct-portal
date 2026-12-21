@@ -1,6 +1,6 @@
-name: "1. First Year course structure"
-description: "Upload the First Year course structure (Word file)."
-title: "[FY] <Department> – <Programme>"
+name: "1. First Year Sem I – course structure and MSE timetable"
+description: "First Year, Sem I: upload the course structure and the MSE timetable (Word files)."
+title: "[FY Sem I] <Department> – <Programme>"
 labels: ["submission"]
 body:
   - type: markdown
@@ -57,7 +57,6 @@ body:
         - "M. Tech AIML"
         - "M. Tech DS"
         - "M. Tech Agri"
-        - "Integrated"
     validations:
       required: true
   - type: dropdown
@@ -91,9 +90,16 @@ body:
     validations:
       required: true
   - type: textarea
-    id: fy
+    id: cs
     attributes:
-      label: "Upload: First Year course structure (Word file)"
+      label: "Upload: Course structure (Word file)"
+      description: "Drag and drop the Word (.docx) file into this box and wait until its link appears."
+    validations:
+      required: true
+  - type: textarea
+    id: mse
+    attributes:
+      label: "Upload: MSE timetable (Word file)"
       description: "Drag and drop the Word (.docx) file into this box and wait until its link appears."
     validations:
       required: true

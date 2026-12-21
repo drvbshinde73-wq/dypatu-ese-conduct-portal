@@ -1,6 +1,6 @@
-name: "4. Integrated – all three files"
-description: "Upload the First Year course structure, DSY course structure and MSE timetable in one submission."
-title: "[ALL] <Department> – <Programme>"
+name: "3. Integrated Sem I – course structure and MSE timetable"
+description: "Integrated programme, Sem I: upload the course structure and the MSE timetable (Word files)."
+title: "[Integrated Sem I] <Department> – <Programme>"
 labels: ["submission"]
 body:
   - type: markdown
@@ -29,34 +29,6 @@ body:
     attributes:
       label: "Programme"
       options:
-        - "B. Tech CSE"
-        - "B. Tech AIML"
-        - "B. Tech DS"
-        - "B. Tech Agri"
-        - "B. Tech Food"
-        - "B. Tech ENTC"
-        - "B. Tech Mechanical"
-        - "B. Tech Civil"
-        - "B. Tech Dairy Technology"
-        - "B. Design"
-        - "BCA"
-        - "B.Sc. DS"
-        - "MCA"
-        - "M. Tech Food"
-        - "M.Sc. Food"
-        - "M.Sc. Organic Chemistry"
-        - "BBA"
-        - "MBA"
-        - "MBA-ABM"
-        - "MBA-Pharma"
-        - "BA LLB"
-        - "LLB"
-        - "M. Tech Civil"
-        - "M. Tech ENTC"
-        - "M. Tech CSE"
-        - "M. Tech AIML"
-        - "M. Tech DS"
-        - "M. Tech Agri"
         - "Integrated"
     validations:
       required: true
@@ -91,26 +63,19 @@ body:
     validations:
       required: true
   - type: textarea
-    id: fy
+    id: cs
     attributes:
-      label: "Upload: First Year course structure (Word file)"
+      label: "Upload: Course structure (Word file)"
       description: "Drag and drop the Word (.docx) file into this box and wait until its link appears."
     validations:
       required: true
-  - type: textarea
-    id: dsy
-    attributes:
-      label: "Upload: DSY course structure (Word file)"
-      description: "Drag and drop the Word (.docx) file into this box and wait until its link appears."
-    validations:
-      required: false
   - type: textarea
     id: mse
     attributes:
       label: "Upload: MSE timetable (Word file)"
       description: "Drag and drop the Word (.docx) file into this box and wait until its link appears."
     validations:
-      required: false
+      required: true
   - type: textarea
     id: remarks
     attributes:

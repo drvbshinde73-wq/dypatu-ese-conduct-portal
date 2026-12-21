@@ -1,6 +1,6 @@
-name: "2. DSY course structure"
-description: "Upload the Direct Second Year (DSY) course structure (Word file)."
-title: "[DSY] <Department> – <Programme>"
+name: "2. DSY Sem III – course structure and MSE timetable"
+description: "Direct Second Year (DSY), Sem III: upload the course structure and the MSE timetable (Word files)."
+title: "[DSY Sem III] <Department> – <Programme>"
 labels: ["submission"]
 body:
   - type: markdown
@@ -72,9 +72,16 @@ body:
     validations:
       required: true
   - type: textarea
-    id: dsy
+    id: cs
     attributes:
-      label: "Upload: DSY course structure (Word file)"
+      label: "Upload: Course structure (Word file)"
+      description: "Drag and drop the Word (.docx) file into this box and wait until its link appears."
+    validations:
+      required: true
+  - type: textarea
+    id: mse
+    attributes:
+      label: "Upload: MSE timetable (Word file)"
       description: "Drag and drop the Word (.docx) file into this box and wait until its link appears."
     validations:
       required: true
