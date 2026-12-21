@@ -494,8 +494,7 @@ window.ACTUAL = {
   "2027-01-01|1": {
     "MBAB012004 : Supply Chain Analytics": { r: 18, b: 0 },
     "MBAB002004 : Supply Chain Analytics": { r: 0, b: 0 },
-    "AE002403 : Post-Harvest Engineering of Horticultural Crops": { r: 0, b: 2 },
-    "BBA022407 : E-Commerce": { r: 0, b: 0 }
+    "AE002403 : Post-Harvest Engineering of Horticultural Crops": { r: 0, b: 2 }
   },
   "2027-01-01|2": {
     "BTCSE003503 / BECSE003503 : Computer Organization and Architecture": { r: 0, b: 0 },
@@ -504,6 +503,9 @@ window.ACTUAL = {
     "BBAT023001 : Tourism Concept & Practices": { r: 2, b: 0 },
     "AE003601 : Farm Machinery and Equipment-II": { r: 0, b: 1 },
     "BBAH013004 : Compensation Management": { r: 0, b: 0 }
+  },
+  "2027-01-01|3": {
+    "BBA022407 : E-Commerce": { r: 0, b: 0 }
   },
   "2027-01-02|1": {
     "MBAM012003 : Services Marketing": { r: 55, b: 0 },

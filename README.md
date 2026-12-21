@@ -10,7 +10,7 @@ It is a static site: plain HTML, CSS and JavaScript, with no build step and no s
 | --- | --- |
 | Overview | Authority structure and ten rules for everyone on duty |
 | Duty Order | Approved Office Order Ref. DYP-ATU/EXAM-948A dated 07/12/2026: schedule, Sections A–E, general instructions, PDF download |
-| Timetable | Every paper from the final timetable, Ref. DYP-ATU/Exam/936A, and the backlog First Year (Sem I & II) timetable, Ref. DYP-ATU/Exam-970, with search, filters and a session calendar |
+| Timetable | Every paper from the final timetable, Ref. DYP-ATU/Exam/936A, and the backlog First Year (Sem I & II) timetable, Ref. DYP-ATU/Exam-970, as rescheduled by notice DYP-ATU/EXAM/963, with search, filters and a session calendar |
 | Session Timings | Clock times for all three slots (9:30–11:30, 12:00–2:00, 2:30–4:30) |
 | Roles & Duties | Find-my-duties name search; COE, Dy. COE (Pre / On / Post-Exam), QP Printing In-charge, Senior Supervisors (2 Internal + 1 External), Junior Supervisors, Frisking Supervisor and staff, Flying Squad, CAP Director |
 | Question Paper Flow | COE → Dy. COE (Pre-Exam) → QP Printing In-charge → Dy. COE (On-Exam) → hall |
