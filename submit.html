@@ -46,7 +46,7 @@
 </header>
 <main>
   <div class="card">
-    <h2>Upload (Word files only)</h2>
+    <h2>Upload (Word / PDF files only)</h2>
     <div class="tabs" role="tablist">
       <button type="button" role="tab" data-t="fy" aria-selected="true"><b>1. First Year – Sem I</b><span>Course structure + MSE timetable</span></button>
       <button type="button" role="tab" data-t="dsy" aria-selected="false"><b>2. DSY – Sem III</b><span>All B. Tech programmes</span></button>
@@ -60,8 +60,8 @@
       <div><label for="coordTel">Contact No. of Exam Co-ordinator <em>*</em></label><input id="coordTel" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" required></div>
       <div><label for="head">Name of Head of Department <em>*</em></label><input id="head" type="text" maxlength="100" required></div>
       <div><label for="headTel">Contact No. of Head of Department <em>*</em></label><input id="headTel" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" required></div>
-      <div class="file" id="box-cs"><label for="cs">Course structure (Word file)</label><input id="cs" type="file" accept=".doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"><p></p></div>
-      <div class="file" id="box-mse"><label for="mse">MSE timetable (Word file)</label><input id="mse" type="file" accept=".doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"><p></p></div>
+      <div class="file" id="box-cs"><label for="cs">Course structure (Word / PDF file)</label><input id="cs" type="file" accept=".doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,.pdf,application/pdf"><p></p></div>
+      <div class="file" id="box-mse"><label for="mse">MSE timetable (Word / PDF file)</label><input id="mse" type="file" accept=".doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,.pdf,application/pdf"><p></p></div>
       <div class="full"><div id="msg" class="msg" hidden></div></div>
       <div class="full"><button class="btn" id="go" type="submit">Submit</button>
         <p class="note">Each file can be uploaded <b>only once</b> per programme. After a file is uploaded it is locked and cannot be replaced. Check the file before you submit and upload only the approved course structure and final MSE Time-Table.</p></div>
@@ -110,7 +110,7 @@
     Object.keys(KINDS).forEach(function (k) {
       var e = prog && S.state.done[S.key(T.track, prog, k)], box = $('box-' + k), inp = $(k);
       box.classList.toggle('done', !!e); inp.disabled = !!e; if (e) inp.value = '';
-      box.querySelector('p').textContent = e ? '✔ Already uploaded on ' + new Date(e.at).toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) + '. Locked.' : 'Choose the .doc / .docx file.';
+      box.querySelector('p').textContent = e ? '✔ Already uploaded on ' + new Date(e.at).toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) + '. Locked.' : 'Choose the .doc / .docx / .pdf file.';
       if (!e) open++;
     });
     $('go').disabled = !!(prog && !open);
@@ -135,10 +135,10 @@
     if (!/^[6-9]\d{9}$/.test(coordTel)) return msg('Enter a valid 10-digit contact number of the Exam Co-ordinator.', 'err');
     if (!/^[6-9]\d{9}$/.test(headTel)) return msg('Enter a valid 10-digit contact number of the Head of Department.', 'err');
     var files = Object.keys(KINDS).filter(function (k) { return !$(k).disabled && $(k).files[0]; });
-    if (!files.length) return msg('Choose at least one Word file to upload.', 'err');
+    if (!files.length) return msg('Choose at least one Word / PDF file to upload.', 'err');
     for (var i = 0; i < files.length; i++) {
       var f = $(files[i]).files[0];
-      if (!/\.docx?$/i.test(f.name)) return msg(KINDS[files[i]] + ': only Word (.doc / .docx) files are accepted.', 'err');
+      if (!/\.(docx?|pdf)$/i.test(f.name)) return msg(KINDS[files[i]] + ': only Word (.doc / .docx) or PDF files are accepted.', 'err');
       if (f.size > 15 * 1024 * 1024) return msg(KINDS[files[i]] + ': the file is larger than 15 MB.', 'err');
     }
     if (!window.SUBMIT_ENDPOINT) return msg('Uploading opens shortly. Please try again later.', 'info');

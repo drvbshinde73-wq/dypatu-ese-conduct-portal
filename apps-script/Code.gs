@@ -1,7 +1,7 @@
 /**
  * ESE – Course Structure & MSE Timetable submissions (DYP-ATU, Office of the CoE)
  *
- * Google Apps Script web app. Receives Word files from submit.html (no sign-in needed),
+ * Google Apps Script web app. Receives Word / PDF files from submit.html (no sign-in needed),
  * saves them in a Google Drive folder of the owner, logs each upload in a Google Sheet,
  * and refuses a second upload of the same file (programme + track + kind).
  * To reopen one upload, delete its row from the "Log" sheet.
@@ -95,12 +95,12 @@ function doPost(e) {
     var saved = [], refused = [], bad = [];
     files.forEach(function (f) {
       var name = clean(f.name, 150);
-      if (!/\.(docx?|DOCX?)$/.test(name)) { bad.push(KIND_LABEL[f.kind] + ': only Word (.doc / .docx) files'); return; }
+      if (!/\.(docx?|pdf)$/i.test(name)) { bad.push(KIND_LABEL[f.kind] + ': only Word (.doc / .docx) or PDF files'); return; }
       if (done[key_(track, prog, f.kind)]) { refused.push(KIND_LABEL[f.kind]); return; }
       var bytes = Utilities.base64Decode(String(f.data));
       if (bytes.length > MAX_BYTES) { bad.push(KIND_LABEL[f.kind] + ': file larger than 15 MB'); return; }
       var dir = sub_(sub_(folder_(), KIND_FOLDER[f.kind]), group_(track, prog));
-      var fname = fileBase_(track, prog) + (name.match(/\.docx?$/i) || ['.docx'])[0].toLowerCase();
+      var fname = fileBase_(track, prog) + (name.match(/\.(docx?|pdf)$/i) || ['.docx'])[0].toLowerCase();
       var file = dir.createFile(Utilities.newBlob(bytes, clean(f.type, 100) || 'application/octet-stream', fname));
       sh.appendRow([new Date(), track, f.kind, dept, prog, year, sem, coord, head, fname, file.getUrl(), coordTel, headTel]);
       done[key_(track, prog, f.kind)] = true;
