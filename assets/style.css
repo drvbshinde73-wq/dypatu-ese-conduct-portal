@@ -275,7 +275,8 @@ table.timing td:nth-child(n+4) { white-space: nowrap; font-weight: 600; }
 @media print {
   @page { margin: 12mm; }
   body { background: #fff; }
-  .topbar, .foot, .panel-head, .form-index, .form-actions, .panel:not(#formats) { display: none !important; }
+  .topbar, .foot, .form-index, .form-actions, .panel[hidden] { display: none !important; }
+  #formats .panel-head { display: none !important; }
   main { padding: 0; max-width: none; }
   .sheet { box-shadow: none; border: 0; padding: 0; max-width: none; }
   .ftab tr { break-inside: avoid; }
@@ -859,3 +860,19 @@ table.data .num-col { text-align: right; white-space: nowrap; }
 .fmeta-box p { margin: 2px 0; font-size: .92rem; }
 .pdfview { width: 100%; height: 85vh; min-height: 520px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
 .fcard.ref span { background: var(--ink-2); }
+/* Duty print (Roles): readable without background graphics, compact */
+@media print {
+  .pcard .tag { color: #111 !important; background: none !important; border: 1px solid #333; }
+  .pcard .pc-head a.small { display: none !important; }
+  .pcard table.data th { color: #111 !important; background: none !important; border-bottom: 1.5px solid #333; position: static; padding: 5px 8px; }
+  .pcard table.data td { padding: 4px 8px; font-size: .85rem; }
+  .pcard table.data td br + .muted, .pcard .pduty td .muted { font-size: .8rem; }
+  .pcard .pduty tr { break-inside: avoid; }
+  .pcard .pduty tr.next td { background: none !important; font-weight: 700; }
+  .pcard .pc-stats { display: flex !important; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .pcard .pc-stats > div { padding: 4px 10px !important; min-height: 0 !important; border: 1px solid #999; box-shadow: none !important; }
+  .pcard .pc-stats b { font-size: 1rem !important; }
+  .pcard .table-wrap { overflow: visible !important; box-shadow: none !important; }
+  .pcard { box-shadow: none !important; border: 0 !important; padding: 0 !important; }
+}
+@media print { #roles .finder { border: 0 !important; box-shadow: none !important; padding: 0 !important; } }
