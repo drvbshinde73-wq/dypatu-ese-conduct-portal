@@ -3,15 +3,22 @@
    and renders a table into every element with class "sub-status". */
 (function () {
   var REPO = 'drvbshinde73-wq/dypatu-ese-conduct-portal';
-  var DEPTS = ['Computer Science & Engineering (CSE / AIML / DS)', 'Computer Applications',
-    'Agricultural Engineering', 'Food Technology & Sciences', 'School of Management'];
+  /* Programmes running First Year Sem I (Scholarship 2026 final count sheet): [department, programme, DSY admission] */
+  var PROGS = [['B. Tech', 'B. Tech CSE', 1], ['B. Tech', 'B. Tech AIML', 1], ['B. Tech', 'B. Tech DS', 1], ['B. Tech', 'B. Tech Agri', 1],
+    ['B. Tech', 'B. Tech Food', 1], ['B. Tech', 'B. Tech ENTC', 1], ['B. Tech', 'B. Tech Mechanical', 1], ['B. Tech', 'B. Tech Civil', 1],
+    ['B. Tech', 'B. Tech Dairy Technology', 0], ['Design', 'B. Design', 0], ['Computer Application', 'BCA', 0],
+    ['Computer Application', 'B.Sc. DS', 0], ['Computer Application', 'MCA', 0], ['Food', 'M. Tech Food', 0], ['Food', 'M.Sc. Food', 0],
+    ['Chemistry', 'M.Sc. Organic Chemistry', 0], ['Management', 'BBA', 0], ['Management', 'MBA', 0], ['Management', 'MBA-ABM', 0],
+    ['Management', 'MBA-Pharma', 0], ['Law', 'BA LLB', 0], ['Law', 'LLB', 0], ['M. Tech', 'M. Tech Civil', 0], ['M. Tech', 'M. Tech ENTC', 0],
+    ['M. Tech', 'M. Tech CSE', 0], ['M. Tech', 'M. Tech AIML', 0], ['M. Tech', 'M. Tech DS', 0], ['M. Tech', 'M. Tech Agri', 0],
+    ['Integrated', 'Integrated', 0]];
   var KINDS = [['fy', 'First Year', /^upload: first year/i], ['dsy', 'DSY', /^upload: dsy/i], ['mse', 'MSE timetable', /^upload: mse/i]];
 
   var css = '.sub-status table{width:100%;border-collapse:collapse;font-size:.92rem;background:#fff}' +
     '.sub-status th,.sub-status td{border:1px solid #dde3ef;padding:7px 9px;text-align:left;vertical-align:top}' +
     '.sub-status th{background:#1f2d5c;color:#fff;font-weight:600}' +
     '.sub-status .ok{color:#0b7a3b;font-weight:600}.sub-status .ok a{color:inherit}' +
-    '.sub-status .pend{color:#b25c00}.sub-status .sum{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px}' +
+    '.sub-status .pend{color:#b25c00}.sub-status .na{color:#99a}.sub-status .sum{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px}' +
     '.sub-status .sum div{background:#fff;border:1px solid #dde3ef;border-radius:8px;padding:8px 14px}' +
     '.sub-status .sum b{font-size:1.3rem;display:block;color:#1f2d5c}.sub-status small{color:#667}' +
     '.sub-status .wrap{overflow-x:auto}';
@@ -39,35 +46,35 @@
   function render(box, subs, err) {
     box.textContent = '';
     if (err) { box.appendChild(el('p', 'Upload status could not be loaded right now (' + err + '). Please refresh in a minute.', 'pend')); return; }
-    var rows = {}, order = [];
+    var rows = {}, order = [], norm = function (x) { return x.toLowerCase().replace(/\s+/g, ' ').trim(); };
+    PROGS.forEach(function (p) { var key = norm(p[1]); rows[key] = { dept: p[0], prog: p[1], dsy: p[2], coord: '', head: '', k: {} }; order.push(key); });
     subs.forEach(function (s) {
-      var key = (s.dept + '|' + s.prog).toLowerCase().replace(/\s+/g, ' ');
-      if (!rows[key]) { rows[key] = { dept: s.dept, prog: s.prog, coord: s.coord, head: s.head, k: {} }; order.push(key); }
+      var key = norm(s.prog);
+      if (!rows[key]) { rows[key] = { dept: s.dept, prog: s.prog, dsy: 1, coord: s.coord, head: s.head, k: {} }; order.push(key); }
       var R = rows[key];
       KINDS.forEach(function (kd) { if (s.files[kd[0]] && (!R.k[kd[0]] || R.k[kd[0]].at < s.at)) R.k[kd[0]] = s; });
       if (s.coord) R.coord = s.coord; if (s.head) R.head = s.head;
     });
-    DEPTS.forEach(function (d) {
-      if (!order.some(function (k) { return rows[k].dept === d; })) { var key = d.toLowerCase() + '|'; rows[key] = { dept: d, prog: '', coord: '', head: '', k: {} }; order.push(key); }
-    });
-    order.sort(function (a, b) { return rows[a].dept.localeCompare(rows[b].dept) || rows[a].prog.localeCompare(rows[b].prog); });
 
     var sum = el('div', null, 'sum'), cnt = function (k) { return order.filter(function (o) { return rows[o].k[k]; }).length; };
-    [['Submissions', subs.length]].concat(KINDS.map(function (kd) { return [kd[1] + ' uploaded', cnt(kd[0])]; })).forEach(function (x) {
+    var due = function (k) { return order.filter(function (o) { return k !== 'dsy' || rows[o].dsy || rows[o].k.dsy; }).length; };
+    [['Programmes (First Year Sem I)', PROGS.length], ['Submissions', subs.length]].concat(KINDS.map(function (kd) { return [kd[1] + ' uploaded', cnt(kd[0]) + ' / ' + due(kd[0])]; })).forEach(function (x) {
       var d = el('div'); d.appendChild(el('b', String(x[1]))); d.appendChild(el('span', x[0])); sum.appendChild(d);
     });
     box.appendChild(sum);
 
     var wrap = el('div', null, 'wrap'), t = el('table'), hr = el('tr');
-    ['Department', 'Programme', 'Exam Co-ordinator', 'Head', 'First Year', 'DSY', 'MSE timetable'].forEach(function (h) { hr.appendChild(el('th', h)); });
+    ['Sr.', 'Department', 'Programme', 'Exam Co-ordinator', 'Head', 'First Year', 'DSY', 'MSE timetable'].forEach(function (h) { hr.appendChild(el('th', h)); });
     var th = el('thead'); th.appendChild(hr); t.appendChild(th);
     var tb = el('tbody');
     order.forEach(function (k) {
       var R = rows[k], tr = el('tr');
+      tr.appendChild(el('td', String(order.indexOf(k) + 1)));
       [R.dept, R.prog || '—', R.coord || '—', R.head || '—'].forEach(function (v) { tr.appendChild(el('td', v)); });
       KINDS.forEach(function (kd) {
         var s = R.k[kd[0]], td = el('td');
         if (s) { td.className = 'ok'; var a = el('a', '✔ Uploaded'); a.href = s.url; a.target = '_blank'; a.rel = 'noopener'; td.appendChild(a); td.appendChild(el('br')); td.appendChild(el('small', fmt(s.at) + (s.year ? ' · ' + s.year : '') + (s.sem ? ' · ' + s.sem : ''))); }
+        else if (kd[0] === 'dsy' && !R.dsy) { td.className = 'na'; td.textContent = 'N/A'; }
         else { td.className = 'pend'; td.textContent = 'Pending'; }
         tr.appendChild(td);
       });

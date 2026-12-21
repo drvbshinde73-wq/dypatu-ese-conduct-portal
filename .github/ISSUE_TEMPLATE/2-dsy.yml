@@ -13,19 +13,31 @@ body:
     attributes:
       label: "Name of Department"
       options:
-        - "Computer Science & Engineering (CSE / AIML / DS)"
-        - "Computer Applications"
-        - "Agricultural Engineering"
-        - "Food Technology & Sciences"
-        - "School of Management"
-        - "Other"
+        - "B. Tech"
+        - "Design"
+        - "Computer Application"
+        - "Food"
+        - "Chemistry"
+        - "Management"
+        - "Law"
+        - "M. Tech"
+        - "Integrated"
     validations:
       required: true
-  - type: input
+  - type: dropdown
     id: prog
     attributes:
       label: "Programme"
-      placeholder: "e.g. B. Tech CSE"
+      options:
+        - "B. Tech CSE"
+        - "B. Tech AIML"
+        - "B. Tech DS"
+        - "B. Tech Agri"
+        - "B. Tech Food"
+        - "B. Tech ENTC"
+        - "B. Tech Mechanical"
+        - "B. Tech Civil"
+        - "B. Tech Bioinformatics"
     validations:
       required: true
   - type: dropdown
@@ -43,8 +55,6 @@ body:
       label: "Semester"
       options:
         - "Sem III"
-        - "Sem IV"
-        - "Sem III and Sem IV"
       default: 0
     validations:
       required: true
