@@ -369,7 +369,7 @@
     (ORD.officeStaff || []).forEach(([n, duty, des]) => add(n, duty, null, null, des, '', '09/12/2026 – 05/01/2027 and till results', null));
     RE.forEach(([n, duty, des]) => add(n, duty, null, null, des, 'Reassigned in place of Examination clerk duty (Section B.1)', '09/12/2026 – 05/01/2027', '2026-12-09'));
     ORD.clerks.forEach(([n, des, duty]) => { if (!RE.some(r => r[0] === n)) add(n, duty, null, null, des, '', '09/12/2026 – 05/01/2027', '2026-12-09'); });
-    ORD.peons.forEach(([sp, s, dts, names]) => names.forEach(n => parseDates(dts).forEach(d => add(n, 'Peon', d, s, '', 'Report 30 min before the session'))));
+    ORD.peons.forEach(([n, work]) => add(n, 'Peon – ' + work, null, null, 'Peon', 'Report 30 min before the first session each exam day', '09/12/2026 – 06/01/2027 (whole examination period)', '2026-12-09'));
     ORD.squadClerks.forEach(([n, des, ...ss]) => ss.forEach((t, i) => parseDates(t).forEach(d => add(n, 'Clerk with Flying Squad', d, i + 1, des))));
     ORD.frisking.forEach(([n, des, gate, ...rest]) => {
       rest.slice(0, 3).forEach((t, i) => parseDates(t).forEach(d => add(n, 'Flying Squad – staff', d, i + 1, des, 'Frisking cancelled; converted to Flying Squad')));
@@ -398,7 +398,9 @@
     if (!ORD.peons.length) $$('.ord-peons').forEach(e => e.remove());
     if (!ORD.frisking.length) $$('.ord-frisk').forEach(e => e.remove());
     if (!ORD.instructions.length) $$('.ord-ins').forEach(e => e.remove());
-    if ($('#ordPeons')) $('#ordPeons tbody').innerHTML = ORD.peons.map(([sp, s, d, names], i) => '<tr' + (i && ORD.peons[i - 1][0] !== sp ? ' class="grp"' : '') + '><td>' + esc(ORD.spells[sp].name) + '</td><td>' + SESS[s] + '<br><span class="muted">' + esc(ORD.sessions[s - 1][1]) + '</span></td><td>' + esc(d) + '</td><td>' + names.map(esc).join('<br>') + '</td></tr>').join('');
+    if ($('#ordPeons')) { $('#ordPeons tbody').innerHTML = ORD.peons.map(([n, w], i) => '<tr><td>' + (i + 1) + '</td><td><b>' + esc(n) + '</b></td><td>' + esc(w) + '</td></tr>').join('');
+      if (ORD.peonOrder && $('#ordPeonRef')) $('#ordPeonRef').innerHTML = 'Separate office order (Marathi), Ref. No. ' + esc(ORD.peonOrder.ref) + ' dated ' + esc(ORD.peonOrder.date) + ', for the whole examination period · <a href="' + ORD.peonOrder.pdf + '" target="_blank" rel="noopener">Download peon order (PDF)</a>';
+      if ($('#ordPeonNotes')) $('#ordPeonNotes').innerHTML = '<b>Instructions to peons</b><ol>' + (ORD.peonNotes || []).map(t => '<li>' + esc(t) + '</li>').join('') + '</ol>'; }
     $('#ordSquadClerks tbody').innerHTML = ORD.squadClerks.map((c, i) => '<tr><td>' + (i + 1) + '</td><td><b>' + esc(c[0]) + '</b></td><td>' + esc(c[1]) + '</td>' + c.slice(2).map(t => '<td>' + dash(t) + '</td>').join('') + '</tr>').join('');
     if ($('#ordFrisk')) $('#ordFrisk tbody').innerHTML = ORD.frisking.map((c, i) => '<tr><td>' + (i + 1) + '</td><td><b>' + esc(c[0]) + '</b></td><td>' + esc(c[1]) + '</td><td>' + esc(c[2]) + '</td>' + c.slice(3).map(t => '<td>' + dash(t) + '</td>').join('') + '</tr>').join('');
     const nJ = ORD.junior.length;

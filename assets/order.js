@@ -135,8 +135,25 @@ window.ORDER = {
     ['Mr. Viraj Prakash Ubale', 'Clerk, Training & Placement', 'Cutting and scanning of answer books']
   ],
 
-  /* Peons: not part of the revised order. */
-  peons: [],
+  /* B.2 Peons — separate Marathi office order, Ref. No. DYP-ATU/EXAM-948A (Revised) dated 10/12/2026; whole examination period. [name, assigned work] */
+  peonOrder: { ref: 'DYP-ATU/EXAM-948A (Revised)', date: '10/12/2026', pdf: 'docs/ESE_Dec2026_Peon_Order_Revised.pdf' },
+  peons: [
+    ['Mr. Shubham Sadashiv Chougale', 'Question paper printing'],
+    ['Mr. Omkar Chandu Powar', 'Question paper printing'],
+    ['Mr. Kedar Ashok Ugale', 'Examination control room and floor management'],
+    ['Mr. Sachin Prakash Chavan', 'Examination control room and floor management'],
+    ['Mr. Vinayak Hambirrao Sid', 'Examination control room and floor management'],
+    ['Mr. Suprim Bhagvan Sarvgode', 'Examination control room and floor management'],
+    ['Mr. Uday Shankar Chavan', 'Examination control room and floor management'],
+    ['Mr. Bhausaheb Babu Pawar', 'Examination control room and floor management']
+  ],
+  peonNotes: [
+    'Report at the examination centre at least 30 minutes before the first session of each examination day, sign the attendance register with the Senior Supervisor and stay until all examination work of the day is over.',
+    'Staff on question paper printing work as instructed by the Question Paper Printing In-charge and keep question papers fully confidential.',
+    'Staff on control room and floor management work as instructed by the Senior Supervisor: movement of question papers, answer books and stationery, arrangement of examination halls and all other examination work.',
+    'No change or exchange of duty without approval of the Controller of Examinations. In unavoidable circumstances, inform the Senior Supervisor and the Examination Section in writing at once.',
+    'Not following the order or remaining absent without permission will be viewed seriously and action will be taken as per University rules.'
+  ],
 
   /* C. Clerks with Flying Squad. [name, designation, Session I, Session II, Session III] */
   squadClerks: [
