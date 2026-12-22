@@ -16,7 +16,7 @@ var MAX_BYTES = 15 * 1024 * 1024;
 var PROGS = {
   s1: ['B. Tech CSE', 'B. Tech AIML', 'B. Tech DS', 'B. Tech Agri', 'B. Tech Food', 'B. Tech ENTC', 'B. Tech Mechanical',
     'B. Tech Civil', 'B. Tech Dairy Technology', 'B. Design', 'BCA', 'B.Sc. DS', 'MCA', 'M. Tech Food', 'M.Sc. Food',
-    'M.Sc. Organic Chemistry', 'BBA', 'MBA', 'MBA-ABM', 'MBA-Pharma', 'BA LLB', 'LLB', 'M. Tech Civil', 'M. Tech ENTC',
+    'M.Sc. Organic Chemistry', 'M.Sc. Inorganic Chemistry', 'BBA', 'MBA', 'MBA-ABM', 'MBA-Pharma', 'BA LLB', 'LLB', 'M. Tech Civil', 'M. Tech ENTC',
     'M. Tech CSE', 'M. Tech AIML', 'M. Tech DS', 'M. Tech Agri', 'Integrated'],
   dsy: ['B. Tech CSE', 'B. Tech AIML', 'B. Tech DS', 'B. Tech Agri', 'B. Tech Food', 'B. Tech ENTC', 'B. Tech Mechanical',
     'B. Tech Civil', 'B. Tech Bioinformatics']
@@ -30,7 +30,7 @@ var CODE = { 'B. Tech CSE': 'BTech_CSE', 'B. Tech AIML': 'BTech_AIML', 'B. Tech 
   'B. Tech Food': 'BTech_Food', 'B. Tech ENTC': 'BTech_ENTC', 'B. Tech Mechanical': 'BTech_Mechanical', 'B. Tech Civil': 'BTech_Civil',
   'B. Tech Dairy Technology': 'BTech_DairyTechnology', 'B. Tech Bioinformatics': 'BTech_Bioinformatics', 'B. Design': 'BDesign',
   'BCA': 'BCA', 'B.Sc. DS': 'BSc_DS', 'MCA': 'MCA', 'M. Tech Food': 'MTech_Food', 'M.Sc. Food': 'MSc_Food',
-  'M.Sc. Organic Chemistry': 'MSc_OrganicChemistry', 'BBA': 'BBA', 'MBA': 'MBA', 'MBA-ABM': 'MBA_ABM', 'MBA-Pharma': 'MBA_Pharma',
+  'M.Sc. Organic Chemistry': 'MSc_OrganicChemistry', 'M.Sc. Inorganic Chemistry': 'MSc_InorganicChemistry', 'BBA': 'BBA', 'MBA': 'MBA', 'MBA-ABM': 'MBA_ABM', 'MBA-Pharma': 'MBA_Pharma',
   'BA LLB': 'BA_LLB', 'LLB': 'LLB', 'M. Tech Civil': 'MTech_Civil', 'M. Tech ENTC': 'MTech_ENTC', 'M. Tech CSE': 'MTech_CSE',
   'M. Tech AIML': 'MTech_AIML', 'M. Tech DS': 'MTech_DS', 'M. Tech Agri': 'MTech_Agri', 'Integrated': 'Integrated' };
 /* e.g. FYBTech_CSE_SemI, DSY_SYBTech_CSE_SemIII, SYBTech_Bioinformatics_SemIII, Integrated_FY_SemI */

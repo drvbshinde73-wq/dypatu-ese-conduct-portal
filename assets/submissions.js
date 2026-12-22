@@ -7,7 +7,7 @@
     ['B. Tech', 'B. Tech Food', 1, 1], ['B. Tech', 'B. Tech ENTC', 1, 1], ['B. Tech', 'B. Tech Mechanical', 1, 1], ['B. Tech', 'B. Tech Civil', 1, 1],
     ['B. Tech', 'B. Tech Dairy Technology', 1, 0], ['Design', 'B. Design', 1, 0],
     ['Computer Application', 'BCA', 1, 0], ['Computer Application', 'B.Sc. DS', 1, 0], ['Computer Application', 'MCA', 1, 0],
-    ['Food', 'M. Tech Food', 1, 0], ['Food', 'M.Sc. Food', 1, 0], ['Chemistry', 'M.Sc. Organic Chemistry', 1, 0],
+    ['Food', 'M. Tech Food', 1, 0], ['Food', 'M.Sc. Food', 1, 0], ['Chemistry', 'M.Sc. Organic Chemistry', 1, 0], ['Chemistry', 'M.Sc. Inorganic Chemistry', 1, 0],
     ['Management', 'BBA', 1, 0], ['Management', 'MBA', 1, 0], ['Management', 'MBA-ABM', 1, 0], ['Management', 'MBA-Pharma', 1, 0],
     ['Law', 'BA LLB', 1, 0], ['Law', 'LLB', 1, 0], ['M. Tech', 'M. Tech Civil', 1, 0], ['M. Tech', 'M. Tech ENTC', 1, 0],
     ['M. Tech', 'M. Tech CSE', 1, 0], ['M. Tech', 'M. Tech AIML', 1, 0], ['M. Tech', 'M. Tech DS', 1, 0], ['M. Tech', 'M. Tech Agri', 1, 0],
