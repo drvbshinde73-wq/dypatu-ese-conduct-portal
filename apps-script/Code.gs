@@ -19,7 +19,7 @@ var PROGS = {
     'M.Sc. Organic Chemistry', 'M.Sc. Inorganic Chemistry', 'BBA', 'MBA', 'MBA-ABM', 'MBA-Pharma', 'BA LLB', 'LLB', 'M. Tech Civil', 'M. Tech Mechanical', 'M. Tech ENTC',
     'M. Tech CSE', 'M. Tech AIML', 'M. Tech DS', 'M. Tech Agri', 'Integrated'],
   dsy: ['B. Tech CSE', 'B. Tech AIML', 'B. Tech DS', 'B. Tech Agri', 'B. Tech Food', 'B. Tech ENTC', 'B. Tech Mechanical',
-    'B. Tech Civil', 'B. Tech Bioinformatics']
+    'B. Tech Civil', 'B. Tech Bioinformatics', 'MBA']
 };
 var TRACK_LABEL = { s1: 'First Year Sem I', dsy: 'Sem III' };
 var KIND_LABEL = { cs: 'Course structure', mse: 'MSE timetable' };
@@ -33,13 +33,13 @@ var CODE = { 'B. Tech CSE': 'BTech_CSE', 'B. Tech AIML': 'BTech_AIML', 'B. Tech 
   'M.Sc. Organic Chemistry': 'MSc_OrganicChemistry', 'M.Sc. Inorganic Chemistry': 'MSc_InorganicChemistry', 'BBA': 'BBA', 'MBA': 'MBA', 'MBA-ABM': 'MBA_ABM', 'MBA-Pharma': 'MBA_Pharma',
   'BA LLB': 'BA_LLB', 'LLB': 'LLB', 'M. Tech Civil': 'MTech_Civil', 'M. Tech Mechanical': 'MTech_Mechanical', 'M. Tech ENTC': 'MTech_ENTC', 'M. Tech CSE': 'MTech_CSE',
   'M. Tech AIML': 'MTech_AIML', 'M. Tech DS': 'MTech_DS', 'M. Tech Agri': 'MTech_Agri', 'Integrated': 'Integrated' };
-/* e.g. FYBTech_CSE_SemI, DSY_SYBTech_CSE_SemIII, SYBTech_Bioinformatics_SemIII, Integrated_FY_SemI */
+/* e.g. FYBTech_CSE_SemI, DSY_SYBTech_CSE_SemIII, SYBTech_Bioinformatics_SemIII, SYMBA_SemIII, Integrated_FY_SemI */
 function fileBase_(track, prog) {
   if (prog === 'Integrated') return 'Integrated_FY_SemI';
-  if (track === 'dsy') return (prog === 'B. Tech Bioinformatics' ? '' : 'DSY_') + 'SY' + CODE[prog] + '_SemIII';
+  if (track === 'dsy') return (/^(B. Tech Bioinformatics|MBA)$/.test(prog) ? '' : 'DSY_') + 'SY' + CODE[prog] + '_SemIII';
   return 'FY' + CODE[prog] + '_SemI';
 }
-function group_(track, prog) { return prog === 'Integrated' ? 'Integrated' : (track === 'dsy' ? 'DSY' : 'First Year'); }
+function group_(track, prog) { return prog === 'Integrated' ? 'Integrated' : (track === 'dsy' ? (prog === 'MBA' ? 'Second Year' : 'DSY') : 'First Year'); }
 var HEAD = ['Uploaded at', 'Track', 'Item', 'Department', 'Programme', 'Year', 'Semester', 'Exam Co-ordinator', 'Head of Department', 'File name', 'File link', 'Co-ordinator contact', 'Head contact'];
 
 function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
@@ -87,7 +87,7 @@ function doPost(e) {
     var d = JSON.parse((e && e.postData && e.postData.contents) || '{}');
     var clean = function (v, n) { return String(v || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n || 120); };
     var track = clean(d.track, 10), prog = clean(d.prog), dept = clean(d.dept), coord = clean(d.coord), head = clean(d.head), coordTel = clean(d.coordTel, 15), headTel = clean(d.headTel, 15);
-    var year = track === 'dsy' ? (prog === 'B. Tech Bioinformatics' ? 'Second Year' : 'Second Year (DSY)') : 'First Year', sem = track === 'dsy' ? 'Sem III' : 'Sem I';
+    var year = track === 'dsy' ? (/^(B. Tech Bioinformatics|MBA)$/.test(prog) ? 'Second Year' : 'Second Year (DSY)') : 'First Year', sem = track === 'dsy' ? 'Sem III' : 'Sem I';
     if (!PROGS[track] || PROGS[track].indexOf(prog) < 0) return out_({ ok: false, error: 'Unknown programme.' });
     if (!dept || !coord || !head) return out_({ ok: false, error: 'Department, Exam Co-ordinator and Head of Department are required.' });
     var files = (d.files || []).filter(function (f) { return f && KIND_LABEL[f.kind] && f.data; });

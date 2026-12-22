@@ -49,7 +49,7 @@
     <h2>Upload (Word / PDF files only)</h2>
     <div class="tabs" role="tablist">
       <button type="button" role="tab" data-t="fy" aria-selected="true"><b>1. First Year – Sem I</b><span>Course structure + MSE timetable</span></button>
-      <button type="button" role="tab" data-t="dsy" aria-selected="false"><b>2. DSY – Sem III</b><span>All B. Tech programmes</span></button>
+      <button type="button" role="tab" data-t="dsy" aria-selected="false"><b>2. DSY / Second Year – Sem III</b><span>B. Tech programmes and MBA</span></button>
       <button type="button" role="tab" data-t="int" aria-selected="false"><b>3. Integrated – Sem I</b><span>Course structure + MSE timetable</span></button>
     </div>
     <form id="f" novalidate>
@@ -75,7 +75,7 @@
 </main>
 <footer>Dr. Vinayak Shinde · ESE Conduct Portal · Office of the Controller of Examinations · Dec 2026</footer>
 <script src="assets/submit-config.js?v=20261221h"></script>
-<script src="assets/submissions.js?v=20261222f"></script>
+<script src="assets/submissions.js?v=20261222g"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -104,7 +104,7 @@
     setYear();
     lockFiles();
   }
-  function setYear() { $('year').value = $('prog').value === 'B. Tech Bioinformatics' ? 'Second Year' : TABS[tab].year; }
+  function setYear() { $('year').value = /^(B. Tech Bioinformatics|MBA)$/.test($('prog').value) ? 'Second Year' : TABS[tab].year; }
   function lockFiles() {
     var T = TABS[tab], prog = $('prog').value, open = 0;
     Object.keys(KINDS).forEach(function (k) {
