@@ -17,7 +17,7 @@ var PROGS = {
   /* Sem I: B. Tech CSE, AIML, DS, ENTC, Mechanical and Civil run as one General Engineering first year */
   s1: ['B. Tech General Engineering', 'B. Tech Agri', 'B. Tech Food',
     'B. Tech Dairy Technology', 'B. Design – Visual Communication Design', 'B. Design – Product Design', 'B. Design – Interior and Space Design', 'BCA', 'B.Sc. DS', 'M.Sc. Data Science', 'MCA', 'M. Tech Food', 'M.Sc. Food',
-    'M.Sc. Organic Chemistry', 'M.Sc. Inorganic Chemistry', 'M.Sc. Analytical Chemistry', 'BBA', 'MBA', 'MBA-ABM', 'MBA-Pharma', 'Integrated MBA (BBA+MBA)', 'MBA Global', 'BA LLB', 'LLB', 'M. Tech Civil', 'M. Tech Mechanical', 'M. Tech ENTC',
+    'M.Sc. Organic Chemistry' /* shown as M.Sc. Chemistry */, 'BBA', 'MBA', 'MBA-ABM', 'MBA-Pharma', 'Integrated MBA (BBA+MBA)', 'MBA Global', 'BA LLB', 'LLB', 'M. Tech Civil', 'M. Tech Mechanical', 'M. Tech ENTC',
     'M. Tech CSE', 'M. Tech AIML', 'M. Tech DS', 'M. Tech Agri', 'Integrated'],
   dsy: ['B. Tech CSE', 'B. Tech AIML', 'B. Tech DS', 'B. Tech Agri', 'B. Tech Food', 'B. Tech ENTC', 'B. Tech Mechanical',
     'B. Tech Civil', 'B. Tech Bioinformatics', 'MBA', 'MBA Lateral']
