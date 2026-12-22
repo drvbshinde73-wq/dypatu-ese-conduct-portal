@@ -8,7 +8,7 @@
     ['B. Tech', 'B. Tech AIML', 0, 1], ['M. Tech', 'M. Tech AIML', 1, 0],
     ['B. Tech', 'B. Tech DS', 0, 1], ['M. Tech', 'M. Tech DS', 1, 0],
     ['B. Tech', 'B. Tech ENTC', 0, 1], ['M. Tech', 'M. Tech ENTC', 1, 0],
-    ['B. Tech', 'B. Tech Mechanical', 0, 1], ['M. Tech', 'M. Tech Mechanical', 1, 0],
+    ['B. Tech', 'B. Tech Mechanical', 0, 1],
     ['B. Tech', 'B. Tech Civil', 0, 1], ['M. Tech', 'M. Tech Civil', 1, 0],
     ['B. Tech', 'B. Tech Agri', 1, 1], ['M. Tech', 'M. Tech Agri', 1, 0],
     ['B. Tech', 'B. Tech Food', 1, 1], ['B. Tech', 'B. Tech Dairy Technology', 1, 0], ['Food', 'M. Tech Food', 1, 0], ['Food', 'M.Sc. Food', 1, 0],
