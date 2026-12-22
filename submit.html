@@ -42,14 +42,14 @@
 <body>
 <header>
   <small>Office of the Controller of Examinations · D. Y. Patil Agriculture &amp; Technical University, Talsande</small>
-  <h1>Submission of Course Structure and MSE Timetable – Regular First Year, DSY and Integrated</h1>
+  <h1>Submission of Course Structure and MSE Timetable – Regular First Year, Second Year / DSY and Integrated</h1>
 </header>
 <main>
   <div class="card">
     <h2>Upload (Word / PDF files only)</h2>
     <div class="tabs" role="tablist">
       <button type="button" role="tab" data-t="fy" aria-selected="true"><b>1. First Year – Sem I</b><span>Course structure + MSE timetable</span></button>
-      <button type="button" role="tab" data-t="dsy" aria-selected="false"><b>2. DSY – Sem III</b><span>All B. Tech programmes</span></button>
+      <button type="button" role="tab" data-t="dsy" aria-selected="false"><b>2. Second Year / DSY – Sem III</b><span>All programmes</span></button>
       <button type="button" role="tab" data-t="int" aria-selected="false"><b>3. Integrated – Sem I</b><span>Course structure + MSE timetable</span></button>
     </div>
     <form id="f" novalidate>
@@ -75,7 +75,7 @@
 </main>
 <footer>Dr. Vinayak Shinde · ESE Conduct Portal · Office of the Controller of Examinations · Dec 2026</footer>
 <script src="assets/submit-config.js?v=20261221h"></script>
-<script src="assets/submissions.js?v=20261222d"></script>
+<script src="assets/submissions.js?v=20261222e"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -104,7 +104,8 @@
     setYear();
     lockFiles();
   }
-  function setYear() { $('year').value = $('prog').value === 'B. Tech Bioinformatics' ? 'Second Year' : TABS[tab].year; }
+  var DSY = ['B. Tech CSE', 'B. Tech AIML', 'B. Tech DS', 'B. Tech Agri', 'B. Tech Food', 'B. Tech ENTC', 'B. Tech Mechanical', 'B. Tech Civil'];
+  function setYear() { $('year').value = tab === 'dsy' && DSY.indexOf($('prog').value) < 0 ? 'Second Year' : TABS[tab].year; }
   function lockFiles() {
     var T = TABS[tab], prog = $('prog').value, open = 0;
     Object.keys(KINDS).forEach(function (k) {
