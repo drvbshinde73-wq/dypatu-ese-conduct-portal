@@ -415,7 +415,7 @@
     $('#jsSearch').addEventListener('input', renderJ); renderJ();
     $('#ordJrNote').textContent = ORD.juniorNote;
     if ($('#ordInstr')) { $('#ordInstr').innerHTML = ORD.instructions.map(t => '<li>' + t + '</li>').join(''); $('#ordClosing').textContent = ORD.closing; }
-    $('#ordCopy').innerHTML = ORD.copyTo.map(t => '<li>' + esc(t) + '</li>').join('');
+    if ($('#ordCopy')) $('#ordCopy').innerHTML = ORD.copyTo.map(t => '<li>' + esc(t) + '</li>').join('');
     $$('.ord-toc a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const t = $(a.getAttribute('href')); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
   }
 
