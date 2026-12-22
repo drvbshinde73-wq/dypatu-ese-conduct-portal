@@ -104,7 +104,7 @@
     setYear();
     lockFiles();
   }
-  function setYear() { $('year').value = /^(B. Tech Bioinformatics|MBA|MBA Lateral)$/.test($('prog').value) ? 'Second Year' : TABS[tab].year; }
+  function setYear() { $('year').value = tab === 'dsy' && /^(B. Tech Bioinformatics|MBA)$/.test($('prog').value) ? 'Second Year' : TABS[tab].year; }
   function lockFiles() {
     var T = TABS[tab], prog = $('prog').value, open = 0;
     Object.keys(KINDS).forEach(function (k) {
