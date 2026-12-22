@@ -11,11 +11,12 @@
     ['B. Tech', 'B. Tech Civil', 1, 1], ['M. Tech', 'M. Tech Civil', 1, 0],
     ['B. Tech', 'B. Tech Agri', 1, 1], ['M. Tech', 'M. Tech Agri', 1, 0],
     ['B. Tech', 'B. Tech Food', 1, 1], ['B. Tech', 'B. Tech Dairy Technology', 1, 0], ['Food', 'M. Tech Food', 1, 0], ['Food', 'M.Sc. Food', 1, 0],
-    ['Computer Application', 'B.Sc. DS', 1, 0], ['Computer Application', 'BCA', 1, 0], ['Computer Application', 'MCA', 1, 0],
-    ['Chemistry', 'M.Sc. Organic Chemistry', 1, 0], ['Chemistry', 'M.Sc. Inorganic Chemistry', 1, 0],
+    ['Computer Application', 'B.Sc. DS', 1, 0], ['Interdisciplinary', 'M.Sc. Data Science', 1, 0], ['Computer Application', 'BCA', 1, 0], ['Computer Application', 'MCA', 1, 0],
+    ['Chemistry', 'M.Sc. Organic Chemistry', 1, 0], ['Chemistry', 'M.Sc. Inorganic Chemistry', 1, 0], ['Chemistry', 'M.Sc. Analytical Chemistry', 1, 0],
     ['Management', 'BBA', 1, 0], ['Management', 'MBA', 1, 1], ['Management', 'MBA-ABM', 1, 0], ['Management', 'MBA-Pharma', 1, 0],
+    ['Management', 'Integrated MBA (BBA+MBA)', 1, 0], ['Management', 'MBA Global', 1, 0], ['Management', 'MBA Lateral', 0, 1],
     ['Law', 'BA LLB', 1, 0], ['Law', 'LLB', 1, 0],
-    ['Design', 'B. Design', 1, 0],
+    ['Design', 'B. Design – Visual Communication Design', 1, 0], ['Design', 'B. Design – Product Design', 1, 0], ['Design', 'B. Design – Interior and Space Design', 1, 0],
     ['Integrated', 'Integrated', 1, 0],
     ['B. Tech', 'B. Tech Bioinformatics', 0, 1]];
   /* [track, kind, column label] */
