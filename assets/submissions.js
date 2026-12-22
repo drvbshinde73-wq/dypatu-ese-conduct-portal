@@ -3,12 +3,13 @@
    and is rendered into every element with class "sub-status". */
 (function () {
   /* Programmes grouped by Head of Department: [department, programme, runs First Year Sem I, DSY Sem III] */
-  var PROGS = [['B. Tech', 'B. Tech CSE', 1, 1], ['M. Tech', 'M. Tech CSE', 1, 0],
-    ['B. Tech', 'B. Tech AIML', 1, 1], ['M. Tech', 'M. Tech AIML', 1, 0],
-    ['B. Tech', 'B. Tech DS', 1, 1], ['M. Tech', 'M. Tech DS', 1, 0],
-    ['B. Tech', 'B. Tech ENTC', 1, 1], ['M. Tech', 'M. Tech ENTC', 1, 0],
-    ['B. Tech', 'B. Tech Mechanical', 1, 1], ['M. Tech', 'M. Tech Mechanical', 1, 0],
-    ['B. Tech', 'B. Tech Civil', 1, 1], ['M. Tech', 'M. Tech Civil', 1, 0],
+  var PROGS = [['B. Tech', 'B. Tech General Engineering', 1, 0],
+    ['B. Tech', 'B. Tech CSE', 0, 1], ['M. Tech', 'M. Tech CSE', 1, 0],
+    ['B. Tech', 'B. Tech AIML', 0, 1], ['M. Tech', 'M. Tech AIML', 1, 0],
+    ['B. Tech', 'B. Tech DS', 0, 1], ['M. Tech', 'M. Tech DS', 1, 0],
+    ['B. Tech', 'B. Tech ENTC', 0, 1], ['M. Tech', 'M. Tech ENTC', 1, 0],
+    ['B. Tech', 'B. Tech Mechanical', 0, 1], ['M. Tech', 'M. Tech Mechanical', 1, 0],
+    ['B. Tech', 'B. Tech Civil', 0, 1], ['M. Tech', 'M. Tech Civil', 1, 0],
     ['B. Tech', 'B. Tech Agri', 1, 1], ['M. Tech', 'M. Tech Agri', 1, 0],
     ['B. Tech', 'B. Tech Food', 1, 1], ['B. Tech', 'B. Tech Dairy Technology', 1, 0], ['Food', 'M. Tech Food', 1, 0], ['Food', 'M.Sc. Food', 1, 0],
     ['Computer Application', 'B.Sc. DS', 1, 0], ['Interdisciplinary', 'M.Sc. Data Science', 1, 0], ['Computer Application', 'BCA', 1, 0], ['Computer Application', 'MCA', 1, 0],

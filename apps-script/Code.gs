@@ -14,8 +14,9 @@ var FOLDER_ID = '1Lk2qkEv0obNp4BIv0zW324jT6wh4Mfhf';
 var SHEET_ID = '1nJXyBMiDqd-ZGLTGMXkAp_InVPIchXsETCXKr__P6T4';
 var MAX_BYTES = 15 * 1024 * 1024;
 var PROGS = {
-  s1: ['B. Tech CSE', 'B. Tech AIML', 'B. Tech DS', 'B. Tech Agri', 'B. Tech Food', 'B. Tech ENTC', 'B. Tech Mechanical',
-    'B. Tech Civil', 'B. Tech Dairy Technology', 'B. Design – Visual Communication Design', 'B. Design – Product Design', 'B. Design – Interior and Space Design', 'BCA', 'B.Sc. DS', 'M.Sc. Data Science', 'MCA', 'M. Tech Food', 'M.Sc. Food',
+  /* Sem I: B. Tech CSE, AIML, DS, ENTC, Mechanical and Civil run as one General Engineering first year */
+  s1: ['B. Tech General Engineering', 'B. Tech Agri', 'B. Tech Food',
+    'B. Tech Dairy Technology', 'B. Design – Visual Communication Design', 'B. Design – Product Design', 'B. Design – Interior and Space Design', 'BCA', 'B.Sc. DS', 'M.Sc. Data Science', 'MCA', 'M. Tech Food', 'M.Sc. Food',
     'M.Sc. Organic Chemistry', 'M.Sc. Inorganic Chemistry', 'M.Sc. Analytical Chemistry', 'BBA', 'MBA', 'MBA-ABM', 'MBA-Pharma', 'Integrated MBA (BBA+MBA)', 'MBA Global', 'BA LLB', 'LLB', 'M. Tech Civil', 'M. Tech Mechanical', 'M. Tech ENTC',
     'M. Tech CSE', 'M. Tech AIML', 'M. Tech DS', 'M. Tech Agri', 'Integrated'],
   dsy: ['B. Tech CSE', 'B. Tech AIML', 'B. Tech DS', 'B. Tech Agri', 'B. Tech Food', 'B. Tech ENTC', 'B. Tech Mechanical',
@@ -26,7 +27,7 @@ var KIND_LABEL = { cs: 'Course structure', mse: 'MSE timetable' };
 /* Drive layout (in My Drive): <FOLDER_NAME>/Course Structures|MSE Timetables/First Year|DSY|Integrated */
 var KIND_FOLDER = { cs: 'Course Structures', mse: 'MSE Timetables' };
 /* Programme -> file-name code, e.g. B. Tech CSE -> BTech_CSE */
-var CODE = { 'B. Tech CSE': 'BTech_CSE', 'B. Tech AIML': 'BTech_AIML', 'B. Tech DS': 'BTech_DS', 'B. Tech Agri': 'BTech_Agri',
+var CODE = { 'B. Tech General Engineering': 'BTech_GeneralEngineering', 'B. Tech CSE': 'BTech_CSE', 'B. Tech AIML': 'BTech_AIML', 'B. Tech DS': 'BTech_DS', 'B. Tech Agri': 'BTech_Agri',
   'B. Tech Food': 'BTech_Food', 'B. Tech ENTC': 'BTech_ENTC', 'B. Tech Mechanical': 'BTech_Mechanical', 'B. Tech Civil': 'BTech_Civil',
   'B. Tech Dairy Technology': 'BTech_DairyTechnology', 'B. Tech Bioinformatics': 'BTech_Bioinformatics', 'B. Design – Visual Communication Design': 'BDesign_VisualCommunication', 'B. Design – Product Design': 'BDesign_Product', 'B. Design – Interior and Space Design': 'BDesign_InteriorSpace',
   'BCA': 'BCA', 'B.Sc. DS': 'BSc_DS', 'M.Sc. Data Science': 'MSc_DataScience', 'M.Sc. Analytical Chemistry': 'MSc_AnalyticalChemistry', 'MCA': 'MCA', 'M. Tech Food': 'MTech_Food', 'M.Sc. Food': 'MSc_Food',
