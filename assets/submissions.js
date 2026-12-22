@@ -2,21 +2,21 @@
    Status comes from the Google Apps Script web app (window.SUBMIT_ENDPOINT, set in submit-config.js)
    and is rendered into every element with class "sub-status". */
 (function () {
-  /* Programmes grouped by Head of Department: [department, programme, runs First Year Sem I, Sem III (Second Year / DSY)] */
-  var PROGS = [['B. Tech', 'B. Tech CSE', 1, 1], ['M. Tech', 'M. Tech CSE', 1, 1],
-    ['B. Tech', 'B. Tech AIML', 1, 1], ['M. Tech', 'M. Tech AIML', 1, 1],
-    ['B. Tech', 'B. Tech DS', 1, 1], ['M. Tech', 'M. Tech DS', 1, 1],
-    ['B. Tech', 'B. Tech ENTC', 1, 1], ['M. Tech', 'M. Tech ENTC', 1, 1],
-    ['B. Tech', 'B. Tech Mechanical', 1, 1], ['M. Tech', 'M. Tech Mechanical', 1, 1],
-    ['B. Tech', 'B. Tech Civil', 1, 1], ['M. Tech', 'M. Tech Civil', 1, 1],
-    ['B. Tech', 'B. Tech Agri', 1, 1], ['M. Tech', 'M. Tech Agri', 1, 1],
-    ['B. Tech', 'B. Tech Food', 1, 1], ['B. Tech', 'B. Tech Dairy Technology', 1, 1], ['Food', 'M. Tech Food', 1, 1], ['Food', 'M.Sc. Food', 1, 1],
-    ['Computer Application', 'B.Sc. DS', 1, 1], ['Computer Application', 'BCA', 1, 1], ['Computer Application', 'MCA', 1, 1],
-    ['Chemistry', 'M.Sc. Organic Chemistry', 1, 1], ['Chemistry', 'M.Sc. Inorganic Chemistry', 1, 1],
-    ['Management', 'BBA', 1, 1], ['Management', 'MBA', 1, 1], ['Management', 'MBA-ABM', 1, 1], ['Management', 'MBA-Pharma', 1, 1],
-    ['Law', 'BA LLB', 1, 1], ['Law', 'LLB', 1, 1],
-    ['Design', 'B. Design', 1, 1],
-    ['Integrated', 'Integrated', 1, 1],
+  /* Programmes grouped by Head of Department: [department, programme, runs First Year Sem I, DSY Sem III] */
+  var PROGS = [['B. Tech', 'B. Tech CSE', 1, 1], ['M. Tech', 'M. Tech CSE', 1, 0],
+    ['B. Tech', 'B. Tech AIML', 1, 1], ['M. Tech', 'M. Tech AIML', 1, 0],
+    ['B. Tech', 'B. Tech DS', 1, 1], ['M. Tech', 'M. Tech DS', 1, 0],
+    ['B. Tech', 'B. Tech ENTC', 1, 1], ['M. Tech', 'M. Tech ENTC', 1, 0],
+    ['B. Tech', 'B. Tech Mechanical', 1, 1], ['M. Tech', 'M. Tech Mechanical', 1, 0],
+    ['B. Tech', 'B. Tech Civil', 1, 1], ['M. Tech', 'M. Tech Civil', 1, 0],
+    ['B. Tech', 'B. Tech Agri', 1, 1], ['M. Tech', 'M. Tech Agri', 1, 0],
+    ['B. Tech', 'B. Tech Food', 1, 1], ['B. Tech', 'B. Tech Dairy Technology', 1, 0], ['Food', 'M. Tech Food', 1, 0], ['Food', 'M.Sc. Food', 1, 0],
+    ['Computer Application', 'B.Sc. DS', 1, 0], ['Computer Application', 'BCA', 1, 0], ['Computer Application', 'MCA', 1, 0],
+    ['Chemistry', 'M.Sc. Organic Chemistry', 1, 0], ['Chemistry', 'M.Sc. Inorganic Chemistry', 1, 0],
+    ['Management', 'BBA', 1, 0], ['Management', 'MBA', 1, 0], ['Management', 'MBA-ABM', 1, 0], ['Management', 'MBA-Pharma', 1, 0],
+    ['Law', 'BA LLB', 1, 0], ['Law', 'LLB', 1, 0],
+    ['Design', 'B. Design', 1, 0],
+    ['Integrated', 'Integrated', 1, 0],
     ['B. Tech', 'B. Tech Bioinformatics', 0, 1]];
   /* [track, kind, column label] */
   var COLS = [['s1', 'cs', 'Sem I course structure'], ['s1', 'mse', 'Sem I MSE timetable'],
