@@ -45,8 +45,8 @@
   const clsOf = e => e.pt === 1 ? CLS[clsKey(e)] : undefined;
   const codesOf = p => { const i = p.indexOf(' : '); return (i > 0 ? p.slice(0, i) : '').split('/').map(c => c.trim()).filter(Boolean); };
   const stuVal = v => v == null ? 0 : typeof v === 'object' ? (+v.r || 0) + (+v.b || 0) : (+v || 0);
-  const ACT = window.ACTUAL || {};
-  const actOf = e => e.pt === 3 ? undefined : ACT[e.d + '|' + e.s]; /* Part III (First Year backlog): no counts yet */
+  const ACT = window.ACTUAL || {}, ACT3 = window.ACTUAL3 || {};
+  const actOf = e => (e.pt === 3 ? ACT3 : ACT)[e.d + '|' + e.s]; /* Part III (First Year backlog): ACTUAL3 */
   const onl = (e, v) => v && v.online ? (v.r != null ? +v.r : (+clsOf(e) || 0)) : 0;
   const stuPaper = (p, e) => { const A = e && actOf(e); return A ? (A[p] && A[p].online ? onl(e, A[p]) : stuVal(A[p])) : codesOf(p).reduce((n, c) => n + stuVal(STU[c]), 0); };
   const BCLS = window.CLASS_BACKLOG || {};
@@ -117,7 +117,7 @@
         /* Student count from the QP Pre-Check Sheet: sessions already over, and the whole examination. */
         const now = nowMs(); let reg = 0, back = 0, onl = 0, ns = 0, all = 0;
         sessList.forEach(x => {
-          const v = ACT[x.d + '|' + x.s]; if (!v) return;
+          const k = x.d + '|' + x.s; if (!ACT[k] && !ACT3[k]) return; const v = Object.assign({}, ACT[k], ACT3[k]);
           const t = Object.values(v).reduce((n, c) => n + (+c.r || 0) + (c.online ? 0 : +c.b || 0), 0); all += t;
           if (x.en > now) return; ns++;
           Object.values(v).forEach(c => { if (c.online) onl += +c.r || 0; else { reg += +c.r || 0; back += +c.b || 0; } });
