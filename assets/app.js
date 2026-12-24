@@ -205,7 +205,7 @@
   function cellStu(e) {
     const s = stuSplit(e), t = s.r + s.b;
     if (!t) return '<small class="muted">–</small>';
-    return '<b>' + nfmt(t) + '</b>' + (s.r && s.b ? '<br><small class="muted">R ' + nfmt(s.r) + ' · B ' + nfmt(s.b) + '</small>' : s.b ? '<br><small class="muted">backlog</small>' : '');
+    return '<b>' + nfmt(t) + '</b><br><small class="muted">' + nfmt(s.r) + ' regular · ' + nfmt(s.b) + ' backlog</small>';
   }
   function renderStuSummary(rows) {
     const r = rows.reduce((a, e) => a + stuSplit(e).r, 0), b = rows.reduce((a, e) => a + stuSplit(e).b, 0);
@@ -234,7 +234,7 @@
           if (q && p.toLowerCase().includes(q)) h = '<mark>' + h + '</mark>';
           const sc = HAS_STU ? stuPaper(p, e) : 0; const av = actOf(e) && actOf(e)[p];
           const bk = codesOf(p).reduce((m, c) => m + (+CB[c] || 0), 0);
-          return '<div class="paper">' + h + (av && av.online ? ' <span class="stu">Online' + (sc ? ' · ' + nfmt(sc) : '') + '</span>' : sc ? ' <span class="stu">' + nfmt(sc) + (av && +av.b ? (+av.r ? ' (B ' + nfmt(+av.b) + ')' : ' backlog') : '') + '</span>' : (av === undefined && actOf(e) ? ' <span class="stu">0</span>' : '')) + (bk ? ' <span class="stu">+' + nfmt(bk) + ' backlog</span>' : '') + '</div>';
+          return '<div class="paper">' + h + (av && av.online ? ' <span class="stu">Online' + (sc ? ' · ' + nfmt(sc) : '') + '</span>' : sc ? ' <span class="stu">' + (av ? nfmt(+av.r || 0) + ' regular · ' + nfmt(+av.b || 0) + ' backlog' : nfmt(sc)) + '</span>' : (av === undefined && actOf(e) ? ' <span class="stu">0</span>' : '')) + (bk ? ' <span class="stu">+' + nfmt(bk) + ' backlog</span>' : '') + '</div>';
         }).join('');
         return '<tr class="' + (first ? 'grp' : '') + '"><td class="nowrap">' + (first ? '<b>' + fmt(e.d) + '</b><br><small>' + e.w + '</small>' : '') + '</td>' +
           '<td class="nowrap">' + (first ? '<span class="pill s' + e.s + '">' + SLOT[e.s] + '</span>' : '') + '</td>' +
