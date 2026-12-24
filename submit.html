@@ -75,7 +75,7 @@
 </main>
 <footer>Dr. Vinayak Shinde · ESE Conduct Portal · Office of the Controller of Examinations · Dec 2026</footer>
 <script src="assets/submit-config.js?v=20261221h"></script>
-<script src="assets/submissions.js?v=20261222m"></script>
+<script src="assets/submissions.js?v=20261224b"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -89,7 +89,7 @@
   function opt(sel, list, ph) {
     sel.textContent = '';
     if (ph) { var o = document.createElement('option'); o.value = ''; o.textContent = ph; sel.appendChild(o); }
-    list.forEach(function (v) { var o = document.createElement('option'); o.value = v; o.textContent = (P.filter(function (p) { return p[1] === v; })[0] || [])[4] || v; sel.appendChild(o); });
+    list.forEach(function (v) { var o = document.createElement('option'); o.value = v; o.textContent = ((TABS[tab] ? TABS[tab].progs : P).filter(function (p) { return p[1] === v; })[0] || [])[4] || v; sel.appendChild(o); });
   }
   function msg(text, cls) { var m = $('msg'); m.hidden = !text; m.className = 'msg ' + (cls || ''); m.textContent = text || ''; }
   function setTab(t) {
@@ -156,7 +156,7 @@
         if (j.saved && j.saved.length) parts.push('Uploaded: ' + j.saved.join(', ') + '.');
         if (j.refused && j.refused.length) parts.push('Already uploaded earlier (not replaced): ' + j.refused.join(', ') + '.');
         if (j.bad && j.bad.length) parts.push(j.bad.join('; ') + '.');
-        msg(parts.join(' ') || j.error || 'Upload failed.', j.ok ? 'ok' : 'err');
+        msg(parts.join(' ') || (j.error === 'Unknown programme.' ? 'Uploading for this programme opens shortly. Please try again later.' : j.error) || 'Upload failed.', j.ok ? 'ok' : 'err');
         return S.reload();
       })
       .catch(function (e) { msg('Upload failed (' + e.message + '). Please try again.', 'err'); })

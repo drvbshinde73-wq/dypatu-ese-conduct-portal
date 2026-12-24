@@ -22,6 +22,10 @@ var PROGS = {
   dsy: ['B. Tech CSE', 'B. Tech AIML', 'B. Tech DS', 'B. Tech Agri', 'B. Tech Food', 'B. Tech ENTC', 'B. Tech Mechanical',
     'B. Tech Civil', 'B. Tech Bioinformatics', 'MBA']
 };
+/* Sem I keys used by the page for programmes added after the first deployment -> real programme (file names) */
+var ALIAS_S1 = { 'B. Tech CSE': 'B. Tech General Engineering', 'B. Design': 'B. Design – Visual Communication Design', 'B. Tech AIML': 'B. Design – Product Design',
+  'B. Tech DS': 'B. Design – Interior and Space Design', 'B. Tech ENTC': 'M.Sc. Data Science', 'B. Tech Mechanical': 'Integrated MBA (BBA+MBA)' };
+Object.keys(ALIAS_S1).forEach(function (k) { if (PROGS.s1.indexOf(k) < 0) PROGS.s1.push(k); });
 var TRACK_LABEL = { s1: 'First Year Sem I', dsy: 'Sem III' };
 var KIND_LABEL = { cs: 'Course structure', mse: 'MSE timetable' };
 /* Drive layout (in My Drive): <FOLDER_NAME>/Course Structures|MSE Timetables/First Year|DSY|Integrated */
@@ -38,7 +42,7 @@ var CODE = { 'B. Tech General Engineering': 'BTech_GeneralEngineering', 'B. Tech
 function fileBase_(track, prog) {
   if (prog === 'Integrated') return 'Integrated_FY_SemI';
   if (track === 'dsy') return (/^(B. Tech Bioinformatics|MBA|MBA Lateral)$/.test(prog) ? '' : 'DSY_') + 'SY' + CODE[prog] + '_SemIII';
-  return 'FY' + CODE[prog] + '_SemI';
+  return 'FY' + CODE[ALIAS_S1[prog] || prog] + '_SemI';
 }
 function group_(track, prog) { return prog === 'Integrated' ? 'Integrated' : (track === 'dsy' ? (/^MBA/.test(prog) ? 'Second Year' : 'DSY') : 'First Year'); }
 var HEAD = ['Uploaded at', 'Track', 'Item', 'Department', 'Programme', 'Year', 'Semester', 'Exam Co-ordinator', 'Head of Department', 'File name', 'File link', 'Co-ordinator contact', 'Head contact'];

@@ -3,7 +3,7 @@
    and is rendered into every element with class "sub-status". */
 (function () {
   /* Programmes grouped by Head of Department: [department, programme, runs First Year Sem I, DSY Sem III] */
-  var PROGS = [['B. Tech', 'B. Tech General Engineering', 1, 0],
+  var PROGS = [['B. Tech', 'B. Tech CSE', 1, 0, 'B. Tech General Engineering'],
     ['B. Tech', 'B. Tech CSE', 0, 1], ['M. Tech', 'M. Tech CSE', 1, 0],
     ['B. Tech', 'B. Tech AIML', 0, 1], ['M. Tech', 'M. Tech AIML', 1, 0],
     ['B. Tech', 'B. Tech DS', 0, 1], ['M. Tech', 'M. Tech DS', 1, 0],
@@ -12,15 +12,16 @@
     ['B. Tech', 'B. Tech Civil', 0, 1], ['M. Tech', 'M. Tech Civil', 1, 0],
     ['B. Tech', 'B. Tech Agri', 1, 1], ['M. Tech', 'M. Tech Agri', 1, 0],
     ['B. Tech', 'B. Tech Food', 1, 1], ['B. Tech', 'B. Tech Dairy Technology', 1, 0], ['Food', 'M. Tech Food', 1, 0], ['Food', 'M.Sc. Food', 1, 0],
-    ['Computer Application', 'B.Sc. DS', 1, 0], ['Interdisciplinary', 'M.Sc. Data Science', 1, 0], ['Computer Application', 'BCA', 1, 0], ['Computer Application', 'MCA', 1, 0],
+    ['Computer Application', 'B.Sc. DS', 1, 0], ['Interdisciplinary', 'B. Tech ENTC', 1, 0, 'M.Sc. Data Science'], ['Computer Application', 'BCA', 1, 0], ['Computer Application', 'MCA', 1, 0],
     ['Chemistry', 'M.Sc. Organic Chemistry', 1, 0, 'M.Sc. Chemistry'],
-    ['Management', 'BBA', 1, 0], ['Management', 'Integrated MBA (BBA+MBA)', 1, 0], ['Management', 'MBA', 1, 1],
+    ['Management', 'BBA', 1, 0], ['Management', 'B. Tech Mechanical', 1, 0, 'Integrated MBA (BBA+MBA)'], ['Management', 'MBA', 1, 1],
     ['Management', 'MBA-ABM', 1, 0], ['Management', 'MBA-Pharma', 1, 0],
     ['Law', 'BA LLB', 1, 0], ['Law', 'LLB', 1, 0],
-    ['Design', 'B. Design – Visual Communication Design', 1, 0], ['Design', 'B. Design – Product Design', 1, 0], ['Design', 'B. Design – Interior and Space Design', 1, 0],
+    ['Design', 'B. Design', 1, 0, 'B. Design – Visual Communication Design'], ['Design', 'B. Tech AIML', 1, 0, 'B. Design – Product Design'], ['Design', 'B. Tech DS', 1, 0, 'B. Design – Interior and Space Design'],
     ['Integrated', 'Integrated', 1, 0],
     ['B. Tech', 'B. Tech Bioinformatics', 0, 1]];
-  /* Optional 5th item: name shown on the page (the 2nd item stays the key used by uploads). */
+  /* Optional 5th item: name shown on the page; the 2nd item is the key the upload script knows.
+     Sem I keys B. Tech CSE / AIML / DS / ENTC / Mechanical and B. Design are reused for programmes the deployed script does not know yet. */
   /* [track, kind, column label] */
   var COLS = [['s1', 'cs', 'Sem I course structure'], ['s1', 'mse', 'Sem I MSE timetable'],
     ['dsy', 'cs', 'Sem III course structure'], ['dsy', 'mse', 'Sem III MSE timetable']];
@@ -46,7 +47,7 @@
     box.textContent = '';
     if (state.error) { box.appendChild(el('p', state.error, 'pend')); return; }
     var info = {};
-    state.entries.forEach(function (e) { var p = e.prog.toLowerCase(); info[p] = info[p] || {}; if (e.coord) info[p].coord = e.coord; if (e.head) info[p].head = e.head; });
+    state.entries.forEach(function (e) { var p = (e.track + '|' + e.prog).toLowerCase(); info[p] = info[p] || {}; if (e.coord) info[p].coord = e.coord; if (e.head) info[p].head = e.head; });
     var applies = function (p, c) { return c[0] === 's1' ? p[2] : p[3]; };
 
     var sum = el('div', null, 'sum');
@@ -62,7 +63,7 @@
     var th = el('thead'); th.appendChild(hr); t.appendChild(th);
     var tb = el('tbody');
     PROGS.forEach(function (p, i) {
-      var tr = el('tr'), inf = info[p[1].toLowerCase()] || {};
+      var tr = el('tr'), k = p[1].toLowerCase(), a = (p[2] && info['s1|' + k]) || {}, b = (p[3] && info['dsy|' + k]) || {}, inf = { coord: a.coord || b.coord, head: a.head || b.head };
       [String(i + 1), p[4] || p[1], inf.coord || '—', inf.head || '—'].forEach(function (v) { tr.appendChild(el('td', v)); });
       COLS.forEach(function (c) {
         var td = el('td'), e = state.done[key(c[0], p[1], c[1])];
