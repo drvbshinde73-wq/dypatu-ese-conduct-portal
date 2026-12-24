@@ -1,6 +1,7 @@
 /* Formats in use, ESE Dec 2026: the PDFs prepared by the Office of the Controller of Examinations.
-   [id, title, filled by, when / submitted to, file in docs/forms/, pages, kind] */
+   [id, title, filled by, when / submitted to, file in docs/forms/, pages, kind, PDF preview (for a Word file)] */
 window.FORMATS = [
+  ['qpt', 'ESE Question Paper Templates (50 Marks)', 'Paper setters', 'Set the ESE question paper in this Word template. Separate templates for 2-, 3-, 4-, 5- and 6-unit courses: Section A (MSE syllabus) 15 marks, Section B (remaining syllabus) 35 marks, with Unit, CO and BL columns.', 'ESE_50_Marks_QP_Templates.docx', 10, 'tpl', 'ESE_50_Marks_QP_Templates.pdf'],
   ['ufm', 'Report of Unfair Means / Malpractice', 'Supervisor who detects the case (Junior / Senior Supervisor or Flying Squad), with the student', 'On the spot: examination and student details, nature of unfair means, material seized, action taken and description of the incident. Attach Form 2.', 'Unfair_Means_Report.pdf', 1, 'form'],
   ['ufs', 'Unfair Means: Statement of Student, Witness / Verification and Enclosures', 'Student (statement), Junior Supervisor, Senior Supervisor and Flying Squad member (witnesses)', 'With Form 1, the same day; signed by the Senior Supervisor and sent to the CoE with the sealed seized material and answer book.', 'Unfair_Means_Statement_and_Witness.pdf', 1, 'form'],
   ['ssi', 'Instructions to Senior Supervisor', 'Senior Supervisor (read and follow)', 'Every session. Staff attendance sheet overleaf.', 'Instructions_to_Senior_Supervisor.pdf', 1, 'form'],

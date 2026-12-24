@@ -592,17 +592,19 @@
   /* ---------- Formats ---------- */
   const FMT = window.FORMATS || [];
   const fUrl = f => 'docs/forms/' + f[4];
+  const fView = f => 'docs/forms/' + (f[7] || f[4]);
+  const fDl = f => /\.docx?$/.test(f[4]) ? 'Download Word file' : 'Download PDF';
   let fno = 0;
-  $('#formIndex').innerHTML = FMT.map(f => '<div class="fcard-wrap"><a href="#formats/' + f[0] + '" class="fcard' + (f[6] === 'ref' ? ' ref' : '') + '" data-f="' + f[0] + '"><span>' + (f[6] === 'ref' ? 'Ref.' : 'Form ' + (++fno)) + '</span><b>' + esc(f[1]) + '</b><small>' + esc(f[2]) + ' · ' + f[5] + ' page' + (f[5] > 1 ? 's' : '') + '</small></a><a class="fpdf" href="' + fUrl(f) + '" download title="Download PDF">PDF</a></div>').join('');
+  $('#formIndex').innerHTML = FMT.map(f => '<div class="fcard-wrap"><a href="#formats/' + f[0] + '" class="fcard' + (f[6] === 'ref' ? ' ref' : '') + '" data-f="' + f[0] + '"><span>' + (f[6] === 'ref' ? 'Ref.' : f[6] === 'tpl' ? 'Template' : 'Form ' + (++fno)) + '</span><b>' + esc(f[1]) + '</b><small>' + esc(f[2]) + ' · ' + f[5] + ' page' + (f[5] > 1 ? 's' : '') + '</small></a><a class="fpdf" href="' + fUrl(f) + '" download title="' + fDl(f) + '">' + (/\.docx?$/.test(f[4]) ? 'Word' : 'PDF') + '</a></div>').join('');
   function openForm(id) {
     id = ({ F6: 'fsv', F7: 'ufm', F12: 'daf' })[id] || id;
     const f = FMT.find(x => x[0] === id);
     $$('#formIndex a').forEach(a => a.classList.toggle('on', a.dataset.f === id));
     if (!f) { $('#formView').innerHTML = '<p class="empty">Choose a format above to view, print or download it.</p>'; return; }
     $('#formView').innerHTML =
-      '<div class="form-actions"><a class="btn primary sm" href="' + fUrl(f) + '" download>Download PDF</a><a class="btn ghost sm" href="' + fUrl(f) + '" target="_blank" rel="noopener">Open / print</a><a class="btn ghost sm" href="#formats">Close</a></div>' +
+      '<div class="form-actions"><a class="btn primary sm" href="' + fUrl(f) + '" download>' + fDl(f) + '</a><a class="btn ghost sm" href="' + fView(f) + '" target="_blank" rel="noopener">Open / print</a><a class="btn ghost sm" href="#formats">Close</a></div>' +
       '<div class="fmeta-box"><h3>' + esc(f[1]) + '</h3><p><b>Filled by:</b> ' + esc(f[2]) + '</p><p><b>When / to whom:</b> ' + esc(f[3]) + '</p></div>' +
-      '<object class="pdfview" data="' + fUrl(f) + '#view=FitH" type="application/pdf"><p class="empty">This browser cannot show the PDF here. <a href="' + fUrl(f) + '" target="_blank" rel="noopener">Open the PDF</a>.</p></object>';
+      '<object class="pdfview" data="' + fView(f) + '#view=FitH" type="application/pdf"><p class="empty">This browser cannot show the PDF here. <a href="' + fView(f) + '" target="_blank" rel="noopener">Open the PDF</a>.</p></object>';
     setTimeout(() => $('#formView').scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
   }
 
