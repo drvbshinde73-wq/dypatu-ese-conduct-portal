@@ -730,6 +730,7 @@ window.ACTUAL3 = {
   "2027-01-01|2": {
     "BTFY011P07 / BTCSE001203 / BECSE001203 : Computer Network and Communication (Group P)": { r: 0, b: 23 },
     "MTCS001105 : Research Methodology & Publication Ethics": { r: 0, b: 0 },
+    "MTDS001102 : Advanced Web Technology": { r: 0, b: 1 },
     "BSDS001102 : Web Development": { r: 0, b: 0 },
     "BCA021104 / BCA011104 : Basic Web Development": { r: 0, b: 2 },
     "MCAP011101 / MCAP001101 : Web Technologies": { r: 0, b: 0 },
