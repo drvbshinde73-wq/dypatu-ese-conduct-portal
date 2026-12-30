@@ -637,7 +637,7 @@ window.ACTUAL3 = {
     "MCAP011103 / MCAP001103 / MCA001103 : Operating System": { r: 0, b: 0 },
     "MCAS011105 / MCAS001105 : Advance Java Programming": { r: 0, b: 1 },
     "AE011105 : Crop Production and Protection Technologies": { r: 0, b: 6 },
-    "AE001104 : Principles of Soil Science": { r: 0, b: 2 },
+    "BBA021102 : Financial Accounting (other batches)": { r: 0, b: 3 },
     "MTAEFM5071 : Management of Farm Power and Machinery System": { r: 0, b: 0 },
     "MTAEPF5091 : Food Quality and Safety": { r: 0, b: 0 },
     "MTAEID5111 : Design of Pumps for Irrigation and Drainage": { r: 0, b: 0 },
@@ -653,7 +653,8 @@ window.ACTUAL3 = {
     "MPM001102 : Pharma Business Environment": { r: 0, b: 0 }
   },
   "2026-12-30|3": {
-    "BBA021102 : Financial Accounting": { r: 0, b: 4 },
+    "BBA021102 : Financial Accounting (2024 batch)": { r: 0, b: 1 },
+    "AE001104 : Principles of Soil Science": { r: 0, b: 2 },
     "BTFY012C06 / BTFY011C06 / BTCSE001202 / BTCSE0012C02 : Engineering Chemistry (Group C)": { r: 0, b: 14 },
     "BTFY012P08 / BTFY011P08 : Software Engineering (Group P)": { r: 0, b: 3 },
     "MTCSE001203 : Cloud Computing": { r: 0, b: 0 },
