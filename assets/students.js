@@ -637,7 +637,7 @@ window.ACTUAL3 = {
     "MCAP011103 / MCAP001103 / MCA001103 : Operating System": { r: 0, b: 0 },
     "MCAS011105 / MCAS001105 : Advance Java Programming": { r: 0, b: 1 },
     "AE011105 : Crop Production and Protection Technologies": { r: 0, b: 6 },
-    "BBA021102 : Financial Accounting (other batches)": { r: 0, b: 3 },
+    "BBA021102 : Financial Accounting (2025 batch)": { r: 0, b: 3 },
     "MTAEFM5071 : Management of Farm Power and Machinery System": { r: 0, b: 0 },
     "MTAEPF5091 : Food Quality and Safety": { r: 0, b: 0 },
     "MTAEID5111 : Design of Pumps for Irrigation and Drainage": { r: 0, b: 0 },
