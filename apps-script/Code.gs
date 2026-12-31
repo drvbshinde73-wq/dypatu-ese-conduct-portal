@@ -14,7 +14,7 @@ var FOLDER_ID = '1Lk2qkEv0obNp4BIv0zW324jT6wh4Mfhf';
 var SHEET_ID = '1nJXyBMiDqd-ZGLTGMXkAp_InVPIchXsETCXKr__P6T4';
 var MAX_BYTES = 15 * 1024 * 1024;
 var PROGS = {
-  /* Sem I: B. Tech CSE, AIML, DS, ENTC, Mechanical and Civil run as one General Engineering first year */
+  /* Sem I: B. Tech CSE, AIML, DS, E&TC, Mechanical and Civil run as one General Engineering first year */
   s1: ['B. Tech General Engineering', 'B. Tech Agri', 'B. Tech Food',
     'B. Tech Dairy Technology', 'B. Design – Visual Communication Design', 'B. Design – Product Design', 'B. Design – Interior and Space Design', 'BCA', 'B.Sc. DS', 'M.Sc. Data Science', 'MCA', 'M. Tech Food', 'M.Sc. Food',
     'M.Sc. Organic Chemistry' /* shown as M.Sc. Chemistry */, 'BBA', 'MBA', 'MBA-ABM', 'MBA-Pharma', 'Integrated MBA (BBA+MBA)', 'BA LLB', 'LLB', 'M. Tech Civil', 'M. Tech ENTC',

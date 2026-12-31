@@ -7,7 +7,7 @@
     ['B. Tech', 'B. Tech CSE', 0, 1], ['M. Tech', 'M. Tech CSE', 1, 0],
     ['B. Tech', 'B. Tech AIML', 0, 1], ['M. Tech', 'M. Tech AIML', 1, 0],
     ['B. Tech', 'B. Tech DS', 0, 1], ['M. Tech', 'M. Tech DS', 1, 0],
-    ['B. Tech', 'B. Tech ENTC', 0, 1], ['M. Tech', 'M. Tech ENTC', 1, 0],
+    ['B. Tech', 'B. Tech ENTC', 0, 1, 'B. Tech E&TC'], ['M. Tech', 'M. Tech ENTC', 1, 0, 'M. Tech E&TC'],
     ['B. Tech', 'B. Tech Mechanical', 0, 1],
     ['B. Tech', 'B. Tech Civil', 0, 1], ['M. Tech', 'M. Tech Civil', 1, 0],
     ['B. Tech', 'B. Tech Agri', 1, 1], ['M. Tech', 'M. Tech Agri', 1, 0],
@@ -21,7 +21,7 @@
     ['Integrated', 'Integrated', 1, 0],
     ['B. Tech', 'B. Tech Bioinformatics', 0, 1]];
   /* Optional 5th item: name shown on the page; the 2nd item is the key the upload script knows.
-     Sem I keys B. Tech CSE / AIML / DS / ENTC / Mechanical and B. Design are reused for programmes the deployed script does not know yet. */
+     Sem I keys B. Tech CSE / AIML / DS / E&TC (key 'B. Tech ENTC') / Mechanical and B. Design are reused for programmes the deployed script does not know yet. */
   /* [track, kind, column label] */
   var COLS = [['s1', 'cs', 'Sem I course structure'], ['s1', 'mse', 'Sem I MSE timetable'],
     ['dsy', 'cs', 'Sem III course structure'], ['dsy', 'mse', 'Sem III MSE timetable']];
